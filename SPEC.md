@@ -76,6 +76,10 @@ Base models: `LibreYOLO9s` (YOLOv9-s) and `LibreRFDETRn` (RF-DETR-n), as separat
 The limit is Modal GPU credit. Tokens are plentiful, so the parallelism is there to widen
 exploration, not to save time.
 
+**Hardware and budget (user constraint, 2026-12-14):** $30 of Modal credit in total. Validations
+(dev/sealed evals, `eval_dev`) run only on T4 or L4. RF20 fine-tunes run on L40S. Every Taladro
+resource lives in the `taladro` Modal environment.
+
 ---
 
 ## 2. The loop (one agent)
