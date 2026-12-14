@@ -24,14 +24,45 @@ the Modal infrastructure end to end.
   exist is created by idempotent Python code (`taladro setup`), so that the whole stack can be
   rebuilt from the repo alone. Anything created by hand through the MCP must also exist in
   `setup.py` before the phase counts as done.
-- **Secrets:** the code refers to Modal Secrets by name (`taladro-openai`, `taladro-github`,
-  `taladro-modal`) and never contains their values. `taladro setup` checks that they exist. If one
-  is missing, it stops and tells the user what to create. The user creates secrets, not the agent.
+- **Secrets:** see section 0b. The code refers to Modal Secrets by name and never contains their
+  values. `taladro setup` builds them from the local `.env`. It never prints, logs or commits a
+  value.
 - **Validate small first:** follow the phases in section 6 in order, smoke-test each piece on
   coco8 before using real splits, and record the measured costs in `bench/costs.json`. Never
   estimate a cost.
 - **Done means:** `uv run taladro setup` succeeds from a clean checkout, and the phase's check in
   section 6 passes.
+
+---
+
+## 0b. Configuration (`.env`)
+
+The user fills in `.env` at the repo root. It is gitignored and is the single source of
+configuration values.
+
+| Variable | Purpose | Modal Secret |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | Codex authentication (agents and orchestrator) | `taladro-openai` |
+| `CODEX_MODEL` | model slug passed to `codex exec -m` | `taladro-openai` |
+| `GITHUB_REPO` | URL of this repo: harness and experiments together (section 3) | `taladro-git-agent`, `taladro-git-orchestrator` |
+| `GITHUB_TOKEN` | fine-grained PAT on `GITHUB_REPO`, used **only by `taladro setup`** to create deploy keys and the `master` ruleset (needs Administration + Contents write). It never enters a sandbox. | none |
+| `ROBOFLOW_API_KEY` | RF20-VL / RF100-VL download only (section 4b); **not in `.env` yet** | `taladro-roboflow` |
+
+- **Reasoning effort:** Codex runs at its default reasoning effort. Taladro passes no override.
+  If an override is added later, it goes in `.env` as `CODEX_REASONING_EFFORT` and is unset by default.
+- **Secret creation:** `taladro setup` loads `.env` and creates or updates each Modal Secret
+  (`modal.Secret.from_dict`, idempotent). It reports any missing variable and stops. It does not
+  ask for values.
+- **Modal token for sandboxes:** agents call `eval_dev` with a Modal token. That token is not in
+  `.env`. The user creates `taladro-modal` (`MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`) once, and
+  `taladro setup` checks that it exists.
+- **Git credentials:** `taladro setup` generates two SSH deploy keys with write access, registers
+  them on `GITHUB_REPO` with the PAT, and stores each private key as a Modal Secret:
+  `taladro-git-agent` (all agents share it) and `taladro-git-orchestrator`. It also creates the
+  `master` ruleset (section 3). If they already exist, setup leaves them as they are.
+- **Secret scope:** agent sandboxes get `taladro-openai`, `taladro-git-agent` and `taladro-modal`.
+  The orchestrator gets `taladro-openai`, `taladro-git-orchestrator` and `taladro-modal`.
+  `taladro-roboflow` is attached only to `finalize` / `data` functions, never to agents.
 
 ---
 
@@ -59,14 +90,15 @@ loop until time budget ends:
   4. append a row to results.tsv     # every attempt: keep / discard / crash
   5. if dev mAP > branch best: git commit + push   # message: "dev 0.4512 (+0.0031) bn recalib neck"
      else: git reset --hard
-  6. every K attempts: git fetch, read other agents' results.tsv, and optionally
-     rebase onto the global best branch
+  6. every K attempts: git fetch, merge master into own branch (new directions, findings,
+     merged winners), read other agents' results, and optionally adopt the global best chain
 ```
 
 Diversity: each agent gets its own seed direction in `directions/agent-<k>.md` (BN/statistics
 recalibration, low-rank/SVD, pruning + re-parameterization, head surgery, checkpoint merging,
-attention edits, and so on). Agents re-read their direction file and `findings.md` at every
-step 6, and can still read and borrow from each other through git.
+attention edits, and so on). These files and `findings.md` live on `master`. Agents pick them up by
+merging `master` at step 6, and can still read and borrow from each other's branches through git.
+Agents never push to `master`.
 
 ---
 
@@ -90,19 +122,38 @@ and the run's GPU-USD budget, which it tracks from eval calls. When the budget r
 refuses new calls and the run winds down. The LLM decides where to explore. The caps decide how
 much it can spend.
 
-The orchestrator commits its decisions to a `<model>/<run>/orchestrator` branch, so every change
-of direction shows up in history next to the hill-climb graph.
+The orchestrator lives on `master` and is the only writer to it. It commits its decisions
+(directions, `findings.md`) to `master`, and when the global best improves it merges that agent's
+branch into `master`. `master` therefore always holds the harness, the current orchestrator state and
+the merged winners. Every change of direction shows up in history next to the hill-climb graph.
 
 ---
 
 ## 3. Git is the ledger
 
-One private GitHub repo, `taladro-runs`, has one branch per agent: `<model>/<run>/agent-<k>`.
+Harness and experiments live in one repo (`GITHUB_REPO`, this repo). `master` belongs to the
+orchestrator (section 2b), and each agent has its own branch, `<model>/<run>/agent-<k>`.
 
-A branch contains:
+- **Write access to `master`:** a repository ruleset on `master` blocks pushes, force-pushes and
+  deletion. Its bypass list holds only the `taladro-git-orchestrator` deploy key and the repo admin
+  role, which is you. The agent deploy key isn't on that list, so GitHub rejects any agent push to
+  `master`. Agents can still read and merge `master`. A fine-grained PAT can't be limited by branch,
+  which is why sandboxes get deploy keys and not the PAT.
+- **Conflict-free merges:** experiment files are namespaced, so merging many agents into `master`
+  never conflicts, and runs of different models live side by side:
+  `exp/<model>/<run>/agent-<k>/` holds that agent's `edits/`, `results.tsv` and `weights.sha256`;
+  `exp/<model>/<run>/directions/`, `findings.md` and `BEST` (the agent and commit with the global
+  best) are written only by the orchestrator. An agent writes only inside its own `agent-<k>/`. To
+  adopt another chain, it records the source in `agent-<k>/PARENT` (agent and commit) and continues
+  from there, so replay walks PARENT links back to the base.
+- **Eval rules don't depend on git:** `eval_dev` runs from the deployed app, never from the
+  repo, so an agent that edits harness code on its branch cannot change how it is scored.
+
+An agent branch adds, under `exp/<model>/<run>/agent-<k>/`:
 
 ```
-edits/0001_bn_recalib.py ...     # the chain; replaying it from base rebuilds HEAD weights
+edits/0001_bn_recalib.py ...     # the chain; replaying it from base (or PARENT) rebuilds HEAD weights
+PARENT                           # optional: agent + commit this chain continues from
 weights.sha256                   # hash of the HEAD weights (blob on the Modal Volume)
 results.tsv                      # every attempt, kept or not: commit, dev_map, delta, status, idea
 ```
@@ -133,6 +184,60 @@ results.tsv                      # every attempt, kept or not: commit, dev_map, 
 
 ---
 
+## 4b. RF20 / RF100-VL recipe (finalize only)
+
+Built on LibreYOLO's public harness,
+[`vision-analysis-benchmark`](https://github.com/LibreYOLO/vision-analysis-benchmark) (`va-bench`),
+pinned as a git dependency at commit `25c39d6e275722b9c598ba43140f25bb13df777b`. Training uses
+gradients. This is allowed because it is the measurement, not the edit, and it runs only from
+`finalize.py`.
+
+**Datasets.** `va-bench rf100vl --download --subset rf20vl` (RF20-VL as defined by the `rf100vl`
+package) and later `--subset rf100vl`, run once in a Modal function into a `taladro-rf100vl`
+Volume. `versions.json`, the harness's version lock, is kept and its hash is recorded with every result.
+
+**Protocol skeleton (upstream, unchanged).** Train on `train`, select the best `valid` AP50:95 using EMA
+weights, score `test` once with pycocotools at `maxDets=500`, and report the unweighted mean
+across datasets. Effective batch 16, seed 0, no early stopping, and one pinned recipe per family
+with no per-dataset tuning.
+
+**Family recipes (upstream `va_bench/recipes/rf100vl/`).**
+
+| | YOLOv9-s (`yolov9.json`) | RF-DETR-n (`rfdetr.json`) |
+| --- | --- | --- |
+| imgsz | 640 | 384 |
+| optimizer | SGD, lr0 0.01, momentum 0.937, nesterov, wd 5e-4 | AdamW, lr0 1e-4, wd 1e-4, backbone lr x0.1 |
+| schedule | linear, warmup 5 ep, min_lr_ratio 0.05 | step, lr_drop 100, no warmup |
+| augmentation | mosaic 1.0, mixup 0.5, HSV, flip, affine; aug off for last 15 ep | flip, multi-scale, crop/resize 0.5 |
+| physical batch | 16 | 4 (2 on dense datasets) |
+| EMA decay | 0.9998 | 0.993 |
+
+**RF20-short (Taladro's tier, for finalists).** The full RF100-VL protocol on the RF20-VL datasets,
+with fewer epochs. Taladro ships derived recipes in `recipes/rf20-short/{yolov9,rfdetr}.json` and
+passes them with `--recipe`. The upstream `--smoke-epochs` flag is not enough on its own: it leaves
+YOLOv9's 5 warmup and 15 no-aug epochs fixed, so a run under 20 epochs would never use
+augmentation. The derived recipe sets `epochs = E` and scales `warmup_epochs` and `no_aug_epochs`
+by `E/100` (rounded, minimum 1). Everything else is unchanged. E is chosen in Phase 0 from the
+measured cost per fine-tune (open item).
+
+**Starting from edited weights.** The harness always loads the registry COCO checkpoint
+(`spec.weight_file`). `finalize.py` wraps the harness: it reuses its `build_train_kwargs`,
+data and eval code, but constructs `LibreYOLO(<edited checkpoint>)`. So `replay.py` must emit a
+standard LibreYOLO `.pt` that `LibreYOLO()` can load, including any architecture change within the size cap.
+
+**Pairing.** Every finalist is compared against the unedited base run through the same pipeline:
+same recipe, datasets, version lock, seed, GPU type and harness commit. Report the per-dataset
+delta and the mean delta. Upstream warns that single-seed differences are not established, so Phase 0
+runs the baseline under two seeds to measure seed noise. A finalist's gain counts only if it
+exceeds that noise.
+
+**Full RF100-VL (champion only).** The unmodified upstream recipe (100 epochs) for the champion
+and for the base, both run by Taladro. The published numbers are only a sanity check:
+RF-DETR-N 57.4. The published YOLOv9-S 55.9 predates LibreYOLO's YOLOv9 training fixes (PGI,
+letterbox, label cap), so it is not a valid baseline.
+
+---
+
 ## 5. Components
 
 ```
@@ -151,7 +256,8 @@ src/taladro/
   replay.py              # applies an edit with no-backprop guards, hashes weights
   data.py                # builds calib/dev/sealed splits on the Volume (once)
   plot.py                # hill-climb graph from git
-  finalize.py            # sealed val2017 on frontier commits, RF20 short fine-tune on the top few
+  finalize.py            # sealed val2017 on frontier commits, RF20-short on the top few (section 4b)
+recipes/rf20-short/      # derived va-bench recipes: yolov9.json, rfdetr.json
 tests/                   # unit tests for replay guards, caps, results.tsv parsing
 ```
 
@@ -160,9 +266,10 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
 `taladro eval` and `taladro agents`.
 
 - **Agent sandbox:** a CPU sandbox built from a named image (Codex, LibreYOLO, git). It gets
-  three secrets: `OPENAI_API_KEY`, a GitHub token scoped to `taladro-runs`, and a Modal token so
-  it can call `eval_dev`. Codex runs non-interactively (`codex exec`), wrapped so that it restarts
-  until the time budget ends. A sandbox lives at most 24h, so longer runs resume from the branch.
+  the `taladro-openai`, `taladro-git-agent` and `taladro-modal` secrets (section 0b), clones
+  `GITHUB_REPO` over SSH with the agent deploy key, and calls `eval_dev` with the Modal token. Codex runs
+  non-interactively (`codex exec -m "$CODEX_MODEL"`, default reasoning effort), wrapped so that it
+  restarts until the time budget ends. A sandbox lives at most 24h, so longer runs resume from the branch.
 - **`eval_dev`:** one deployed GPU function shared by all agents. It loads the parent weights by
   hash, applies the new edit, saves the child by hash, and scores dev. Agents don't keep a GPU
   while they think. The simpler alternative is one GPU per sandbox, which pays for idle GPU time.
@@ -175,7 +282,10 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
 0. **Measure.** Prepare the splits. Score the baseline for both models on dev and val2017, and
    check the val2017 mAP against the published LibreYOLO numbers. Measure the GPU-seconds and USD per
    dev eval on each GPU type and pick the cheapest. Check that the same weights always give the same mAP.
+   Download RF20-VL. Run the RF20-short baseline for both models under seeds 0 and 1: this gives
+   the cost per fine-tune (which sets E) and the seed noise floor.
 1. **One agent, one hour,** on YOLOv9-s. Check commits, `results.tsv`, the rules and `plot.py` end to end.
+   Check that a push to `master` with the agent key is rejected and one with the orchestrator key goes through.
 2. **Orchestrator + 2 agents, short run.** Check the redirects, `findings.md`, spawn/stop, and
    that the caps actually block once the budget is exhausted.
 3. **N agents** on both models. Scale only the caps in the run config.
@@ -186,5 +296,8 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
 ## 7. Open items
 
 - N agents and hours for each run, from the GPU budget and the Phase 0 cost per eval.
-- The Codex model and reasoning level.
-- The RF20 recipe: LibreYOLO's published RF100-VL configs with fewer epochs.
+- E, the RF20-short epoch count, from the Phase 0 cost per fine-tune.
+- Add `ROBOFLOW_API_KEY` to `.env` before Phase 0's RF20-VL download.
+
+Resolved: the Codex model is `CODEX_MODEL` from `.env`, at default reasoning effort. The RF20 recipe is
+in section 4b.
