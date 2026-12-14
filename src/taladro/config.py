@@ -15,6 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 PYTHON_VERSION = "3.12"
 LIBREYOLO_VERSION = "1.8.0"
+CODEX_CLI_VERSION = "latest"  # npm tag; the version actually installed is logged by boot.py
 VA_BENCH_COMMIT = "25c39d6e275722b9c598ba43140f25bb13df777b"
 VA_BENCH_URL = "https://github.com/LibreYOLO/vision-analysis-benchmark"
 RF100VL_VERSION = "1.1.2"
@@ -25,6 +26,7 @@ MODAL_ENVIRONMENT = "taladro"  # every Taladro resource lives in this Modal envi
 
 EVAL_APP = "taladro-eval"
 DATA_APP = "taladro-data"
+AGENTS_APP = "taladro-agents"  # sandboxes of every run hang off this app
 
 COCO_VOLUME = "taladro-coco"  # raw COCO + split annotation files (eval and data functions only)
 WEIGHTS_VOLUME = "taladro-weights"  # weight blobs keyed by sha256
@@ -38,7 +40,11 @@ SECRET_OPENAI = "taladro-openai"
 SECRET_ROBOFLOW = "taladro-roboflow"
 SECRET_GIT_AGENT = "taladro-git-agent"
 SECRET_GIT_ORCHESTRATOR = "taladro-git-orchestrator"
-SECRET_MODAL = "taladro-modal"  # created by the user, only checked by setup
+SECRET_MODAL = "taladro-modal"  # built by setup from MODAL_TOKEN_ID / MODAL_TOKEN_SECRET in .env
+
+RUNS_DICT = "taladro-runs"  # run -> {"model", "usd_cap", ...}, written by `taladro launch`
+SPEND_DICT = "taladro-spend"  # run -> GPU-USD charged by eval_dev
+SCORES_DICT = "taladro-scores"  # "<model>:<split>:<gpu>:<weights id>" -> metrics
 
 # --- Hardware policy (user constraint, 2026-12-14: $30 total Modal credit) ----------------------
 

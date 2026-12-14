@@ -2,7 +2,7 @@
 
 Phase 0 scope: Modal Secrets built from `.env` (including the sandboxes' `taladro-modal` token),
 Volumes, the deployed eval app and a check that the token reaches it.
-Git deploy keys and the `master` ruleset arrive with Phase 1.
+Phase 1 adds the agent deploy key and the `master` ruleset (gitsetup.py).
 Secret values are never printed or logged: only names are reported.
 """
 
@@ -13,7 +13,7 @@ import sys
 
 import modal
 
-from taladro import config
+from taladro import config, gitsetup
 
 # Secret name -> the `.env` variables it carries.
 SECRETS_FROM_ENV = {
@@ -75,6 +75,7 @@ def run() -> int:
         print(f"setup: missing in .env: {', '.join(missing)}")
         return 1
     sync_secrets(env)
+    gitsetup.run(env)
     ensure_volumes()
     deploy_eval_app()
     if not check_modal_token(env):

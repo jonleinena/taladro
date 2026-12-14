@@ -43,3 +43,75 @@ def baseline_val2017(out=PLOTS_DIR / "val2017_baseline.png"):
     fig.savefig(out)
     plt.close(fig)
     return out
+
+
+def _run_rows(model: str, run: str) -> dict[str, list[dict]]:
+    """results.tsv of every agent branch of a run, read from origin through git (no checkout)."""
+    import csv
+    import io
+    import subprocess
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", *args], cwd=config.REPO_ROOT, check=True, capture_output=True, text=True
+        ).stdout
+
+    git("fetch", "-q", "origin", f"+refs/heads/{model}/{run}/*:refs/remotes/origin/{model}/{run}/*")
+    refs = git("for-each-ref", "--format=%(refname:short)", f"refs/remotes/origin/{model}/{run}/")
+    out = {}
+    for ref in refs.split():
+        agent = ref.rsplit("/", 1)[1]
+        try:
+            text = git("show", f"{ref}:exp/{model}/{run}/{agent}/results.tsv")
+        except subprocess.CalledProcessError:
+            continue
+        out[agent] = list(csv.DictReader(io.StringIO(text), delimiter="\t"))
+    return out
+
+
+def hill_climb(model: str, run: str):
+    """Dev mAP per attempt for each agent (dots), its running best (line), the base (dashed)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    if not run:
+        raise SystemExit("plot run needs --run")
+    rows = _run_rows(model, run)
+    if not rows:
+        raise SystemExit(f"no results.tsv on origin/{model}/{run}/agent-*")
+    fig, ax = plt.subplots(figsize=(7, 4), dpi=150)
+    base = None
+    for i, (agent, agent_rows) in enumerate(sorted(rows.items())):
+        color = f"C{i}"
+        scored = [r for r in agent_rows if r["dev_map"]]
+        base = base or next(
+            (float(r["dev_map"]) for r in scored if r["status"] == "baseline"), None
+        )
+        attempts = [r for r in scored if r["status"] != "baseline"]
+        xs = list(range(1, len(attempts) + 1))
+        ys = [float(r["dev_map"]) for r in attempts]
+        kept = [(x, y) for x, y, r in zip(xs, ys, attempts, strict=True) if r["status"] == "keep"]
+        ax.scatter(xs, ys, s=10, color=color, alpha=0.35, linewidths=0)
+        best, steps = base, []
+        for y in ys:
+            best = y if best is None else max(best, y)
+            steps.append(best)
+        ax.step(xs, steps, where="post", color=color, label=f"{agent} ({len(kept)} kept)")
+    if base is not None:
+        ax.axhline(base, color="#888", linestyle="--", linewidth=1, label=f"base {base:.4f}")
+        all_y = [float(r["dev_map"]) for rs in rows.values() for r in rs if r["dev_map"]]
+        top = max(all_y)
+        ax.set_ylim(base - max(0.02, 3 * (top - base)), top + max(0.005, 0.5 * (top - base)))
+    ax.set_xlabel("attempt")
+    ax.set_ylabel("dev mAP50-95")
+    ax.set_title(f"{model} / {run}: dev hill climb")
+    ax.legend(fontsize=8, frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    out = config.REPO_ROOT / "exp" / model / run / "hillclimb.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out)
+    plt.close(fig)
+    return out

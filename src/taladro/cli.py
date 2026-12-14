@@ -82,7 +82,51 @@ def cmd_rf20(args: argparse.Namespace) -> int:
 def cmd_plot(args: argparse.Namespace) -> int:
     from taladro import plot
 
-    print(f"wrote {plot.baseline_val2017()}")
+    if args.what == "baselines":
+        print(f"wrote {plot.baseline_val2017()}")
+    else:
+        print(f"wrote {plot.hill_climb(args.model, args.run)}")
+    return 0
+
+
+def cmd_launch(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from taladro import launch
+
+    launch.launch(Path(args.config))
+    return 0
+
+
+def cmd_eval(args: argparse.Namespace) -> int:
+    """In-sandbox: score one edit (or the parent with --parent) and keep or discard it."""
+    from pathlib import Path
+
+    from taladro import agent
+
+    env = agent.AgentEnv.from_environ()
+    if args.parent:
+        result = agent.baseline(env)
+    else:
+        if not args.edit:
+            raise SystemExit("usage: taladro eval <edits/NNNN_slug.py> [--smoke] | --parent")
+        result = agent.evaluate(env, Path(args.edit), split="smoke" if args.smoke else "dev")
+    result.pop("metrics", None)
+    print(json.dumps(result, indent=2, default=str))
+    return 1 if "error" in result else 0
+
+
+def cmd_status(_: argparse.Namespace) -> int:
+    from taladro import agent
+
+    print(json.dumps(agent.status(agent.AgentEnv.from_environ()), indent=2))
+    return 0
+
+
+def cmd_weights(args: argparse.Namespace) -> int:
+    from taladro import agent
+
+    print(agent.weights_path(agent.AgentEnv.from_environ(), args.id))
     return 0
 
 
@@ -116,8 +160,23 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("what", choices=["facts", "pack", "recipes"])
     p.add_argument("--epochs", type=int, default=1, help="E for `recipes`")
 
-    p = sub.add_parser("plot", help="render plots from bench/*.json")
-    p.add_argument("what", choices=["baselines"])
+    p = sub.add_parser("plot", help="baselines (bench/*.json) or a run's dev hill climb (git)")
+    p.add_argument("what", choices=["baselines", "run"])
+    p.add_argument("--model", default="yolo9s", choices=sorted(config.MODELS))
+    p.add_argument("--run", help="run name, for `plot run`")
+
+    p = sub.add_parser("launch", help="start a run's agent sandboxes from runs/<run>.yaml")
+    p.add_argument("config")
+
+    p = sub.add_parser("eval", help="(sandbox) score an edit; keep + commit, or discard")
+    p.add_argument("edit", nargs="?")
+    p.add_argument("--smoke", action="store_true", help="8-image check that the edit runs")
+    p.add_argument("--parent", action="store_true", help="score the current parent weights")
+
+    sub.add_parser("status", help="(sandbox) branch best, attempts, budget, minutes left")
+
+    p = sub.add_parser("weights", help="(sandbox) local path of the parent (or --id) weights")
+    p.add_argument("--id")
 
     args = parser.parse_args(argv)
     # Pin the Modal environment before any modal import, for this process and its children.
@@ -129,6 +188,14 @@ def main(argv: list[str] | None = None) -> None:
         "bench": cmd_bench,
         "rf20": cmd_rf20,
         "plot": cmd_plot,
+        "launch": cmd_launch,
+        "eval": cmd_eval,
+        "status": cmd_status,
+        "weights": cmd_weights,
     }
     handler = handlers[args.command]
     sys.exit(handler(args))
+
+
+if __name__ == "__main__":
+    main()
