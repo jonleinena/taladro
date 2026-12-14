@@ -11,7 +11,17 @@ hill-climbs a fixed metric. An improvement is a git commit, and git history is t
 every result.
 
 
+Inspired by [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)
+(Takehi, Teoh, Zhang and Khattab, 2026): frontier LLMs can read and write network weights like code.
+Taladro asks the same of object detectors: edit YOLOv9-s and RF-DETR-n weights directly (class
+biases, head, neck) and see whether COCO mAP goes up.
+
 See [SPEC.md](SPEC.md) for the full design.
+
+**Trust model.** Agents run with a workspace-wide Modal token and a deploy key that can push their
+own branches but not `master` (enforced by a GitHub ruleset). The budget cap and the ban on sealed
+data are enforced by `eval_dev` and stated in `prompts/program.md`; beyond that the agents are
+trusted (SPEC section 0b).
 
 ## Status
 
@@ -38,6 +48,10 @@ gain (see SPEC section 6).
   fine-tunes and cost about 20% more per job.
 - All numbers come from runs recorded in `bench/costs.json` and `bench/baselines.json`. Render the
   plot with `uv run taladro plot baselines`.
+
+**Phase 1 (one agent, one hour, YOLOv9-s): running.** Agent prompt: [`prompts/program.md`](prompts/program.md);
+direction: [`exp/yolo9s/p1/directions/agent-0.md`](exp/yolo9s/p1/directions/agent-0.md). The dev hill
+climb (`uv run taladro plot run --run p1`) goes here when the run ends.
 
 ## Quickstart
 

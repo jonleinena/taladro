@@ -3,9 +3,11 @@
 Uses `GITHUB_TOKEN` from `.env` only here, on your machine. The private deploy key goes straight
 into a Modal Secret and is never printed or written to the repo.
 
-The orchestrator's write path to `master` is Phase 2: a ruleset bypass for deploy keys covers every
-deploy key on the repo, so it cannot single out an orchestrator key. Until then only the repo admin
-(you) can update `master`.
+Measured 2026-12-15: with the admin role bypassing in "always" mode, the agent deploy key could push
+to `master` (deploy keys act with the owner's admin role on a personal repo). The admin bypass is
+therefore "pull_request" only: nobody pushes to `master` directly, and the admin updates it by
+merging a pull request (deploy keys cannot open one). The orchestrator's write path to `master` is
+Phase 2: a ruleset bypass for deploy keys covers every deploy key, so it cannot single one out.
 """
 
 from __future__ import annotations
@@ -101,27 +103,34 @@ def ensure_agent_key(token: str, repo: str) -> None:
 
 
 def ensure_master_ruleset(token: str, repo: str) -> None:
-    """Block updates, force-pushes and deletion of `master` for everyone but the repo admin."""
-    existing = _api(token, "GET", f"/repos/{repo}/rulesets")
-    if any(r["name"] == RULESET_NAME for r in existing):
-        print(f"ruleset {RULESET_NAME}: exists")
+    """Block direct updates, force-pushes and deletion of `master`; the admin merges PRs only."""
+    body = {
+        "name": RULESET_NAME,
+        "target": "branch",
+        "enforcement": "active",
+        "conditions": {"ref_name": {"include": ["refs/heads/master"], "exclude": []}},
+        "rules": [{"type": "update"}, {"type": "deletion"}, {"type": "non_fast_forward"}],
+        "bypass_actors": [
+            {
+                "actor_id": ADMIN_ROLE_ID,
+                "actor_type": "RepositoryRole",
+                "bypass_mode": "pull_request",
+            }
+        ],
+    }
+    existing = [
+        r for r in _api(token, "GET", f"/repos/{repo}/rulesets") if r["name"] == RULESET_NAME
+    ]
+    if existing:
+        current = _api(token, "GET", f"/repos/{repo}/rulesets/{existing[0]['id']}")
+        if current.get("bypass_actors") == body["bypass_actors"]:
+            print(f"ruleset {RULESET_NAME}: exists")
+            return
+        _api(token, "PUT", f"/repos/{repo}/rulesets/{existing[0]['id']}", body)
+        print(f"ruleset {RULESET_NAME}: updated (admin bypass through pull requests only)")
         return
-    _api(
-        token,
-        "POST",
-        f"/repos/{repo}/rulesets",
-        {
-            "name": RULESET_NAME,
-            "target": "branch",
-            "enforcement": "active",
-            "conditions": {"ref_name": {"include": ["refs/heads/master"], "exclude": []}},
-            "rules": [{"type": "update"}, {"type": "deletion"}, {"type": "non_fast_forward"}],
-            "bypass_actors": [
-                {"actor_id": ADMIN_ROLE_ID, "actor_type": "RepositoryRole", "bypass_mode": "always"}
-            ],
-        },
-    )
-    print(f"ruleset {RULESET_NAME}: created (only the repo admin can update master)")
+    _api(token, "POST", f"/repos/{repo}/rulesets", body)
+    print(f"ruleset {RULESET_NAME}: created (admin bypass through pull requests only)")
 
 
 def run(env: dict[str, str]) -> None:

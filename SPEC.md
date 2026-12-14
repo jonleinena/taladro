@@ -5,7 +5,7 @@ one edits a detector's weights (and its architecture) directly, without gradient
 hill-climbs a fixed metric. An improvement is a git commit, and git history is the record of
 every result.
 
-Status: plan. Nothing is implemented yet. Last updated 2026-12-14.
+Status: Phase 0 done, Phase 1 running. Last updated 2026-12-15.
 
 ---
 
@@ -56,16 +56,15 @@ configuration values.
   ask for values.
 - **Modal token for sandboxes:** agents call `eval_dev` with the Modal token from `.env`.
   `taladro setup` stores it as `taladro-modal` and checks that it can look up the deployed eval app.
-  Accepted risk (user decision, 2026-12-15): this is a full workspace token, so an agent could in
-  principle start its own Modal jobs and get around the GPU-USD cap, which only `eval_dev` enforces.
-  Watch spend with `modal billing summary`. The scoped alternative, if this ever bites: an
-  authenticated eval web endpoint plus a proxy token, so a sandbox can reach `eval_dev` and nothing
-  else. Because the token is workspace-wide, the sealed watcher's isolation (section 3b) also needs
-  that scoped setup or a separate workspace before Phase 1 ends.
-- **Git credentials:** `taladro setup` generates two SSH deploy keys with write access, registers
-  them on `GITHUB_REPO` with the PAT, and stores each private key as a Modal Secret:
-  `taladro-git-agent` (all agents share it) and `taladro-git-orchestrator`. It also creates the
-  `master` ruleset (section 3). If they already exist, setup leaves them as they are.
+  **Trust decision (user, 2026-12-15):** the token cannot be scoped down on this account, and the
+  user trusts the agents. It is a full workspace token, so an agent could in principle start its own
+  Modal jobs (getting around the GPU-USD cap that only `eval_dev` enforces) or reach sealed data.
+  The rules against both are instructions in `prompts/program.md`, not technical barriers. Watch
+  spend with `modal billing summary`.
+- **Git credentials:** `taladro setup` generates the agent SSH deploy key (write access), registers
+  it on `GITHUB_REPO` with the PAT, stores the private key as the `taladro-git-agent` Modal Secret,
+  and creates the `master` ruleset (section 3). If they already exist, setup leaves them as they
+  are. The orchestrator's write path to `master` is a Phase 2 item (see section 3).
 - **Secret scope:** agent sandboxes get `taladro-openai`, `taladro-git-agent` and `taladro-modal`.
   The orchestrator gets `taladro-openai`, `taladro-git-orchestrator` and `taladro-modal`.
   `taladro-roboflow` is attached only to `finalize` / `data` functions, never to agents.
@@ -144,11 +143,13 @@ the merged winners. Every change of direction shows up in history next to the hi
 Harness and experiments live in one repo (`GITHUB_REPO`, this repo). `master` belongs to the
 orchestrator (section 2b), and each agent has its own branch, `<model>/<run>/agent-<k>`.
 
-- **Write access to `master`:** a repository ruleset on `master` blocks pushes, force-pushes and
-  deletion. Its bypass list holds only the `taladro-git-orchestrator` deploy key and the repo admin
-  role, which is you. The agent deploy key isn't on that list, so GitHub rejects any agent push to
-  `master`. Agents can still read and merge `master`. A fine-grained PAT can't be limited by branch,
-  which is why sandboxes get deploy keys and not the PAT.
+- **Write access to `master`:** a repository ruleset (`taladro-master`) on `master` blocks direct
+  pushes, force-pushes and deletion for everyone. The repo admin (you) bypasses it only by merging a
+  pull request. Measured 2026-12-15: with the admin bypass in "always" mode, the agent deploy key
+  could push to `master`, because a deploy key on a personal repo acts with the owner's admin role.
+  In "pull_request" mode the agent key's push is rejected, and deploy keys cannot open pull
+  requests. A ruleset bypass for deploy keys would cover every deploy key, so the orchestrator
+  (Phase 2) needs another path to `master`, for example a merge function holding the PAT.
 - **Conflict-free merges:** experiment files are namespaced, so merging many agents into `master`
   never conflicts, and runs of different models live side by side:
   `exp/<model>/<run>/agent-<k>/` holds that agent's `edits/`, `results.tsv` and `weights.sha256`;
@@ -202,8 +203,9 @@ You see COCO val2017 for every kept candidate and every merge, and agents and th
   (`history.tsv`, `plot.png`, a `README.md` that embeds the plot). The watcher writes it with its own
   deploy key, and no agent or orchestrator key can read it. A branch of `GITHUB_REPO` is not enough,
   because the agent deploy key can read every branch.
-- **Isolation:** the watcher, the sealed split and the scoreboard key live in a Modal environment
-  that the sandboxes' `taladro-modal` token cannot access, so no agent can call a sealed scorer.
+- **Isolation:** by trust, not by access control (section 0b): the sandboxes' Modal token is
+  workspace-wide, and the sealed split sits on the same COCO Volume that sandboxes mount for calib.
+  Agents are told never to read it, and nothing returns sealed scores to them.
 - `master`'s README carries the dev hill-climb plot. val2017 appears there only when you choose to
   publish a milestone.
 
