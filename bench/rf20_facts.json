@@ -1,0 +1,142 @@
+[
+  {
+    "dataset": "actions",
+    "train": 2863,
+    "train_annotations": 5666,
+    "valid": 818,
+    "test": 409
+  },
+  {
+    "dataset": "aerial-airport",
+    "train": 233,
+    "train_annotations": 3595,
+    "valid": 66,
+    "test": 34
+  },
+  {
+    "dataset": "all-elements",
+    "train": 484,
+    "train_annotations": 7657,
+    "valid": 142,
+    "test": 70
+  },
+  {
+    "dataset": "aquarium-combined",
+    "train": 445,
+    "train_annotations": 3345,
+    "valid": 127,
+    "test": 65
+  },
+  {
+    "dataset": "defect-detection",
+    "train": 1313,
+    "train_annotations": 6089,
+    "valid": 375,
+    "test": 188
+  },
+  {
+    "dataset": "dentalai",
+    "train": 888,
+    "train_annotations": 6537,
+    "valid": 253,
+    "test": 128
+  },
+  {
+    "dataset": "flir-camera-objects",
+    "train": 8796,
+    "train_annotations": 58736,
+    "valid": 2513,
+    "test": 500
+  },
+  {
+    "dataset": "gwhd2021",
+    "train": 4473,
+    "train_annotations": 191878,
+    "valid": 1278,
+    "test": 500
+  },
+  {
+    "dataset": "lacrosse-object-detection",
+    "train": 350,
+    "train_annotations": 2000,
+    "valid": 100,
+    "test": 50
+  },
+  {
+    "dataset": "new-defects-in-wood",
+    "train": 888,
+    "train_annotations": 1746,
+    "valid": 253,
+    "test": 128
+  },
+  {
+    "dataset": "orionproducts",
+    "train": 410,
+    "train_annotations": 3395,
+    "valid": 117,
+    "test": 59
+  },
+  {
+    "dataset": "paper-parts",
+    "train": 8424,
+    "train_annotations": 33435,
+    "valid": 2407,
+    "test": 500
+  },
+  {
+    "dataset": "recode-waste",
+    "train": 1752,
+    "train_annotations": 77602,
+    "valid": 500,
+    "test": 251
+  },
+  {
+    "dataset": "soda-bottles",
+    "train": 1574,
+    "train_annotations": 38178,
+    "valid": 449,
+    "test": 226
+  },
+  {
+    "dataset": "the-dreidel-project",
+    "train": 378,
+    "train_annotations": 980,
+    "valid": 108,
+    "test": 54
+  },
+  {
+    "dataset": "trail-camera",
+    "train": 914,
+    "train_annotations": 1585,
+    "valid": 261,
+    "test": 132
+  },
+  {
+    "dataset": "water-meter",
+    "train": 478,
+    "train_annotations": 3089,
+    "valid": 136,
+    "test": 70
+  },
+  {
+    "dataset": "wb-prova",
+    "train": 1012,
+    "train_annotations": 1691,
+    "valid": 289,
+    "test": 146
+  },
+  {
+    "dataset": "wildfire-smoke",
+    "train": 515,
+    "train_annotations": 515,
+    "valid": 147,
+    "test": 75
+  },
+  {
+    "dataset": "x-ray-id",
+    "train": 2687,
+    "train_annotations": 45469,
+    "valid": 767,
+    "test": 385
+  }
+]

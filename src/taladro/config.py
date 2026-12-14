@@ -43,6 +43,9 @@ SECRET_MODAL = "taladro-modal"  # created by the user, only checked by setup
 # --- Hardware policy (user constraint, 2026-12-14: $30 total Modal credit) ----------------------
 
 EVAL_GPUS = ("T4", "L4")  # validations only on these
+# Chosen in Phase 0 (bench/costs.json: eval_gpu_choice). mAP differs across GPU types in the 5th
+# decimal, so every score a run compares must come from this one GPU type.
+EVAL_GPU = "T4"
 TRAIN_GPU = "L40S"  # RF20 fine-tunes
 EVAL_CPU = 4.0
 EVAL_MEMORY_MIB = 16384
@@ -78,6 +81,9 @@ MODELS = {
     "yolo9s": BaseModel("yolov9s", "LibreYOLO9s.pt", "s", 640, "yolov9", 0.45724310807346347),
     "rfdetrn": BaseModel("rfdetr-n", "LibreRFDETRn.pt", "n", 384, "rfdetr", 0.4839878131991034),
 }
+
+# RF20 / RF100-VL transfer is measured only for these (SPEC 4b scope decision, 2026-12-14).
+RF20_MODELS = ("yolo9s",)
 
 # Frozen eval config (SPEC section 4).
 EVAL_CONF = 0.001

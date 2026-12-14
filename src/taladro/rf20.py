@@ -8,7 +8,7 @@ warmup / no-aug epochs, chosen seed) and a starting checkpoint that may be an ed
 
 Volume layout (config.RF_MOUNT):
     rf20vl/<dataset>/...                            datasets + versions.json
-    runs/<model>/<recipe_sha12>/<weights_sha12>/<dataset>/  best.pt, result.json
+    runs/<model>/<gpu>/<recipe_sha12>/<weights_sha12>/<dataset>/  best.pt, result.json
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ import modal
 
 from taladro import config
 from taladro.images import gpu_image
+from taladro.weights import ensure_base, sha256_file
 
 app = modal.App("taladro-rf20")
 
@@ -67,12 +68,47 @@ def canonical_sha256(value: dict) -> str:
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+class GpuSampler:
+    """Samples `nvidia-smi` once a second in the background: utilization % and memory MiB."""
+
+    def __enter__(self) -> GpuSampler:
+        import subprocess
+
+        self.log = Path("/tmp/gpu_samples.csv")
+        self.handle = self.log.open("w")
+        self.proc = subprocess.Popen(
+            [
+                "nvidia-smi",
+                "--query-gpu=utilization.gpu,memory.used",
+                "--format=csv,noheader,nounits",
+                "-l",
+                "1",
+            ],
+            stdout=self.handle,
+        )
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.proc.terminate()
+        self.proc.wait()
+        self.handle.close()
+
+    def summary(self) -> dict:
+        rows = []
+        for line in self.log.read_text().splitlines():
+            parts = [p.strip() for p in line.split(",")]
+            if len(parts) == 2 and all(p.isdigit() for p in parts):
+                rows.append((int(parts[0]), int(parts[1])))
+        if not rows:
+            return {"samples": 0}
+        util = sorted(r[0] for r in rows)
+        return {
+            "samples": len(rows),
+            "util_mean_pct": sum(util) / len(util),
+            "util_median_pct": util[len(util) // 2],
+            "util_ge_80_fraction": sum(u >= 80 for u in util) / len(util),
+            "mem_max_mib": max(r[1] for r in rows),
+        }
 
 
 def _score_test(model_key: str, checkpoint: Path, dataset_dir: Path) -> dict:
@@ -119,23 +155,30 @@ def finetune(model_key: str, dataset: str, recipe: dict, weights: str = "base") 
     t_start = time.time()
     spec = get_spec(config.MODELS[model_key].key)
     weights_path = (
-        Path(config.WEIGHTS_MOUNT) / "base" / spec.weight_file
+        ensure_base(model_key, weights_volume)
         if weights == "base"
         else Path(config.WEIGHTS_MOUNT) / weights
     )
-    weights_sha = _sha256_file(weights_path)
+    weights_sha = sha256_file(weights_path)
     recipe_sha = canonical_sha256(recipe)
+    gpu_slug = torch.cuda.get_device_name(0).replace("NVIDIA ", "").replace(" ", "-")
     out_dir = (
-        Path(config.RF_MOUNT) / "runs" / model_key / recipe_sha[:12] / weights_sha[:12] / dataset
+        Path(config.RF_MOUNT)
+        / "runs"
+        / model_key
+        / gpu_slug
+        / recipe_sha[:12]
+        / weights_sha[:12]
+        / dataset
     )
     if (out_dir / "result.json").exists():
         return json.loads((out_dir / "result.json").read_text())
 
-    # Local copy: the dataloader reads many small files every epoch.
-    src = Path(config.RF_MOUNT) / "rf20vl" / dataset
+    # Local copy from one tar: per-file reads from the Volume cost ~11 min of idle L40S on a
+    # 1.3k-image dataset (Phase 0), a single sequential read takes seconds.
     local = Path("/tmp/rf") / dataset
     t0 = time.time()
-    shutil.copytree(src, local, dirs_exist_ok=True)
+    _extract(dataset, local.parent)
     copy_s = time.time() - t0
 
     run_dir = Path("/tmp/runs") / dataset
@@ -147,7 +190,8 @@ def finetune(model_key: str, dataset: str, recipe: dict, weights: str = "base") 
     seed_worker_process(int(recipe["protocol"]["seed"]))
     model = LibreYOLO(model_path=str(weights_path), size=spec.constructor_size, device="cuda:0")
     t0 = time.time()
-    train_result = model.train(**kwargs)
+    with GpuSampler() as gpu_usage:
+        train_result = model.train(**kwargs)
     train_s = time.time() - t0
     best = Path(train_result.get("best_checkpoint") or run_dir / "weights" / "best.pt")
 
@@ -171,6 +215,7 @@ def finetune(model_key: str, dataset: str, recipe: dict, weights: str = "base") 
         "valid_mAP50_95": float(train_result.get("best_mAP50_95", 0.0)),
         "test": test,
         "gpu_name": torch.cuda.get_device_name(0),
+        "gpu_usage_during_train": gpu_usage.summary(),
         "timing": {
             "copy_s": copy_s,
             "train_s": train_s,
@@ -188,6 +233,46 @@ def upstream_recipe(family: str) -> dict:
     from va_bench.rf100vl_train import recipe_path_for_family
 
     return json.loads(Path(recipe_path_for_family(family)).read_text())
+
+
+def _tar_path(dataset: str, subset: str = "rf20vl") -> Path:
+    return Path(config.RF_MOUNT) / f"{subset}-tar" / f"{dataset}.tar"
+
+
+def _extract(dataset: str, dest: Path, subset: str = "rf20vl") -> None:
+    import tarfile
+
+    tar = _tar_path(dataset, subset)
+    if not tar.exists():
+        raise FileNotFoundError(f"{tar} missing: run `taladro rf20 pack` first")
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(tar) as handle:
+        handle.extractall(dest, filter="data")
+
+
+@app.function(
+    image=gpu_image(), volumes={config.RF_MOUNT: rf_volume}, cpu=2.0, memory=4096, timeout=3 * 3600
+)
+def pack(subset: str = "rf20vl") -> dict:
+    """One uncompressed tar per dataset (CPU-only, once), read by `finetune`. Idempotent."""
+    import tarfile
+
+    root = Path(config.RF_MOUNT) / subset
+    out = {}
+    for d in sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        tar = _tar_path(d.name, subset)
+        if not tar.exists():
+            tar.parent.mkdir(parents=True, exist_ok=True)
+            t0 = time.time()
+            tmp = Path("/tmp") / tar.name
+            with tarfile.open(tmp, "w") as handle:
+                handle.add(d, arcname=d.name)
+            shutil.copy2(tmp, tar)
+            tmp.unlink()
+            print(f"{d.name}: packed {tar.stat().st_size / 1e6:.0f} MB in {time.time() - t0:.0f}s")
+        out[d.name] = sha256_file(tar)
+    rf_volume.commit()
+    return out
 
 
 @app.function(image=gpu_image(), cpu=0.5, memory=1024)

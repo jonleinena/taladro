@@ -1,0 +1,557 @@
+{
+  "dev_eval": {
+    "by_model": {
+      "rfdetrn": {
+        "L4": {
+          "batch": 32,
+          "container_age_at_call_s": 11.859051704406738,
+          "faster_coco_eval": true,
+          "first_call_s": 144.47466397285461,
+          "gpu": "L4",
+          "gpu_name": "NVIDIA L4",
+          "identical_across_repeats": true,
+          "mAP": [
+            0.541114730513646,
+            0.541114730513646,
+            0.541114730513646
+          ],
+          "metrics": {
+            "metrics/AR1": 0.4016035591259262,
+            "metrics/AR10": 0.6350782450970223,
+            "metrics/AR100": 0.6817239303347423,
+            "metrics/AR_large": 0.911683077775923,
+            "metrics/AR_max_det": 0.6817239303347423,
+            "metrics/AR_medium": 0.7510618345134512,
+            "metrics/AR_small": 0.420804105701969,
+            "metrics/best_conf": 0.3765997290611267,
+            "metrics/best_conf_f1": 0.7285899585561074,
+            "metrics/mAP50": 0.7372179585468885,
+            "metrics/mAP50(B)": 0.7372179585468885,
+            "metrics/mAP50-95": 0.541114730513646,
+            "metrics/mAP50-95(B)": 0.541114730513646,
+            "metrics/mAP75": 0.5821503658394173,
+            "metrics/mAP_large": 0.7754687077358096,
+            "metrics/mAP_medium": 0.5913464929300132,
+            "metrics/mAP_small": 0.27569750799799814,
+            "metrics/max_det": 100.0,
+            "metrics/precision": 0.541114730513646,
+            "metrics/precision(B)": 0.541114730513646,
+            "metrics/recall": 0.6817239303347423,
+            "metrics/recall(B)": 0.6817239303347423,
+            "speed/images_seen": 5000.0,
+            "speed/inference_ms": 5.424422359466552,
+            "speed/postprocess_ms": 2.7273059368133543,
+            "speed/preprocess_ms": 0.00232548713684082,
+            "speed/total_ms": 11.420728874206544,
+            "speed/total_s": 57.103644371032715
+          },
+          "usd_per_eval_warm": 0.0368400996257019,
+          "usd_per_sec": 0.00029392,
+          "val_s": [
+            138.8870234489441,
+            124.1467432975769,
+            126.5343918800354
+          ],
+          "warm_val_s_mean": 125.34056758880615,
+          "weights_sha256": "9a3506dd031560d90830dde84694e5ffa5bde1dfe2bbe7121790f9968dae62ae"
+        },
+        "T4": {
+          "batch": 32,
+          "container_age_at_call_s": 107.79317259788513,
+          "faster_coco_eval": true,
+          "first_call_s": 134.34466552734375,
+          "gpu": "T4",
+          "gpu_name": "Tesla T4",
+          "identical_across_repeats": true,
+          "mAP": [
+            0.5410773327132586,
+            0.5410773327132586,
+            0.5410773327132586
+          ],
+          "metrics": {
+            "metrics/AR1": 0.40130625223597555,
+            "metrics/AR10": 0.634876968004117,
+            "metrics/AR100": 0.6818544070281547,
+            "metrics/AR_large": 0.9111176514508941,
+            "metrics/AR_max_det": 0.6818544070281547,
+            "metrics/AR_medium": 0.7513112448905852,
+            "metrics/AR_small": 0.4197730800174786,
+            "metrics/best_conf": 0.3766700327396393,
+            "metrics/best_conf_f1": 0.7286127761873883,
+            "metrics/mAP50": 0.7371874361084992,
+            "metrics/mAP50(B)": 0.7371874361084992,
+            "metrics/mAP50-95": 0.5410773327132586,
+            "metrics/mAP50-95(B)": 0.5410773327132586,
+            "metrics/mAP75": 0.5821017397955884,
+            "metrics/mAP_large": 0.7754600673228015,
+            "metrics/mAP_medium": 0.591475390130272,
+            "metrics/mAP_small": 0.27484225989439987,
+            "metrics/max_det": 100.0,
+            "metrics/precision": 0.5410773327132586,
+            "metrics/precision(B)": 0.5410773327132586,
+            "metrics/recall": 0.6818544070281547,
+            "metrics/recall(B)": 0.6818544070281547,
+            "speed/images_seen": 5000.0,
+            "speed/inference_ms": 9.783100986480713,
+            "speed/postprocess_ms": 2.368229341506958,
+            "speed/preprocess_ms": 0.002574300765991211,
+            "speed/total_ms": 14.810203647613527,
+            "speed/total_s": 74.05101823806763
+          },
+          "usd_per_eval_warm": 0.030777634254302976,
+          "usd_per_sec": 0.00023791999999999997,
+          "val_s": [
+            132.9466576576233,
+            129.84932374954224,
+            128.8732237815857
+          ],
+          "warm_val_s_mean": 129.36127376556396,
+          "weights_sha256": "9a3506dd031560d90830dde84694e5ffa5bde1dfe2bbe7121790f9968dae62ae"
+        }
+      },
+      "yolo9s": {
+        "L4": {
+          "batch": 32,
+          "container_age_at_call_s": 10.238218069076538,
+          "faster_coco_eval": true,
+          "first_call_s": 101.44299745559692,
+          "gpu": "L4",
+          "gpu_name": "NVIDIA L4",
+          "identical_across_repeats": true,
+          "mAP": [
+            0.5666879345136852,
+            0.5666879345136852,
+            0.5666879345136852
+          ],
+          "metrics": {
+            "metrics/AR1": 0.41484570504951845,
+            "metrics/AR10": 0.6604767233592574,
+            "metrics/AR100": 0.7023253101455208,
+            "metrics/AR_large": 0.8802575962352853,
+            "metrics/AR_max_det": 0.7023253101455208,
+            "metrics/AR_medium": 0.7704434763462201,
+            "metrics/AR_small": 0.4756474467323825,
+            "metrics/best_conf": 0.26789212226867676,
+            "metrics/best_conf_f1": 0.7299360685246105,
+            "metrics/mAP50": 0.7424847921975383,
+            "metrics/mAP50(B)": 0.7424847921975383,
+            "metrics/mAP50-95": 0.5666879345136852,
+            "metrics/mAP50-95(B)": 0.5666879345136852,
+            "metrics/mAP75": 0.6148453656552645,
+            "metrics/mAP_large": 0.7695648884253707,
+            "metrics/mAP_medium": 0.6181505448618585,
+            "metrics/mAP_small": 0.32820999890647884,
+            "metrics/max_det": 100.0,
+            "metrics/precision": 0.5666879345136852,
+            "metrics/precision(B)": 0.5666879345136852,
+            "metrics/recall": 0.7023253101455208,
+            "metrics/recall(B)": 0.7023253101455208,
+            "speed/images_seen": 5000.0,
+            "speed/inference_ms": 1.615746545791626,
+            "speed/postprocess_ms": 7.000656700134277,
+            "speed/preprocess_ms": 0.1702052593231201,
+            "speed/total_ms": 11.047152185440064,
+            "speed/total_s": 55.23576092720032
+          },
+          "usd_per_eval_warm": 0.024547211969738005,
+          "usd_per_sec": 0.00029392,
+          "val_s": [
+            100.03076148033142,
+            84.36020827293396,
+            82.67307949066162
+          ],
+          "warm_val_s_mean": 83.51664388179779,
+          "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
+        },
+        "T4": {
+          "batch": 32,
+          "container_age_at_call_s": 7.223862171173096,
+          "faster_coco_eval": true,
+          "first_call_s": 115.30878567695618,
+          "gpu": "T4",
+          "gpu_name": "Tesla T4",
+          "identical_across_repeats": true,
+          "mAP": [
+            0.566639240369358,
+            0.566639240369358,
+            0.566639240369358
+          ],
+          "metrics": {
+            "metrics/AR1": 0.414767688556501,
+            "metrics/AR10": 0.660464030631494,
+            "metrics/AR100": 0.7022620192918139,
+            "metrics/AR_large": 0.8802276971434118,
+            "metrics/AR_max_det": 0.7022620192918139,
+            "metrics/AR_medium": 0.7703899452641929,
+            "metrics/AR_small": 0.47556949115749975,
+            "metrics/best_conf": 0.26812607049942017,
+            "metrics/best_conf_f1": 0.7298631157463451,
+            "metrics/mAP50": 0.7424513251829092,
+            "metrics/mAP50(B)": 0.7424513251829092,
+            "metrics/mAP50-95": 0.566639240369358,
+            "metrics/mAP50-95(B)": 0.566639240369358,
+            "metrics/mAP75": 0.6146228877786448,
+            "metrics/mAP_large": 0.7696452014271584,
+            "metrics/mAP_medium": 0.6181112737771296,
+            "metrics/mAP_small": 0.32815165994084466,
+            "metrics/max_det": 100.0,
+            "metrics/precision": 0.566639240369358,
+            "metrics/precision(B)": 0.566639240369358,
+            "metrics/recall": 0.7022620192918139,
+            "metrics/recall(B)": 0.7022620192918139,
+            "speed/images_seen": 5000.0,
+            "speed/inference_ms": 3.356997585296631,
+            "speed/postprocess_ms": 9.920164442062378,
+            "speed/preprocess_ms": 0.1698293685913086,
+            "speed/total_ms": 15.363208866119384,
+            "speed/total_s": 76.81604433059692
+          },
+          "usd_per_eval_warm": 0.024784625650901792,
+          "usd_per_sec": 0.00023791999999999997,
+          "val_s": [
+            113.65666508674622,
+            104.77744889259338,
+            103.56674790382385
+          ],
+          "warm_val_s_mean": 104.17209839820862,
+          "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
+        }
+      }
+    },
+    "cheapest_gpu": {
+      "rfdetrn": "T4",
+      "yolo9s": "L4"
+    },
+    "cpu": 4.0,
+    "memory_mib": 16384,
+    "price_source": "https://modal.com/pricing, read 2026-12-14",
+    "split": "dev"
+  },
+  "dev_eval_cpu8_experiment": {
+    "conclusion": "no speedup over cpu=4/workers=4; mAP unchanged by worker count. Keep cpu=4.",
+    "cpu": 8.0,
+    "gpu": "T4",
+    "memory_mib": 16384,
+    "repeats": 2,
+    "rfdetrn": {
+      "loop_s": [
+        74.8,
+        76.4
+      ],
+      "mAP": [
+        0.54108,
+        0.54108
+      ],
+      "usd_per_eval_warm": 0.0387,
+      "val_s": [
+        142.4,
+        133.2
+      ]
+    },
+    "workers": 8,
+    "yolo9s": {
+      "loop_s": [
+        76.3,
+        74.5
+      ],
+      "mAP": [
+        0.56664,
+        0.56664
+      ],
+      "usd_per_eval_warm": 0.0295,
+      "val_s": [
+        114.2,
+        101.7
+      ]
+    }
+  },
+  "eval_gpu_choice": {
+    "gpu": "T4",
+    "reason": "cheapest or tied per dev eval for both models (yolo9s T4 0.0248 vs L4 0.0245 USD; rfdetrn T4 0.0308 vs L4 0.0368 USD); one GPU type for both runs because mAP differs across GPU types in the 5th decimal"
+  },
+  "rf20_finetune": {
+    "gpu": "L40S",
+    "rfdetrn": {
+      "aerial-airport@E1": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 58,
+          "gradient_accumulation_steps": 4,
+          "num_train_images": 233,
+          "physical_batch": 4,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 1,
+        "dataset": "aerial-airport",
+        "epochs": 1,
+        "gpu_name": "NVIDIA L40S",
+        "model": "rfdetrn",
+        "num_train_images": 233,
+        "recipe_sha256": "e3d4d779738085d6ce6f1775a47ee4e21547626067a1bf2350e2e2de43e30a5c",
+        "seed": 0,
+        "test": {
+          "AR1": 0.047311827956989246,
+          "AR10": 0.3059139784946237,
+          "AR100": 0.478225806451613,
+          "AR_large": -1.0,
+          "AR_max_det": 0.4884408602150538,
+          "AR_medium": 0.6312977099236641,
+          "AR_small": 0.412396694214876,
+          "mAP": 0.3680530266641989,
+          "mAP50": 0.7558229418696858,
+          "mAP75": 0.3195859102367496,
+          "mAP_large": -1.0,
+          "mAP_medium": 0.556400477111743,
+          "mAP_small": 0.24761620827731026,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 4.340615510940552,
+          "test_s": 2.8502728939056396,
+          "total_s": 44.03195548057556,
+          "train_s": 30.400930881500244
+        },
+        "train_s_per_image_epoch": 0.13047609820386372,
+        "usd": 0.03209225043246269,
+        "valid_mAP50_95": 0.2610220933520285,
+        "weights": "base",
+        "weights_sha256": "9a3506dd031560d90830dde84694e5ffa5bde1dfe2bbe7121790f9968dae62ae"
+      },
+      "defect-detection@E1": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 328,
+          "gradient_accumulation_steps": 4,
+          "num_train_images": 1313,
+          "physical_batch": 4,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 1,
+        "dataset": "defect-detection",
+        "epochs": 1,
+        "gpu_name": "NVIDIA L40S",
+        "model": "rfdetrn",
+        "num_train_images": 1313,
+        "recipe_sha256": "e3d4d779738085d6ce6f1775a47ee4e21547626067a1bf2350e2e2de43e30a5c",
+        "seed": 0,
+        "test": {
+          "AR1": 0.48568660377728834,
+          "AR10": 0.7210879158880641,
+          "AR100": 0.7409788117203484,
+          "AR_large": 0.742172914831279,
+          "AR_max_det": 0.742172914831279,
+          "AR_medium": -1.0,
+          "AR_small": -1.0,
+          "mAP": 0.5622233067403583,
+          "mAP50": 0.8540318752393157,
+          "mAP75": 0.6242734629494495,
+          "mAP_large": 0.5622374799155718,
+          "mAP_medium": -1.0,
+          "mAP_small": -1.0,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 1798.4547114372253,
+          "test_s": 34.179184913635254,
+          "total_s": 2063.0944287776947,
+          "train_s": 217.14168286323547
+        },
+        "train_s_per_image_epoch": 0.16537828093163404,
+        "usd": 1.503665743470335,
+        "valid_mAP50_95": 0.5451602551493332,
+        "weights": "base",
+        "weights_sha256": "9a3506dd031560d90830dde84694e5ffa5bde1dfe2bbe7121790f9968dae62ae"
+      },
+      "defect-detection@E2": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 328,
+          "gradient_accumulation_steps": 4,
+          "num_train_images": 1313,
+          "physical_batch": 4,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 2,
+        "dataset": "defect-detection",
+        "epochs": 2,
+        "gpu_name": "NVIDIA L40S",
+        "model": "rfdetrn",
+        "num_train_images": 1313,
+        "recipe_sha256": "f43a00a5d75df2d652012d73342d35248f9ddf56d2c2c13c0a33a7a5400ee630",
+        "seed": 0,
+        "test": {
+          "AR1": 0.48010553176959486,
+          "AR10": 0.7240634295761567,
+          "AR100": 0.7483460661946644,
+          "AR_large": 0.7490434021006933,
+          "AR_max_det": 0.7490434021006933,
+          "AR_medium": -1.0,
+          "AR_small": -1.0,
+          "mAP": 0.6418355673779449,
+          "mAP50": 0.9519001297722045,
+          "mAP75": 0.7348848934740407,
+          "mAP_large": 0.6419047398757544,
+          "mAP_medium": -1.0,
+          "mAP_small": -1.0,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 678.0178029537201,
+          "test_s": 33.20974850654602,
+          "total_s": 1071.9820301532745,
+          "train_s": 357.04247307777405
+        },
+        "train_s_per_image_epoch": 0.13596438426419424,
+        "usd": 0.7813033828569126,
+        "valid_mAP50_95": 0.6301232449977227,
+        "weights": "base",
+        "weights_sha256": "9a3506dd031560d90830dde84694e5ffa5bde1dfe2bbe7121790f9968dae62ae"
+      }
+    },
+    "usd_per_sec": 0.00072884,
+    "yolo9s": {
+      "aerial-airport@E1": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 14,
+          "gradient_accumulation_steps": 1,
+          "num_train_images": 233,
+          "physical_batch": 16,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 1,
+        "dataset": "aerial-airport",
+        "epochs": 1,
+        "gpu_name": "NVIDIA L40S",
+        "model": "yolo9s",
+        "num_train_images": 233,
+        "recipe_sha256": "c1fa2c17e744328ad3535e815a323db64e5fd3b40bf47e35d8f224af092b0c70",
+        "seed": 0,
+        "test": {
+          "AR1": 0.00913978494623656,
+          "AR10": 0.05403225806451613,
+          "AR100": 0.15779569892473116,
+          "AR_large": -1.0,
+          "AR_max_det": 0.2456989247311828,
+          "AR_medium": 0.3778625954198473,
+          "AR_small": 0.17520661157024792,
+          "mAP": 0.02101354238474116,
+          "mAP50": 0.08629090859568993,
+          "mAP75": 0.0027048702251202803,
+          "mAP_large": -1.0,
+          "mAP_medium": 0.057842463971256065,
+          "mAP_small": 0.012470484902956745,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 13.877065658569336,
+          "test_s": 3.729511260986328,
+          "total_s": 33.415019035339355,
+          "train_s": 7.307307004928589
+        },
+        "train_s_per_image_epoch": 0.031361832639178494,
+        "usd": 0.024354202473716738,
+        "valid_mAP50_95": 0.01733889595380653,
+        "weights": "base",
+        "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
+      },
+      "defect-detection@E1": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 82,
+          "gradient_accumulation_steps": 1,
+          "num_train_images": 1313,
+          "physical_batch": 16,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 1,
+        "dataset": "defect-detection",
+        "epochs": 1,
+        "gpu_name": "NVIDIA L40S",
+        "model": "yolo9s",
+        "num_train_images": 1313,
+        "recipe_sha256": "c1fa2c17e744328ad3535e815a323db64e5fd3b40bf47e35d8f224af092b0c70",
+        "seed": 0,
+        "test": {
+          "AR1": 0.4053994569291106,
+          "AR10": 0.61236766481414,
+          "AR100": 0.62432942981871,
+          "AR_large": 0.62432942981871,
+          "AR_max_det": 0.62432942981871,
+          "AR_medium": -1.0,
+          "AR_small": -1.0,
+          "mAP": 0.33691053523871567,
+          "mAP50": 0.5499203514606783,
+          "mAP75": 0.33314446585877916,
+          "mAP_large": 0.33692044231253887,
+          "mAP_medium": -1.0,
+          "mAP_small": -1.0,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 1798.7986280918121,
+          "test_s": 24.184361457824707,
+          "total_s": 1862.3533673286438,
+          "train_s": 29.8203604221344
+        },
+        "train_s_per_image_epoch": 0.022711622560650725,
+        "usd": 1.3573576282438087,
+        "valid_mAP50_95": 0.3420977495099843,
+        "weights": "base",
+        "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
+      },
+      "defect-detection@E2": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 82,
+          "gradient_accumulation_steps": 1,
+          "num_train_images": 1313,
+          "physical_batch": 16,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 2,
+        "dataset": "defect-detection",
+        "epochs": 2,
+        "gpu_name": "NVIDIA L40S",
+        "model": "yolo9s",
+        "num_train_images": 1313,
+        "recipe_sha256": "ca9c5ae59b866f576f13172662481e7e853688dee9583a17b4be35cdccda345c",
+        "seed": 0,
+        "test": {
+          "AR1": 0.4615776788695235,
+          "AR10": 0.694775511165842,
+          "AR100": 0.7010079508259754,
+          "AR_large": 0.7010079508259754,
+          "AR_max_det": 0.7010079508259754,
+          "AR_medium": -1.0,
+          "AR_small": -1.0,
+          "mAP": 0.4924733554977824,
+          "mAP50": 0.7672832810176324,
+          "mAP75": 0.5489248798443973,
+          "mAP_large": 0.49247377879061965,
+          "mAP_medium": -1.0,
+          "mAP_small": -1.0,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 677.3415946960449,
+          "test_s": 20.600237131118774,
+          "total_s": 802.879499912262,
+          "train_s": 103.50532150268555
+        },
+        "train_s_per_image_epoch": 0.03941558320742024,
+        "usd": 0.585170694716053,
+        "valid_mAP50_95": 0.47898034822799884,
+        "weights": "base",
+        "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
+      }
+    }
+  },
+  "updated": "2026-12-14T15:35:36Z"
+}

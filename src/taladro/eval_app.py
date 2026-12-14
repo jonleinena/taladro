@@ -10,14 +10,13 @@ config.EVAL_GPUS by the caller.
 
 from __future__ import annotations
 
-import hashlib
 import time
-from pathlib import Path
 
 import modal
 
 from taladro import config
 from taladro.images import gpu_image
+from taladro.weights import ensure_base, sha256_file
 
 app = modal.App(config.EVAL_APP)
 
@@ -25,21 +24,20 @@ coco_volume = modal.Volume.from_name(config.COCO_VOLUME, version=2)
 weights_volume = modal.Volume.from_name(config.WEIGHTS_VOLUME, version=2)
 
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def _scalars(results: dict) -> dict:
-    return {k: float(v) for k, v in results.items() if isinstance(v, (int, float))}
+    """Plain-float metrics (numpy / torch scalars converted) so results unpickle without torch."""
+    import numbers
+
+    out = {}
+    for key, value in results.items():
+        if isinstance(value, numbers.Number) or getattr(value, "ndim", None) == 0:
+            out[str(key)] = float(value)
+    return out
 
 
 @app.cls(
     image=gpu_image(),
-    gpu=config.EVAL_GPUS[0],
+    gpu=config.EVAL_GPU,
     cpu=config.EVAL_CPU,
     memory=config.EVAL_MEMORY_MIB,
     volumes={config.COCO_MOUNT: coco_volume, config.WEIGHTS_MOUNT: weights_volume},
@@ -51,19 +49,6 @@ class Evaluator:
     def start(self) -> None:
         self.started = time.time()
 
-    def base_weights(self, model_key: str) -> Path:
-        """Base checkpoint on the weights Volume, downloaded from LibreYOLO's HF repo once."""
-        spec = config.MODELS[model_key]
-        path = Path(config.WEIGHTS_MOUNT) / "base" / spec.weight_file
-        if not path.exists():
-            from libreyolo.utils.download import download_weights
-
-            weights_volume.reload()
-            if not path.exists():
-                download_weights(str(path), spec.size)
-                weights_volume.commit()
-        return path
-
     @modal.method()
     def score(
         self,
@@ -73,14 +58,37 @@ class Evaluator:
         workers: int = 4,
         faster_coco_eval: bool = True,
         repeats: int = 1,
+    ) -> str:
+        """Score base weights `repeats` times in this container (determinism, warm timing).
+
+        Returns JSON text, never Python objects: callers do not have torch installed, and any
+        torch/numpy object in a pickled result (or exception) would fail to unpickle there.
+        Remote errors come back as {"error": <traceback>}.
+        """
+        import json
+        import traceback
+
+        try:
+            result = self._score(model_key, split, batch, workers, faster_coco_eval, repeats)
+        except Exception:
+            result = {"error": traceback.format_exc()}
+        return json.dumps(result, default=str)
+
+    def _score(
+        self,
+        model_key: str,
+        split: str,
+        batch: int,
+        workers: int,
+        faster_coco_eval: bool,
+        repeats: int,
     ) -> dict:
-        """Score base weights `repeats` times in this container (determinism, warm timing)."""
         import torch
         from libreyolo import LibreYOLO
 
         call_start = time.time()
         spec = config.MODELS[model_key]
-        weights = self.base_weights(model_key)
+        weights = ensure_base(model_key, weights_volume)
         t0 = time.time()
         model = LibreYOLO(model_path=str(weights), size=spec.size, device="cuda")
         load_s = time.time() - t0
@@ -109,7 +117,7 @@ class Evaluator:
             "faster_coco_eval": faster_coco_eval,
             "runs": runs,
             "gpu_name": torch.cuda.get_device_name(0),
-            "torch": torch.__version__,
+            "torch": str(torch.__version__),
             "timing": {
                 "container_age_at_call_s": call_start - self.started,
                 "load_s": load_s,

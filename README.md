@@ -10,4 +10,3 @@ one edits a detector's weights (and its architecture) directly, without gradient
 hill-climbs a fixed metric. An improvement is a git commit, and git history is the record of
 every result.
 
-Status: plan, nothing implemented yet. See [SPEC.md](SPEC.md) for the full design.

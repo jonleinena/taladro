@@ -171,6 +171,25 @@ results.tsv                      # every attempt, kept or not: commit, dev_map, 
 
 ---
 
+## 3b. Live val2017 scoreboard (user decision, 2026-12-14)
+
+You see COCO val2017 for every merge, and agents and the orchestrator stay blind to it.
+
+- **Watcher:** a scheduled Modal function (`taladro-sealed` app) polls `master`. When `BEST`
+  changes, it rebuilds that commit's weights (by hash, from the weights Volume), scores val2017 with
+  the same frozen eval path and GPU as dev, appends to `history.tsv` and renders `plot.png`
+  (val2017 mAP vs merge, one line per model, with the base model as the reference line).
+- **Destination:** a separate private repo (`taladro-val`). It holds only the scoreboard
+  (`history.tsv`, `plot.png`, a `README.md` that embeds the plot). The watcher writes it with its own
+  deploy key, and no agent or orchestrator key can read it. A branch of `GITHUB_REPO` is not enough,
+  because the agent deploy key can read every branch.
+- **Isolation:** the watcher, the sealed split and the scoreboard key live in a Modal environment
+  that the sandboxes' `taladro-modal` token cannot access, so no agent can call a sealed scorer.
+- `master`'s README carries the dev hill-climb plot. val2017 appears there only when you choose to
+  publish a milestone.
+
+---
+
 ## 4. Rules (enforced by the eval function, not trusted to agents)
 
 - **No backprop.** Edits run with gradients disabled, and `backward` / `autograd.grad` patched to
@@ -239,6 +258,15 @@ exceeds that noise.
 and for the base, both run by Taladro. The published numbers are only a sanity check:
 RF-DETR-N 57.4. The published YOLOv9-S 55.9 predates LibreYOLO's YOLOv9 training fixes (PGI,
 letterbox, label cap), so it is not a valid baseline.
+
+---
+
+**Scope decision (2026-12-14, budget):** RF20 / RF100-VL transfer is measured for YOLOv9-s only
+for now. RF-DETR-n is still searched and promoted on COCO (dev, sealed val2017), but its RF20
+baselines and finalists are deferred until it shows a sealed val2017 gain worth paying to confirm.
+Phase 0 measured RF-DETR-n fine-tunes at about 8x the cost of YOLOv9-s per epoch (physical batch 4,
+per-epoch validation): see `bench/costs.json`. The full RF100-VL run is out of scope until a YOLO
+result justifies it.
 
 ---
 
