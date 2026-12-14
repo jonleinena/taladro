@@ -98,7 +98,15 @@ SPLITS = ("smoke", "dev", "calib", "sealed")
 
 # --- Local .env -------------------------------------------------------------------------------
 
-REQUIRED_ENV = ("OPENAI_API_KEY", "CODEX_MODEL", "GITHUB_REPO", "GITHUB_TOKEN", "ROBOFLOW_API_KEY")
+REQUIRED_ENV = (
+    "OPENAI_API_KEY",
+    "CODEX_MODEL",
+    "GITHUB_REPO",
+    "GITHUB_TOKEN",
+    "ROBOFLOW_API_KEY",
+    "MODAL_TOKEN_ID",
+    "MODAL_TOKEN_SECRET",
+)
 
 
 def load_env(path: Path | None = None) -> dict[str, str]:

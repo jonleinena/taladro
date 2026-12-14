@@ -46,16 +46,22 @@ configuration values.
 | `CODEX_MODEL` | model slug passed to `codex exec -m` | `taladro-openai` |
 | `GITHUB_REPO` | URL of this repo: harness and experiments together (section 3) | `taladro-git-agent`, `taladro-git-orchestrator` |
 | `GITHUB_TOKEN` | fine-grained PAT on `GITHUB_REPO`, used **only by `taladro setup`** to create deploy keys and the `master` ruleset (needs Administration + Contents write). It never enters a sandbox. | none |
-| `ROBOFLOW_API_KEY` | RF20-VL / RF100-VL download only (section 4b); **not in `.env` yet** | `taladro-roboflow` |
+| `ROBOFLOW_API_KEY` | RF20-VL / RF100-VL download only (section 4b) | `taladro-roboflow` |
+| `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET` | Modal token the sandboxes use to call `eval_dev` | `taladro-modal` |
 
 - **Reasoning effort:** Codex runs at its default reasoning effort. Taladro passes no override.
   If an override is added later, it goes in `.env` as `CODEX_REASONING_EFFORT` and is unset by default.
 - **Secret creation:** `taladro setup` loads `.env` and creates or updates each Modal Secret
   (`modal.Secret.from_dict`, idempotent). It reports any missing variable and stops. It does not
   ask for values.
-- **Modal token for sandboxes:** agents call `eval_dev` with a Modal token. That token is not in
-  `.env`. The user creates `taladro-modal` (`MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`) once, and
-  `taladro setup` checks that it exists.
+- **Modal token for sandboxes:** agents call `eval_dev` with the Modal token from `.env`.
+  `taladro setup` stores it as `taladro-modal` and checks that it can look up the deployed eval app.
+  Accepted risk (user decision, 2026-12-15): this is a full workspace token, so an agent could in
+  principle start its own Modal jobs and get around the GPU-USD cap, which only `eval_dev` enforces.
+  Watch spend with `modal billing summary`. The scoped alternative, if this ever bites: an
+  authenticated eval web endpoint plus a proxy token, so a sandbox can reach `eval_dev` and nothing
+  else. Because the token is workspace-wide, the sealed watcher's isolation (section 3b) also needs
+  that scoped setup or a separate workspace before Phase 1 ends.
 - **Git credentials:** `taladro setup` generates two SSH deploy keys with write access, registers
   them on `GITHUB_REPO` with the PAT, and stores each private key as a Modal Secret:
   `taladro-git-agent` (all agents share it) and `taladro-git-orchestrator`. It also creates the

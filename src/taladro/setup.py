@@ -1,7 +1,8 @@
 """`taladro setup`: idempotent creation of every Modal resource Taladro needs.
 
-Phase 0 scope: Modal Secrets built from `.env`, Volumes, the `taladro-modal` check and the
-deployed eval app. Git deploy keys and the `master` ruleset arrive with Phase 1.
+Phase 0 scope: Modal Secrets built from `.env` (including the sandboxes' `taladro-modal` token),
+Volumes, the deployed eval app and a check that the token reaches it.
+Git deploy keys and the `master` ruleset arrive with Phase 1.
 Secret values are never printed or logged: only names are reported.
 """
 
@@ -18,6 +19,7 @@ from taladro import config
 SECRETS_FROM_ENV = {
     config.SECRET_OPENAI: ("OPENAI_API_KEY", "CODEX_MODEL"),
     config.SECRET_ROBOFLOW: ("ROBOFLOW_API_KEY",),
+    config.SECRET_MODAL: ("MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET"),
 }
 
 VOLUMES = (config.COCO_VOLUME, config.WEIGHTS_VOLUME, config.RF_VOLUME)
@@ -44,16 +46,18 @@ def ensure_volumes() -> None:
         print(f"volume {name}: {'exists' if name in existing else 'created'}")
 
 
-def check_modal_token_secret() -> bool:
-    if config.SECRET_MODAL in _existing(modal.Secret.objects):
-        print(f"secret {config.SECRET_MODAL}: exists")
-        return True
-    print(
-        f"secret {config.SECRET_MODAL}: MISSING. Create it once with "
-        f"`modal secret create {config.SECRET_MODAL} MODAL_TOKEN_ID=... MODAL_TOKEN_SECRET=...`. "
-        "Agent sandboxes need it from Phase 1 on."
-    )
-    return False
+def check_modal_token(env: dict[str, str]) -> bool:
+    """The `.env` token (the one sandboxes get) can look up the deployed eval app."""
+    client = modal.Client.from_credentials(env["MODAL_TOKEN_ID"], env["MODAL_TOKEN_SECRET"])
+    try:
+        modal.Cls.from_name(
+            config.EVAL_APP, "Evaluator", environment_name=config.MODAL_ENVIRONMENT, client=client
+        ).hydrate()
+    except Exception as exc:  # report the type only: messages could echo request details
+        print(f"secret {config.SECRET_MODAL}: token check FAILED ({type(exc).__name__})")
+        return False
+    print(f"secret {config.SECRET_MODAL}: token reaches {config.EVAL_APP}")
+    return True
 
 
 def deploy_eval_app() -> None:
@@ -72,7 +76,8 @@ def run() -> int:
         return 1
     sync_secrets(env)
     ensure_volumes()
-    check_modal_token_secret()  # a warning in Phase 0; required from Phase 1
     deploy_eval_app()
+    if not check_modal_token(env):
+        return 1
     print("setup: done")
     return 0
