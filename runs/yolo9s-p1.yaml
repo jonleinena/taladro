@@ -1,0 +1,6 @@
+# Phase 1: one agent, one hour, YOLOv9-s (SPEC section 6).
+run: p1
+model: yolo9s
+hours: 1
+usd_cap: 2.0      # GPU-USD charged by eval_dev for this run; eval_dev refuses calls above it
+agents: 1         # directions/agent-<k>.md must exist under exp/yolo9s/p1/
