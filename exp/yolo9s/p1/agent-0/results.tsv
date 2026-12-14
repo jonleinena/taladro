@@ -1,2 +1,4 @@
 time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-14T23:44:21Z	-	base	base	0.56664	0	baseline	0.0294	0.0294	parent weights, no edit
+2026-12-14T23:54:25Z	0001_prior.py	base	60367a9d38e9	0.56652	-0.00012	discard	0.0251	0.0612	Correct 12% of centered class-scale log frequency residual from calib.
+2026-12-14T23:56:44Z	0002_temperature.py	base	9fadd5815a95	0.56677	+0.00013	keep	0.0256	0.0901	Sharpen P5 relative to P3 around logit .2 based on calib IoU coverage (0.09)

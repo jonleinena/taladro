@@ -1,0 +1,19 @@
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "smoke",
+  "gpu": "T4",
+  "parent": "base",
+  "child": "9fadd5815a952d8163fa408320ae3339610a68a06ba2d2132a37dc835acf2251",
+  "name": "0002_temperature",
+  "mAP": 0.7466314426314427,
+  "mAP50": 0.926797192539767,
+  "parent_mAP": 0.7459846240654261,
+  "cached_score": false,
+  "edit_s": 0.9286999702453613,
+  "val_s": 8.671563386917114,
+  "usd": 0.0032207405538177488,
+  "run_spent_usd": 0.06447055678588867,
+  "usd_cap": 2.0
+}
