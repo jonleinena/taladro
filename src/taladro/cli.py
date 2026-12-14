@@ -79,6 +79,13 @@ def cmd_rf20(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_plot(args: argparse.Namespace) -> int:
+    from taladro import plot
+
+    print(f"wrote {plot.baseline_val2017()}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="taladro")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -109,6 +116,9 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("what", choices=["facts", "pack", "recipes"])
     p.add_argument("--epochs", type=int, default=1, help="E for `recipes`")
 
+    p = sub.add_parser("plot", help="render plots from bench/*.json")
+    p.add_argument("what", choices=["baselines"])
+
     args = parser.parse_args(argv)
     # Pin the Modal environment before any modal import, for this process and its children.
     os.environ["MODAL_ENVIRONMENT"] = config.MODAL_ENVIRONMENT
@@ -118,6 +128,7 @@ def main(argv: list[str] | None = None) -> None:
         "score": cmd_score,
         "bench": cmd_bench,
         "rf20": cmd_rf20,
+        "plot": cmd_plot,
     }
     handler = handlers[args.command]
     sys.exit(handler(args))

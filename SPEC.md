@@ -329,6 +329,11 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
    dev eval on each GPU type and pick the cheapest. Check that the same weights always give the same mAP.
    Download RF20-VL. Run the RF20-short baseline for both models under seeds 0 and 1: this gives
    the cost per fine-tune (which sets E) and the seed noise floor.
+   **Status (2026-12-15): done, except the RF20-short baselines, which are deferred** (user
+   decision). On a T4, 2 seeds at E=10 project to about $19 of the remaining ~$24. They run, for
+   YOLOv9-s only, once a YOLO edit shows a sealed val2017 gain: `taladro rf20 recipes --epochs E`,
+   then `taladro bench rf20-baseline --models yolo9s --seeds 0 1`. The fine-tune cost was measured
+   (`bench/costs.json`, `rf20_finetune`).
 1. **One agent, one hour,** on YOLOv9-s. Check commits, `results.tsv`, the rules and `plot.py` end to end.
    Check that a push to `master` with the agent key is rejected and one with the orchestrator key goes through.
 2. **Orchestrator + 2 agents, short run.** Check the redirects, `findings.md`, spawn/stop, and
