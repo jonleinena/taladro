@@ -550,8 +550,118 @@
         "valid_mAP50_95": 0.47898034822799884,
         "weights": "base",
         "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
+      },
+      "defect-detection@E2@L40S": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 82,
+          "gradient_accumulation_steps": 1,
+          "num_train_images": 1313,
+          "physical_batch": 16,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 2,
+        "dataset": "defect-detection",
+        "epochs": 2,
+        "gpu": "L40S",
+        "gpu_name": "NVIDIA L40S",
+        "gpu_usage_during_train": {
+          "mem_max_mib": 10275,
+          "samples": 103,
+          "util_ge_80_fraction": 0.1650485436893204,
+          "util_mean_pct": 20.019417475728154,
+          "util_median_pct": 0
+        },
+        "model": "yolo9s",
+        "num_train_images": 1313,
+        "recipe_sha256": "ca9c5ae59b866f576f13172662481e7e853688dee9583a17b4be35cdccda345c",
+        "seed": 0,
+        "test": {
+          "AR1": 0.4787908560736504,
+          "AR10": 0.7099610561194113,
+          "AR100": 0.7144780833019712,
+          "AR_large": 0.7144780833019712,
+          "AR_max_det": 0.7144780833019712,
+          "AR_medium": -1.0,
+          "AR_small": -1.0,
+          "mAP": 0.5071708269397884,
+          "mAP50": 0.7783036987328222,
+          "mAP75": 0.554202744571923,
+          "mAP_large": 0.5071720717746677,
+          "mAP_medium": -1.0,
+          "mAP_small": -1.0,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 4.63802695274353,
+          "test_s": 21.542597770690918,
+          "total_s": 130.85060667991638,
+          "train_s": 103.14393329620361
+        },
+        "train_s_per_image_epoch": 0.03927796393610191,
+        "usd": 0.09536915617259026,
+        "usd_per_sec": 0.00072884,
+        "valid_mAP50_95": 0.5007047297708036,
+        "weights": "base",
+        "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
+      },
+      "defect-detection@E2@T4": {
+        "batch_plan": {
+          "effective_batch": 16,
+          "expected_batches_per_epoch_minimum": 82,
+          "gradient_accumulation_steps": 1,
+          "num_train_images": 1313,
+          "physical_batch": 16,
+          "run_variant": "primary",
+          "selection_reason": null
+        },
+        "best_epoch": 2,
+        "dataset": "defect-detection",
+        "epochs": 2,
+        "gpu": "T4",
+        "gpu_name": "Tesla T4",
+        "gpu_usage_during_train": {
+          "mem_max_mib": 9363,
+          "samples": 190,
+          "util_ge_80_fraction": 0.6157894736842106,
+          "util_mean_pct": 61.026315789473685,
+          "util_median_pct": 84
+        },
+        "model": "yolo9s",
+        "num_train_images": 1313,
+        "recipe_sha256": "ca9c5ae59b866f576f13172662481e7e853688dee9583a17b4be35cdccda345c",
+        "seed": 0,
+        "test": {
+          "AR1": 0.47300677252722967,
+          "AR10": 0.703687967689022,
+          "AR100": 0.7081190973054873,
+          "AR_large": 0.7081190973054873,
+          "AR_max_det": 0.7081190973054873,
+          "AR_medium": -1.0,
+          "AR_small": -1.0,
+          "mAP": 0.49400823357805806,
+          "mAP50": 0.7688128240320348,
+          "mAP75": 0.5421698124435776,
+          "mAP_large": 0.4940101332513559,
+          "mAP_medium": -1.0,
+          "mAP_small": -1.0,
+          "max_det": 500
+        },
+        "timing": {
+          "copy_s": 6.872642993927002,
+          "test_s": 34.85507345199585,
+          "total_s": 234.21249794960022,
+          "train_s": 190.68648266792297
+        },
+        "train_s_per_image_epoch": 0.07261480680423571,
+        "usd": 0.07631580033189773,
+        "usd_per_sec": 0.00032584,
+        "valid_mAP50_95": 0.48574319720740217,
+        "weights": "base",
+        "weights_sha256": "4ea4a3591c27c66769702bdba5703920d2eb03bbb427e37ed461fcd65e083fb2"
       }
     }
   },
-  "updated": "2026-12-14T15:35:36Z"
+  "updated": "2026-12-14T16:40:52Z"
 }

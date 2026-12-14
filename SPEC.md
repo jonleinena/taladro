@@ -77,7 +77,7 @@ The limit is Modal GPU credit. Tokens are plentiful, so the parallelism is there
 exploration, not to save time.
 
 **Hardware and budget (user constraint, 2026-12-14):** $30 of Modal credit in total. Validations
-(dev/sealed evals, `eval_dev`) run only on T4 or L4. RF20 fine-tunes run on L40S. Every Taladro
+(dev/sealed evals, `eval_dev`) run only on T4 or L4. RF20 fine-tunes run on T4 too: measured 2026-12-15, an L40S sat about 80% idle on the data loader and cost about 20% more per fine-tune. Every Taladro
 resource lives in the `taladro` Modal environment.
 
 ---
@@ -173,12 +173,25 @@ results.tsv                      # every attempt, kept or not: commit, dev_map, 
 
 ## 3b. Live val2017 scoreboard (user decision, 2026-12-14)
 
-You see COCO val2017 for every merge, and agents and the orchestrator stay blind to it.
+You see COCO val2017 for every kept candidate and every merge, and agents and the orchestrator stay blind to it.
 
-- **Watcher:** a scheduled Modal function (`taladro-sealed` app) polls `master`. When `BEST`
-  changes, it rebuilds that commit's weights (by hash, from the weights Volume), scores val2017 with
-  the same frozen eval path and GPU as dev, appends to `history.tsv` and renders `plot.png`
-  (val2017 mAP vs merge, one line per model, with the base model as the reference line).
+- **Candidate log:** every `eval_dev` call already saves the child weights by hash. It also appends
+  one row to a log on the Volume: weights hash, parent hash, model, agent, dev mAP, GPU-seconds.
+  The same log feeds the orchestrator's budget tracking. Whether a candidate was kept is only known
+  after the agent commits, so the watcher reads it from git: a kept candidate is a hash that appears
+  in `weights.sha256` in some commit on an agent branch (the watcher has its own read-only key to
+  `GITHUB_REPO`).
+- **Scope (user decision, 2026-12-15): every kept commit,** that is every candidate whose dev mAP
+  beat its branch best (step 5 of the loop), plus every `BEST` change on `master`. Discarded
+  attempts are not scored. Measured cost: one val2017 eval is about the same as one dev eval (5,000
+  images each), about $0.025 for YOLOv9-s and $0.031 for RF-DETR-n on a T4.
+- **Watcher:** a scheduled Modal function (`taladro-sealed` app) reads the log every few minutes,
+  loads each new kept hash from the weights Volume, scores val2017 with the same frozen eval path
+  and GPU type as dev, appends to `history.tsv` and renders `plot.png` with two panels:
+  1. val2017 mAP over time, one dot per kept candidate coloured by agent, a step line for the
+     `master` best, and the base model as the reference line (one panel per model);
+  2. dev mAP vs val2017 mAP, one point per kept candidate, which shows whether dev gains (dev is a
+     train2017 slice) carry over to val2017.
 - **Destination:** a separate private repo (`taladro-val`). It holds only the scoreboard
   (`history.tsv`, `plot.png`, a `README.md` that embeds the plot). The watcher writes it with its own
   deploy key, and no agent or orchestrator key can read it. A branch of `GITHUB_REPO` is not enough,

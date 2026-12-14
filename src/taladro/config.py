@@ -46,7 +46,7 @@ EVAL_GPUS = ("T4", "L4")  # validations only on these
 # Chosen in Phase 0 (bench/costs.json: eval_gpu_choice). mAP differs across GPU types in the 5th
 # decimal, so every score a run compares must come from this one GPU type.
 EVAL_GPU = "T4"
-TRAIN_GPU = "L40S"  # RF20 fine-tunes
+TRAIN_GPU = "T4"  # RF20 fine-tunes
 EVAL_CPU = 4.0
 EVAL_MEMORY_MIB = 16384
 TRAIN_CPU = 8.0
