@@ -1,3 +1,1 @@
-# Anchor tower BN moments
-
-First compare stored and observed BN input moments by scale in head.anchor_convs using representative calib images and inference preprocessing. Try a 5% blend toward pooled moments on the stage with the clearest consistent mismatch. Class tower blending helped in p2 (b60a214), and a mismatch here could distort box distances. Isolate scales if useful. Avoid class and neck BN, final DFL logits and full moment replacement.
+Adopt agent-3 if ahead. Transfer e1bc526 first since central P3 means gained most recently. Isolate variance next if warranted. Avoid costly P4/P5 full means.
