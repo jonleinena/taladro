@@ -12,3 +12,22 @@ probe.py: seed 890, groups of 48 calib frames. +2% first group and -2% second, f
 0005_fusion8 neck.elan_down1.conv1.conv split 96/288 probe n=192 low -0.9636 good -0.0007 IoU 0.0357; first +0.012, second -0.012
 0005_fusion8 dev 0.56754, delta -0.00008, discard. No improvement.
 0006_fusion2 neck.elan_up1.conv2.0.conv3.conv split 48/96 probe n=240 low -1.2769 good -0.0719 IoU -0.0332; first +0.020, second -0.020
+0006_fusion2 dev 0.56778, delta +0.00016, keep. Transferred.
+0007_fusion10 neck.elan_down1.conv2.0.conv3.conv split 48/96 probe n=288 low 1.7411 good 0.7654 IoU 0.0447; first -0.020, second +0.020
+0007_fusion10 dev 0.56725, delta -0.00053, discard. No improvement.
+0008_fusion11 neck.elan_down1.conv3.0.conv3.conv split 48/96 probe n=336 low 0.1209 good 1.1776 IoU -0.0074; first +0.020, second -0.020
+0008_fusion11 dev 0.56758, delta -0.00020, discard. No improvement.
+0009_fusion0 neck.elan_up1.conv1.conv split 256/448 probe n=384 low 0.0420 good 0.2083 IoU -0.1765; first -0.010, second +0.010
+0009_fusion0 dev 0.56742, delta -0.00036, discard. No improvement.
+0010_fusion3 neck.elan_up1.conv3.0.conv3.conv split 48/96 probe n=384 low 0.2841 good 0.0402 IoU 0.0023; first -0.020, second +0.020
+0010_fusion3 dev 0.56740, delta -0.00038, discard. No improvement.
+0011_fusion6 neck.elan_up2.conv2.0.conv3.conv split 32/64 probe n=384 low -4.1897 good -2.9162 IoU -0.3575; first +0.012, second -0.012
+0011_fusion6 dev 0.56758, delta -0.00020, discard. No improvement.
+0012_fusion7 neck.elan_up2.conv3.0.conv3.conv split 32/64 probe n=384 low 4.9858 good 4.6314 IoU -0.0739; first -0.012, second +0.012
+0012_fusion7 dev 0.56761, delta -0.00017, discard. No improvement.
+0013_fusion9 neck.elan_down1.conv4.conv split 192/384 probe n=384 low -2.6954 good -6.1880 IoU -0.2322; first -0.012, second +0.012
+0013_fusion9 dev 0.56751, delta -0.00027, discard. No improvement.
+0014_fusion13 neck.elan_down2.conv4.conv split 256/512 probe n=384 low -0.6171 good -1.4411 IoU -0.0112; first +0.015, second -0.015
+0014_fusion13 dev 0.56769, delta -0.00009, discard. No improvement.
+0015_fusion14 neck.elan_down2.conv2.0.conv3.conv split 64/128 probe n=384 low 0.9001 good 1.0283 IoU -0.0043; first -0.015, second +0.015
+0015_fusion14 dev 0.56770, delta -0.00008, discard. No improvement.
