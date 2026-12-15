@@ -213,6 +213,11 @@ You see COCO val2017 for every kept candidate and every merge, and agents and th
 - **Isolation:** by trust, not by access control (section 0b): the sandboxes' Modal token is
   workspace-wide, and the sealed split sits on the same COCO Volume that sandboxes mount for calib.
   Agents are told never to read it, and nothing returns sealed scores to them.
+- **Status (2026-12-15): built and deployed** (`src/taladro/sealed_app.py`, `taladro-sealed`,
+  every 10 min, at most 24 val2017 scores per tick). Kept candidates are read from each agent
+  branch's `results.tsv` (`keep` and `adopt` rows, plus each run's starting weights) through the
+  GitHub API; `taladro-val` and its deploy key are created by `taladro setup` with your `gh` login
+  (the PAT is scoped to `GITHUB_REPO`). Sealed numbers never go into this repo: agents read it.
 - `master`'s README carries the dev hill-climb plot. val2017 appears there only when you choose to
   publish a milestone.
 

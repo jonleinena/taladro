@@ -133,7 +133,55 @@ def ensure_master_ruleset(token: str, repo: str) -> None:
     print(f"ruleset {RULESET_NAME}: created (admin bypass through pull requests only)")
 
 
+def _gh_cli(*args: str, stdin: str | None = None) -> str:
+    out = subprocess.run(["gh", *args], input=stdin, capture_output=True, text=True)
+    if out.returncode:
+        raise RuntimeError(f"gh {args[0]} {args[1] if len(args) > 1 else ''}: {out.stderr[:300]}")
+    return out.stdout
+
+
+def ensure_val_repo(repo: str) -> None:
+    """Private `taladro-val` scoreboard repo and the watcher's write deploy key (SPEC 3b).
+
+    Uses your `gh` login, not GITHUB_TOKEN: the PAT is scoped to GITHUB_REPO only. The private key
+    goes into the `taladro-git-val` Secret, which only the `taladro-sealed` watcher mounts.
+    """
+    val = f"{repo.split('/')[0]}/{config.VAL_REPO}"
+    try:
+        _gh_cli("repo", "view", val, "--json", "visibility")
+        print(f"repo {val}: exists")
+    except RuntimeError:
+        _gh_cli(
+            "repo",
+            "create",
+            val,
+            "--private",
+            "--add-readme",
+            "--description",
+            "Taladro val2017 scoreboard (private)",
+        )
+        print(f"repo {val}: created (private)")
+    secrets = {s.name for s in modal.Secret.objects.list()}
+    keys = json.loads(_gh_cli("api", f"/repos/{val}/keys"))
+    on_github = [k for k in keys if k["title"] == config.SECRET_VAL]
+    if config.SECRET_VAL in secrets and on_github:
+        print(f"deploy key {config.SECRET_VAL}: exists")
+        return
+    for key in on_github:
+        _gh_cli("api", "-X", "DELETE", f"/repos/{val}/keys/{key['id']}")
+    private, public = _keypair(config.SECRET_VAL)
+    body = json.dumps({"title": config.SECRET_VAL, "key": public, "read_only": False})
+    _gh_cli("api", "-X", "POST", f"/repos/{val}/keys", "--input", "-", stdin=body)
+    if config.SECRET_VAL in secrets:
+        modal.Secret.objects.delete(config.SECRET_VAL)
+    modal.Secret.objects.create(
+        config.SECRET_VAL, {"VAL_SSH_KEY": private, "VAL_REPO_SSH": ssh_url(val)}
+    )
+    print(f"deploy key {config.SECRET_VAL}: created")
+
+
 def run(env: dict[str, str]) -> None:
     repo = owner_repo(env["GITHUB_REPO"])
     ensure_agent_key(env["GITHUB_TOKEN"], repo)
     ensure_master_ruleset(env["GITHUB_TOKEN"], repo)
+    ensure_val_repo(repo)
