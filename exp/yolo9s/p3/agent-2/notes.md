@@ -33,3 +33,12 @@ probe.py: seed 890, groups of 48 calib frames. +2% first group and -2% second, f
 0015_fusion14 dev 0.56770, delta -0.00008, discard. No improvement.
 Adopted agent-3 8eb2bf3 .56795. Test 705a696 alone. Single probes seed 1703 on 705a696 before adoption.
 0016_fusion2 neck.elan_up1.conv2.0.conv3.conv split 48/96 probe n=384 low -1.8615 good -0.1553 IoU -0.0046; first +0.020, second -0.020
+0016_fusion2 dev 0.56801, delta +0.00006, keep. Transferred.
+0017_single7 neck.elan_up1.conv2.0.conv3.conv slice 48:96 probe n=144 low 0.8199 good 0.2078 IoU -0.0438; change -0.010
+0017_single7 dev 0.56798, delta -0.00003, discard. No improvement.
+0018_single8 neck.elan_up1.conv3.0.conv3.conv slice 0:48 probe n=144 low 0.4753 good 0.1707 IoU -0.0844; change -0.015
+0018_single8 dev 0.56780, delta -0.00021, discard. No improvement.
+0019_single17 neck.elan_up2.conv2.0.conv3.conv slice 32:64 probe n=192 low 4.0198 good 1.3759 IoU -1.1074; change -0.010
+0019_single17 dev 0.56784, delta -0.00017, discard. No improvement.
+0020_single19 neck.elan_up2.conv3.0.conv3.conv slice 32:64 probe n=192 low 0.6761 good 0.1865 IoU -0.1331; change -0.015
+0020_single19 dev 0.56791, delta -0.00010, discard. No improvement.
