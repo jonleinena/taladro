@@ -52,3 +52,6 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:44:28Z	0048_center.py	cae8c77665ed	8df22677d93e	0.56853	-0.00001	discard	0.0302	7.3322	P4 box centered SVD modes 11,13 by -0.5%, excluding softmax null direction.
 2026-12-15T02:47:04Z	0049_center.py	cae8c77665ed	2748efa33a99	0.56851	-0.00003	discard	0.0300	7.4460	P3 box centered SVD modes 6,7 by -0.4%, excluding softmax null direction.
 2026-12-15T02:49:38Z	0050_center.py	cae8c77665ed	6e7452e2d56f	0.56854	+0.00000	keep	0.0299	7.5826	P4 box centered SVD modes 3,4 by -0.2%, excluding softmax null direction.
+2026-12-15T02:52:37Z	0051_center.py	6e7452e2d56f	62b125787a1e	0.56854	-0.00000	discard	0.0320	7.7501	P4 box centered SVD modes 5,6 by -0.2%, excluding softmax null direction.
+2026-12-15T02:55:08Z	0052_center.py	6e7452e2d56f	6c3b4e5bd7e0	0.56852	-0.00002	discard	0.0302	7.8834	P3 box centered SVD modes 11,12 by +1.5%, excluding softmax null direction.
+2026-12-15T02:57:47Z	0053_center.py	6e7452e2d56f	72f14b2cfc01	0.56854	-0.00000	discard	0.0299	7.9902	P4 box centered SVD modes 11,12 by -0.2%, excluding softmax null direction.

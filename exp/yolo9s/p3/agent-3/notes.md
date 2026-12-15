@@ -53,3 +53,7 @@ Adopted 7fbe9f7 0.56843. Retesting 26,27,30,34 separately after confidence chang
 Calib probe on 32e93a8: match confidence >.25 predictions to best IoU >.55 ignoring class, score signed edge motion vs clipped target. At 3000 images both splits favor P4 modes 2/7 up (failed), 11/12 down (kept). P3 mode 6 down consistent. Proxy is not AP.
 * 0048_center.py P4 box centered SVD modes 11,13 by -0.5%, excluding softmax null direction. 0.56853 (-0.00001) No gain on this parent, avoid increasing this step.
 * 0049_center.py P3 box centered SVD modes 6,7 by -0.4%, excluding softmax null direction. 0.56851 (-0.00003) No gain on this parent, avoid increasing this step.
+* 0050_center.py P4 box centered SVD modes 3,4 by -0.2%, excluding softmax null direction. 0.56854 (+0.00000) No gain on this parent, avoid increasing this step.
+* 0051_center.py P4 box centered SVD modes 5,6 by -0.2%, excluding softmax null direction. 0.56854 (-0.00000) No gain on this parent, avoid increasing this step.
+* 0052_center.py P3 box centered SVD modes 11,12 by +1.5%, excluding softmax null direction. 0.56852 (-0.00002) No gain on this parent, avoid increasing this step.
+* 0053_center.py P4 box centered SVD modes 11,12 by -0.2%, excluding softmax null direction. 0.56854 (-0.00000) No gain on this parent, avoid increasing this step.
