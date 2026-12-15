@@ -63,7 +63,7 @@ def check_modal_token(env: dict[str, str]) -> bool:
 
 
 def deploy_apps() -> None:
-    for module in ("taladro.eval_app", "taladro.control"):
+    for module in ("taladro.eval_app", "taladro.control", "taladro.sealed_app"):
         subprocess.run(
             [sys.executable, "-m", "modal", "deploy", "-m", module],
             check=True,

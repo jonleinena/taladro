@@ -28,6 +28,8 @@ EVAL_APP = "taladro-eval"
 DATA_APP = "taladro-data"
 AGENTS_APP = "taladro-agents"  # sandboxes of every run hang off this app
 CONTROL_APP = "taladro-control"  # spawn/stop agents under the run caps, merge into master
+SEALED_APP = "taladro-sealed"  # val2017 watcher: scores kept candidates, pushes to VAL_REPO
+VAL_REPO = "taladro-val"  # private repo, same owner as GITHUB_REPO: the val2017 scoreboard
 
 COCO_VOLUME = "taladro-coco"  # raw COCO + split annotation files (eval and data functions only)
 WEIGHTS_VOLUME = "taladro-weights"  # weight blobs keyed by sha256
@@ -42,11 +44,13 @@ SECRET_ROBOFLOW = "taladro-roboflow"
 SECRET_GIT_AGENT = "taladro-git-agent"
 SECRET_GIT_ORCHESTRATOR = "taladro-git-orchestrator"
 SECRET_MODAL = "taladro-modal"  # built by setup from MODAL_TOKEN_ID / MODAL_TOKEN_SECRET in .env
+SECRET_VAL = "taladro-git-val"  # write deploy key of VAL_REPO, mounted only by the watcher
 SECRET_GITHUB = "taladro-github"  # GITHUB_TOKEN + GITHUB_REPO, mounted only by the control app
 
 RUNS_DICT = "taladro-runs"  # run -> {"model", "usd_cap", ...}, written by `taladro launch`
 SPEND_DICT = "taladro-spend"  # run -> GPU-USD charged by eval_dev
 SCORES_DICT = "taladro-scores"  # "<model>:<split>:<gpu>:<weights id>" -> metrics
+SEALED_DICT = "taladro-sealed"  # "<model>:sealed:<gpu>:<weights id>" -> metrics (watcher only)
 AGENTS_DICT = "taladro-agents"  # run -> {name: {"sandbox_id", "started", "stopped"}}
 
 ORCHESTRATOR = "orchestrator"  # its name in a run; branch <model>/<run>/orchestrator
