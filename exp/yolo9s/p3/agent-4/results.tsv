@@ -1,0 +1,49 @@
+time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
+2026-12-15T00:45:19Z	-	ed74c69a5f8e	ed74c69a5f8e	0.56762	0	baseline	0.0007	0.2632	parent weights, no edit
+2026-12-15T00:49:35Z	0001_pfive.py	ed74c69a5f8e	c4786046f86b	0.56760	-0.00002	discard	0.0296	0.4830	Blend [2][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T00:52:42Z	0002_pfiveb.py	ed74c69a5f8e	4ba90a353f51	0.56763	+0.00001	keep	0.0299	0.7405	Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T00:55:24Z	0003_pfourb.py	4ba90a353f51	66b73270215f	0.56762	-0.00001	discard	0.0291	0.9339	Blend [1][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T00:58:32Z	0004_pthreeb.py	4ba90a353f51	8661ca2a8772	0.56763	-0.00000	discard	0.0333	1.1937	Blend [0][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:01:42Z	0005_pthreea.py	4ba90a353f51	f76d207b01e5	0.56760	-0.00003	discard	0.0329	1.4026	Blend [0][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:05:00Z	0006_pfoura.py	4ba90a353f51	fec1db7dba8f	0.56762	-0.00001	discard	0.0330	1.6866	Blend [1][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:08:03Z	0007_more.py	4ba90a353f51	d5f9a027d535	0.56759	-0.00004	discard	0.0323	1.9191	Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:11:06Z	0008_mean.py	4ba90a353f51	a3623085e8ee	0.56760	-0.00003	discard	0.0324	2.1510	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:14:10Z	0009_var.py	4ba90a353f51	41abf74937b7	0.56765	+0.00002	keep	0.0321	2.4071	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:17:19Z	0010_fourvar.py	41abf74937b7	f7e5753a7fe6	0.56763	-0.00002	discard	0.0320	2.6017	Blend [1][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:20:16Z	0011_threevar.py	41abf74937b7	3b056ae884ad	0.56764	-0.00001	discard	0.0300	2.7957	Blend [0][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:23:16Z	0012_fivevar.py	41abf74937b7	2872c6982453	0.56755	-0.00010	discard	0.0292	2.9545	Blend [2][1] anchor BN 10 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:26:53Z	0013_firstvar.py	41abf74937b7	5591481abc25	0.56762	-0.00003	discard	0.0301	3.1715	Blend [2][0] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:27:12Z	adopt:agent-3@21bd838	41abf74937b7	471b9cdc720e	0.56797	+0.00032	adopt	0		continue from agent-3's chain
+2026-12-15T01:30:32Z	0014_transfer.py	471b9cdc720e	d9fe5bbf7b5f	0.56794	-0.00003	discard	0.0304	3.4601	Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:33:14Z	0015_transvar.py	471b9cdc720e	8fe91cf6578c	0.56794	-0.00003	discard	0.0294	3.6417	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:35:58Z	0016_fourvar.py	471b9cdc720e	89ef7a5f0eee	0.56797	-0.00000	discard	0.0291	3.8282	Blend [1][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:38:34Z	0017_threevar.py	471b9cdc720e	b8ffa9cb6346	0.56798	+0.00001	keep	0.0289	3.9770	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:41:21Z	0018_firstvar.py	b8ffa9cb6346	14c55dd9bf85	0.56797	-0.00001	discard	0.0291	4.1324	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:44:01Z	0019_firstmean.py	b8ffa9cb6346	a3fa6218c11d	0.56799	+0.00001	keep	0.0298	4.3129	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:46:45Z	0020_secondmean.py	a3fa6218c11d	a054dd2fecc3	0.56798	-0.00001	discard	0.0294	4.4410	Blend [0][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:49:24Z	0021_morevar.py	a3fa6218c11d	b6b83c62e78a	0.56798	-0.00001	discard	0.0293	4.6034	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:49:36Z	adopt:agent-0@f467de4	a3fa6218c11d	7da7022cb7fe	0.56836	+0.00037	adopt	0		continue from agent-0's chain
+2026-12-15T01:52:16Z	0022_threevar.py	7da7022cb7fe	91d88699913e	0.56837	+0.00001	keep	0.0292	4.8016	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:54:56Z	0023_threemean.py	91d88699913e	3dbc8a726062	0.56837	+0.00000	keep	0.0292	4.9572	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:57:39Z	0024_fourmean.py	3dbc8a726062	5966a2442fee	0.56836	-0.00001	discard	0.0296	5.0905	Blend [1][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:01:41Z	0025_fivemean.py	3dbc8a726062	f35e972c55a8	0.56834	-0.00003	discard	0.0371	5.2913	Blend [2][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:05:15Z	0026_corevar.py	3dbc8a726062	d8893fca2961	0.56836	-0.00001	discard	0.0369	5.4788	Blend [0][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:08:37Z	0027_coremean.py	3dbc8a726062	da449cf56ae2	0.56839	+0.00002	keep	0.0363	5.6425	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:12:04Z	0028_corevar.py	da449cf56ae2	bc62f2354e86	0.56837	-0.00002	discard	0.0366	5.8301	Blend [1][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:15:18Z	0029_corevar.py	da449cf56ae2	9ab0cf7a9ef8	0.56836	-0.00003	discard	0.0368	5.9917	Blend [2][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:18:47Z	0030_coremean.py	da449cf56ae2	9ece8bfe1cf8	0.56837	-0.00002	discard	0.0364	6.1815	Blend [1][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:22:07Z	0031_coremean.py	da449cf56ae2	e3ce431157b5	0.56833	-0.00006	discard	0.0360	6.3180	Blend [2][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:25:33Z	0032_coremean.py	da449cf56ae2	8fd2ef959df0	0.56839	-0.00000	discard	0.0363	6.5356	Blend [0][1] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:28:19Z	0033_coremean.py	da449cf56ae2	35dc1a287183	0.56838	-0.00001	discard	0.0296	6.6383	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:28:30Z	adopt:agent-3@32e93a8	da449cf56ae2	5392a897fe43	0.56851	+0.00012	adopt	0		continue from agent-3's chain
+2026-12-15T02:31:45Z	0034_coremean.py	5392a897fe43	3b00b5ea7308	0.56849	-0.00002	discard	0.0365	6.7763	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:34:44Z	0035_threevar.py	5392a897fe43	46ba4ad2685f	0.56846	-0.00005	discard	0.0295	6.8818	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:37:20Z	0036_threemean.py	5392a897fe43	6138ccbfb55a	0.56851	-0.00000	discard	0.0288	7.0250	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:40:05Z	0037_corevar.py	5392a897fe43	f2b74d5339a0	0.56847	-0.00004	discard	0.0307	7.1864	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:42:53Z	0038_coremean.py	5392a897fe43	0626345f7326	0.56851	-0.00000	discard	0.0294	7.2942	Blend [0][0] anchor BN 0.75 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:45:33Z	0039_smallvar.py	5392a897fe43	fa8f8017fdea	0.56851	+0.00000	keep	0.0291	7.4010	Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:48:13Z	0040_smallmean.py	fa8f8017fdea	6541cb79c04e	0.56852	+0.00001	keep	0.0290	7.5449	Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:50:59Z	0041_firstvar.py	6541cb79c04e	28f402d74e4c	0.56849	-0.00003	discard	0.0297	7.6822	Blend [0][0] anchor BN 1 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:51:06Z	adopt:agent-3@321988b	6541cb79c04e	6e7452e2d56f	0.56854	+0.00002	adopt	0		continue from agent-3's chain
+2026-12-15T02:54:19Z	0042_combined.py	6e7452e2d56f	9a3840b66c88	0.56855	+0.00001	keep	0.0356	7.8276	Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:57:48Z	0043_halfmean.py	9a3840b66c88	6635dcf1f508	0.56854	-0.00001	discard	0.0363	8.0265	Blend [0][1] anchor BN 0.5 percent toward pooled calibration moments for drift correction.
