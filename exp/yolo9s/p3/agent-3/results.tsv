@@ -9,3 +9,35 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:02:20Z	0007_spectrum.py	08f589516266	2732224c6735	0.56784	-0.00001	discard	0.0253	1.4541	class layer 2 scales 012 adjust top modes by -1.0% to balance detail and shared signal.
 2026-12-15T01:04:29Z	0008_spectrum.py	08f589516266	a961d7d8691f	0.56787	+0.00002	keep	0.0264	1.6207	anchor layer 2 scales 012 adjust tail modes by -4.0% to balance detail and shared signal.
 2026-12-15T01:06:42Z	0009_spectrum.py	a961d7d8691f	c34b32982d19	0.56795	+0.00008	keep	0.0260	1.7893	anchor layer 1 scales 012 adjust tail modes by -5.0% to balance detail and shared signal.
+2026-12-15T01:09:19Z	0010_spectrum.py	c34b32982d19	f27f31aa7e1e	0.56795	-0.00000	discard	0.0320	1.9952	class layer 1 scales 012 adjust tail modes by -4.0% to balance detail and shared signal.
+2026-12-15T01:11:38Z	0011_spectrum.py	c34b32982d19	869340b18e61	0.56789	-0.00006	discard	0.0254	2.1798	anchor layer 0 scales 012 adjust tail modes by -2.5% to balance detail and shared signal.
+2026-12-15T01:13:44Z	0012_spectrum.py	c34b32982d19	f60a942c2cc4	0.56776	-0.00019	discard	0.0253	2.3434	anchor layer 1 scales 012 adjust tail modes by -5.0% to balance detail and shared signal.
+2026-12-15T01:15:48Z	0013_spectrum.py	c34b32982d19	8992e14dedac	0.56771	-0.00024	discard	0.0249	2.5295	anchor layer 2 scales 012 adjust half modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:18:08Z	0014_spectrum.py	c34b32982d19	fd511c5d3292	0.56777	-0.00018	discard	0.0264	2.6975	class layer 0 scales 012 adjust tail modes by -2.0% to balance detail and shared signal.
+2026-12-15T01:20:23Z	0015_pairs.py	c34b32982d19	067282250e78	0.56793	-0.00002	discard	0.0253	2.8211	Adjust class contrast +1.0% for cosine above 0.45, centered=True, targeting confusion.
+2026-12-15T01:23:33Z	0016_spectrum.py	c34b32982d19	8857d98e5838	0.56794	-0.00001	discard	0.0292	2.9836	anchor layer 1 scales 0 adjust tail modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:25:59Z	0017_spectrum.py	c34b32982d19	471b9cdc720e	0.56797	+0.00002	keep	0.0253	3.1086	anchor layer 2 scales 0 adjust tail modes by -12.0% to balance detail and shared signal.
+2026-12-15T01:28:07Z	0018_spectrum.py	471b9cdc720e	caec0e992a14	0.56797	-0.00000	discard	0.0252	3.2656	anchor layer 1 scales 1 adjust tail modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:30:13Z	0019_spectrum.py	471b9cdc720e	900d88f28ae6	0.56792	-0.00005	discard	0.0253	3.4265	anchor layer 1 scales 2 adjust tail modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:32:20Z	0020_spectrum.py	471b9cdc720e	4a854bd1df81	0.56793	-0.00004	discard	0.0252	3.6057	anchor layer 2 scales 1 adjust tail modes by -3.0% to balance detail and shared signal.
+2026-12-15T01:34:32Z	0021_spectrum.py	471b9cdc720e	1921bc8a9cc5	0.56796	-0.00001	discard	0.0254	3.7338	anchor layer 2 scales 0 adjust two modes by -50.0% to balance detail and shared signal.
+2026-12-15T01:37:03Z	0022_spectrum.py	471b9cdc720e	d177abeab23e	0.56795	-0.00002	discard	0.0306	3.9091	anchor layer 2 scales 0 adjust tail modes by -10.0% to balance detail and shared signal.
+2026-12-15T01:39:08Z	0023_spectrum.py	471b9cdc720e	01136b81e7fc	0.56791	-0.00006	discard	0.0249	4.0019	anchor layer 2 scales 2 adjust tail modes by -2.0% to balance detail and shared signal.
+2026-12-15T01:41:30Z	0024_spectrum.py	471b9cdc720e	aa9a2e8bcefc	0.56789	-0.00008	discard	0.0282	4.1858	anchor layer 2 scales 12 adjust last modes by -50.0% to balance detail and shared signal.
+2026-12-15T01:43:53Z	0025_spectrum.py	471b9cdc720e	5a0cad37b23a	0.56796	-0.00001	discard	0.0290	4.2831	anchor layer 1 scales 0 adjust two modes by -2.5% to balance detail and shared signal.
+2026-12-15T01:44:00Z	adopt:agent-0@ee034c7	471b9cdc720e	f8ba8fbe6e44	0.56826	+0.00029	adopt	0		continue from agent-0's chain
+2026-12-15T01:46:14Z	0026_center.py	f8ba8fbe6e44	45f5b618937d	0.56828	+0.00002	keep	0.0258	4.4080	P3 box centered SVD modes 11,15 by -6.0%, excluding softmax null direction.
+2026-12-15T01:48:24Z	0027_center.py	45f5b618937d	ff0d0178bc4d	0.56830	+0.00002	keep	0.0257	4.5421	P4 box centered SVD modes 11,15 by +3.0%, excluding softmax null direction.
+2026-12-15T01:51:04Z	0028_center.py	ff0d0178bc4d	555abe869ef2	0.56822	-0.00008	discard	0.0333	4.7063	P5 box centered SVD modes 11,15 by +2.0%, excluding softmax null direction.
+2026-12-15T01:53:36Z	0029_center.py	ff0d0178bc4d	ecf067493d8b	0.56830	-0.00000	discard	0.0287	4.8677	P3 box centered SVD modes 0,1 by +0.2%, excluding softmax null direction.
+2026-12-15T01:56:04Z	0030_center.py	ff0d0178bc4d	b7a8a3aebf00	0.56832	+0.00002	keep	0.0304	4.9987	P3 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction.
+2026-12-15T01:58:17Z	0031_center.py	b7a8a3aebf00	abb01734dacb	0.56830	-0.00002	discard	0.0258	5.1198	P3 box centered SVD modes 11,15 by -4.0%, excluding softmax null direction.
+2026-12-15T02:00:22Z	0032_center.py	b7a8a3aebf00	905bd5ddc74e	0.56826	-0.00006	discard	0.0255	5.2189	P4 box centered SVD modes 11,15 by +2.0%, excluding softmax null direction.
+2026-12-15T02:02:28Z	0033_center.py	b7a8a3aebf00	c0942d8573b1	0.56826	-0.00006	discard	0.0253	5.3166	P3 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction.
+2026-12-15T02:04:35Z	0034_center.py	b7a8a3aebf00	28e67e0b7a7c	0.56834	+0.00002	keep	0.0253	5.4133	P4 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction.
+2026-12-15T02:06:44Z	0035_center.py	28e67e0b7a7c	2194a3368601	0.56833	-0.00001	discard	0.0256	5.5461	P5 box centered SVD modes 0,1 by -0.1%, excluding softmax null direction.
+2026-12-15T02:06:50Z	adopt:agent-0@7fbe9f7	28e67e0b7a7c	d04428b78657	0.56843	+0.00009	adopt	0		continue from agent-0's chain
+2026-12-15T02:09:04Z	0036_center.py	d04428b78657	311cf1baaa8e	0.56845	+0.00002	keep	0.0259	5.6684	P3 box centered SVD modes 11,15 by -6.0%, excluding softmax null direction.
+2026-12-15T02:11:15Z	0037_center.py	311cf1baaa8e	ac0e0f65f06e	0.56846	+0.00001	keep	0.0260	5.7653	P4 box centered SVD modes 11,15 by +3.0%, excluding softmax null direction.
+2026-12-15T02:13:23Z	0038_center.py	ac0e0f65f06e	61830ff97305	0.56848	+0.00002	keep	0.0259	5.8977	P3 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction.
+2026-12-15T02:15:31Z	0039_center.py	61830ff97305	5392a897fe43	0.56851	+0.00003	keep	0.0255	6.0206	P4 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction.
