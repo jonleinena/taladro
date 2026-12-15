@@ -1,0 +1,3 @@
+time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
+2026-12-15T02:51:00Z	-	ed74c69a5f8e	ed74c69a5f8e	0.56762	0	baseline	0.0020	7.6842	parent weights, no edit
+2026-12-15T02:51:13Z	adopt:agent-3@321988b	ed74c69a5f8e	6e7452e2d56f	0.56854	+0.00092	adopt	0		continue from agent-3's chain
