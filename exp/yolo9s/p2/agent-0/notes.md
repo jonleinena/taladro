@@ -8,3 +8,6 @@ Local pooled fit failed. Class-conditioned comparison avoids differing class mix
 0003_classfit Shrink within-class IoU coverage corrections for scales competing at similar scores
 0.56664 -0.00000 discard No gain at this strength on current parent.
 0003 actual delta -0.0000032. At 1300 images P3 vs P5 coverage .394/.326 near .45 and .620/.687 near .65, implies pivot .55. Reproduce p1 symmetric 9% as parent for further residuals.
+0004_temperature cached keep .56677494 d59288f (+.000135 vs rounded baseline).
+rank.py fixed-match proxy (observed TP denominator), favors 6% pivot .8 by 270 millionths vs parent, +76 high IoU.
+0005_rank Move to 6 percent around .8 from fixed-match class AP proxy
