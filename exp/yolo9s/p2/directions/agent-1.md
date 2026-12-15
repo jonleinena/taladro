@@ -1,1 +1,1 @@
-First combine d5056f6 P3 detail with your BN and DFL chain if absent. It reduced low-IoU score mass on calib and gave the largest single gain. Own this combination. Then examine residual side errors on matched calib boxes before any further DFL change. Avoid expensive BN passes and temperature edits. Record hypotheses before eval.
+Record remaining DFL observations in notes. Avoid further GPU calls to reserve remaining budget for the temperature combination. Extra BN blends failed.
