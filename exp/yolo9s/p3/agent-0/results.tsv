@@ -1,0 +1,19 @@
+time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
+2026-12-15T00:44:40Z	-	ed74c69a5f8e	ed74c69a5f8e	0.56762	0	baseline	0.0007	0.2096	parent weights, no edit
+2026-12-15T00:47:28Z	0001_large.py	ed74c69a5f8e	e5909d8ff991	0.56764	+0.00002	keep	0.0260	0.3574	Halve P5 mean-logit penalty because large objects had weak ambiguity association
+2026-12-15T00:49:49Z	0002_low.py	e5909d8ff991	c2dd16b455f3	0.56760	-0.00004	discard	0.0257	0.5087	P3 low calibration: logit slope delta 0.0, offset -0.02, mean residual coefficient 0.0
+2026-12-15T00:52:55Z	0003_middle.py	e5909d8ff991	dc89fb0d8374	0.56757	-0.00007	discard	0.0307	0.7712	P4 middle calibration: logit slope delta 0.0, offset 0.02, mean residual coefficient 0.0
+2026-12-15T00:55:31Z	0004_soften.py	e5909d8ff991	4d7ea368baa4	0.56751	-0.00013	discard	0.0296	0.9635	P4 soften calibration: logit slope delta -0.025, offset 0.02, mean residual coefficient 0.0
+2026-12-15T00:57:34Z	0005_restore.py	e5909d8ff991	0b8fcde4bc1f	0.56762	-0.00002	discard	0.0248	1.0656	P5 restore calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.010101
+2026-12-15T01:00:08Z	0006_boost.py	e5909d8ff991	83a5a37903f0	0.56765	+0.00001	keep	0.0294	1.2671	P5 boost calibration: logit slope delta 0.0, offset 0.02, mean residual coefficient 0.0
+2026-12-15T01:02:43Z	0007_sharpen.py	83a5a37903f0	1a32ef3b6b96	0.56766	+0.00001	keep	0.0291	1.4990	P5 sharpen calibration: logit slope delta 0.02, offset -0.016, mean residual coefficient 0.0
+2026-12-15T01:04:55Z	0008_detail.py	1a32ef3b6b96	629262f4f0bc	0.56763	-0.00003	discard	0.0259	1.6504	P3 detail calibration: logit slope delta 0.015, offset -0.012, mean residual coefficient 0.0
+2026-12-15T01:07:10Z	0009_ambiguity.py	1a32ef3b6b96	e874a0cc1805	0.56775	+0.00009	keep	0.0270	1.8498	P3 ambiguity calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.008
+2026-12-15T01:09:34Z	0010_specific.py	e874a0cc1805	d5a577393256	0.56767	-0.00008	discard	0.0251	2.0459	P4 specific calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.01
+2026-12-15T01:11:40Z	0011_extra.py	e874a0cc1805	027296098de8	0.56779	+0.00004	keep	0.0253	2.2052	P3 extra calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.009
+2026-12-15T01:13:46Z	0012_centered.py	027296098de8	1ea170ee8966	0.56782	+0.00003	keep	0.0251	2.3685	P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
+2026-12-15T01:15:56Z	0013_weak.py	1ea170ee8966	1b45b7471e23	0.56782	+0.00000	keep	0.0256	2.5598	P5 weak calibration: logit slope delta -0.002, offset 0.001, mean residual coefficient -0.004
+2026-12-15T01:26:47Z	adopt:agent-3@21bd838	1b45b7471e23	471b9cdc720e	0.56797	+0.00015	adopt	0		continue from agent-3's chain
+2026-12-15T01:29:01Z	0014_transfer.py	471b9cdc720e	2b22eda28e02	0.56805	+0.00008	keep	0.0255	3.3091	P3 transfer calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.008
+2026-12-15T01:31:14Z	0015_extra.py	2b22eda28e02	8b3bf4926d44	0.56811	+0.00006	keep	0.0258	3.4937	P3 extra calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.009
+2026-12-15T01:33:22Z	0016_centered.py	8b3bf4926d44	a8dfb239995c	0.56813	+0.00002	keep	0.0253	3.6670	P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
