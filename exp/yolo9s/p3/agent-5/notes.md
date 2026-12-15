@@ -9,3 +9,4 @@
 0009_split Scale low variance inputs of elan1.conv2 by 0.95 preserving mean (split) [(3,.063475)] heldout [0.0014642210444435477, 0.0011830658186227083, 0.0006930876988917589] dev 0.56787394 keep delta +0.0000239
 0010_residual Scale low variance inputs of elan2.conv2[0].bottleneck[2].conv2 by 0.95 preserving mean (residual) [(13,-.183846)] heldout [0.0005932620260864496, 0.0005580983706749976, 0.0005077990936115384] dev 0.56786109 discard delta -0.0000089
 0011_join Scale low variance inputs of elan2.conv2[0].conv3 by 0.95 preserving mean (join) [(44,-.103987),(43,-.05677)] heldout [0.0018520370358601213, 0.00178396119736135, 0.001345111639238894] dev 0.56787262 keep delta +0.0000026
+0012_skip Scale low variance inputs of elan2.conv2[0].conv2 by 0.95 preserving mean (skip) [(43,-.120072),(9,.008999)] heldout [0.0010726660257205367, 0.0009788600727915764, 0.000624290551058948] dev 0.56792275 keep delta +0.0000528
