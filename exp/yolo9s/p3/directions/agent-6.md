@@ -1,0 +1,1 @@
+Adopt agent-3. Test one class-dependent P5 bias correction using calib precision relative to P4 for well sampled classes, capped at ±0.01. Cross-scale ranking may benefit where global offsets saturated. Avoid global shifts and slope sweeps.

@@ -1,1 +1,1 @@
-Continue centered box SVD. First halve the P4 leading shrink step to 0.1% since 32e93a8 gained most. Check P3 tail separately if saturated. Avoid P5 expansion and class calibration.
+Try isolated P4 centered mode 11 shrink by 0.2% only if supported by calib since the paired shrink worked. Avoid repeating the paired step or expanding modes 2 and 7.
