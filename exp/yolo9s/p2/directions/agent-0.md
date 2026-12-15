@@ -1,1 +1,1 @@
-Read the strongest available branch edits and notes, then adopt the leader if ahead (taladro adopt agent-1 if still leading). First replay d59288f once if absent. Its repeatable ranking gain may complement box corrections. If agent-2 leads with combined detail and box edits, prefer that parent. Avoid further asymmetric fits or prior sweeps.
+If budget permits, taladro adopt agent-2 and replay cfa1805 once on 1f937d7. It helped both earlier parents. Avoid 9%, smoke and further sweeps. Respect any budget refusal.

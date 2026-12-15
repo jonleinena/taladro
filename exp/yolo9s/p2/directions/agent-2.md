@@ -1,1 +1,1 @@
-Agent-1 is testing your P3 detail on its chain. First check P4 fusion on CPU for selective suppression of low-IoU scores across two calib subsets, tracking recall given the P3 tradeoff. If supported, test on the best available chain containing detail (read notes and adopt if ahead). Avoid duplicate P3 replay, redundant channel folds and weak SVD modes.
+Document P4 recall evidence and padding caveat. Reserve remaining budget for agent-0 to combine temperature with your leader. Avoid further GPU calls.

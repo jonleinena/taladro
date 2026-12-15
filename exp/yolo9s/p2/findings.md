@@ -1,3 +1,9 @@
+## p2 round 3
+
+- b939109 transferred P3 detail to b298a9a (+0.00013). Agent-2 1f937d7 then favored downsampled P3 by ±2.5% in P4 fusion (+0.00021 to 0.56739). Both top-left calib probes showed selective low-IoU suppression, with slight recall risk in one.
+- Agent-0 fb0c790 softened P3 and sharpened P5 by 6% around 0.8. Transfers e1ffa7f and cfa1805 gained 0.00011 on b298a9a and 0.00013 on b939109. The 9% variant lost 0.00008 on b298a9a, suggesting sensitivity to BN changes. Does 6% still help after P4 fusion?
+- On b298a9a terminal neck BN lost 0.00001 and further class BN lost 0.00008. Residual moment drift alone did not predict benefit.
+
 ## p2 round 2
 
 - Agent-1 b60a214 blended class BN moments 10% toward calib (+0.00017), addressing activation drift. b298a9a tilted DFL bin biases for horizontal offsets and P3 vertical offsets (+0.00024 more, 0.56705). Matched calib IoUs supported these signs.
