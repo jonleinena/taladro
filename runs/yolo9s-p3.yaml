@@ -1,0 +1,15 @@
+# Phase 3 "full send" on YOLOv9-s: orchestrator + up to 6 agents at once, 3 hours.
+# Budget (2026-12-15, $21.7 Modal credit left): GPU usd_cap 8 (about 300 dev evals); 7 CPU
+# sandboxes x 3 h x $0.158/h is about $3.3 more (not metered by usd_cap). Leaves about $8 for
+# val2017 scoring of kept commits and a reserve.
+run: p3
+model: yolo9s
+hours: 3
+usd_cap: 8.0
+agents: 4            # started at launch
+max_running: 6
+max_total: 10
+orchestrator: true
+wake_minutes: 25
+# Start from p2's BEST (agent-2@1f937d7, dev 0.56739; base is 0.56664).
+parent: 38ca93d02987840e47703de4e2efa62c842fe80c157b2cab2f7ef77ab951da95

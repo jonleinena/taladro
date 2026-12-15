@@ -5,7 +5,7 @@ one edits a detector's weights (and its architecture) directly, without gradient
 hill-climbs a fixed metric. An improvement is a git commit, and git history is the record of
 every result.
 
-Status: Phase 0 done, Phase 1 run done, Phase 2 (orchestrator) built and in validation. Last updated 2026-12-15.
+Status: Phases 0-2 done, Phase 3 running (p3). Last updated 2026-12-15.
 
 ---
 
@@ -360,7 +360,16 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
    `spawn|stop|agents|merge`, caps from `runs/<run>.yaml`: `usd_cap`, `max_running`, `max_total`,
    `hours`, `wake_minutes`), `orchestrator.py` (`taladro report|publish|promote`), agent-side
    `taladro news|adopt`, `prompts/orchestrator.md`. Validation run: `runs/yolo9s-p2.yaml`.
+   **Status (2026-12-15): done.** p2 (orchestrator + 2 agents, 45 min, $0.60 GPU cap): the
+   orchestrator published findings and directions, spawned agent-2 into a new direction (neck),
+   redirected all agents after each round, and promoted the leader twice (BEST agent-2@1f937d7,
+   dev 0.56739 vs base 0.56664). `eval_dev` refused calls once spend passed the cap (in-flight
+   evals overshoot it slightly: $0.611), `spawn` refused past the cap and near the deadline, and
+   `stop` terminated an agent. Fix found on the way: a run pins its image by id, which drops local
+   mounts, so the agent image copies the package in (`add_local_python_source(copy=True)`).
 3. **N agents** on both models. Scale only the caps in the run config.
+   First: `runs/yolo9s-p3.yaml` (YOLOv9-s, up to 6 agents at once, 3 h, $8 GPU cap), starting
+   from p2's BEST through the run config's `parent`.
 4. **Finalize:** val2017 on the frontier, RF20 on the top few, the full RF100-VL on the best.
 
 ---

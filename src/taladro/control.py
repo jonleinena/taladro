@@ -147,6 +147,7 @@ def spawn(run: str, name: str) -> dict:
             "TALADRO_AGENT": name,
             "TALADRO_DEADLINE": str(caps["deadline"]),
             "TALADRO_REPO": "/work/repo",
+            "TALADRO_PARENT": caps.get("parent", "base"),
         },
         volumes={config.COCO_MOUNT: modal.Volume.from_name(config.COCO_VOLUME).read_only()},
         timeout=int(caps["deadline"] - time.time()) + 900,

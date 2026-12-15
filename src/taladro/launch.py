@@ -1,7 +1,9 @@
 """`taladro launch runs/<run>.yaml`: register the run's caps, build its image, start its sandboxes.
 
 The run config sets the caps the control app enforces (SPEC section 2b): `usd_cap` (GPU-USD for
-eval_dev), `max_running` and `max_total` agents, `hours`. `agents` is how many start at launch
+eval_dev), `max_running` and `max_total` agents, `hours`. `parent` (a weights id, default the
+base checkpoint) is where every agent starts, so a run can continue from an earlier run's BEST.
+`agents` is how many start at launch
 (agent-0 .. agent-<n-1>); with `orchestrator: true` the orchestrator starts too and spawns or stops
 agents within the caps, waking every `wake_minutes`. Directions for the initial agents must already
 be on `master` under `exp/<model>/<run>/directions/` (agents read them from `master`).
@@ -58,6 +60,7 @@ def launch(path: Path) -> list[dict]:
         "wake_minutes": float(run["wake_minutes"]),
         "deadline": time.time() + float(run["hours"]) * 3600,
         "image_id": image.object_id,
+        "parent": str(run.get("parent", "base")),  # weights id every agent starts from
     }
     spawn = modal.Function.from_name(config.CONTROL_APP, "spawn")
     names = [f"agent-{k}" for k in range(int(run["agents"]))]
