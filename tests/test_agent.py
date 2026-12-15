@@ -29,3 +29,15 @@ def test_edit_name_pattern():
     assert agent.EDIT_NAME.match("0001_bn_recalib.py")
     assert not agent.EDIT_NAME.match("1_bn.py")
     assert not agent.EDIT_NAME.match("0001_BN.py")
+
+
+def test_best_map_restarts_at_latest_baseline():
+    rows = [
+        {"dev_map": "0.56739", "status": "baseline"},
+        {"dev_map": "0.56750", "status": "keep"},
+        {"dev_map": "0.56762", "status": "baseline"},
+        {"dev_map": "0.56755", "status": "discard"},
+    ]
+    assert agent.best_map(rows) == 0.56762
+    rows[2]["dev_map"] = "0.56700"
+    assert agent.best_map(rows) == 0.567
