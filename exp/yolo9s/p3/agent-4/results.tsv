@@ -9,3 +9,8 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:08:03Z	0007_more.py	4ba90a353f51	d5f9a027d535	0.56759	-0.00004	discard	0.0323	1.9191	Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
 2026-12-15T01:11:06Z	0008_mean.py	4ba90a353f51	a3623085e8ee	0.56760	-0.00003	discard	0.0324	2.1510	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
 2026-12-15T01:14:10Z	0009_var.py	4ba90a353f51	41abf74937b7	0.56765	+0.00002	keep	0.0321	2.4071	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:17:19Z	0010_fourvar.py	41abf74937b7	f7e5753a7fe6	0.56763	-0.00002	discard	0.0320	2.6017	Blend [1][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:20:16Z	0011_threevar.py	41abf74937b7	3b056ae884ad	0.56764	-0.00001	discard	0.0300	2.7957	Blend [0][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:23:16Z	0012_fivevar.py	41abf74937b7	2872c6982453	0.56755	-0.00010	discard	0.0292	2.9545	Blend [2][1] anchor BN 10 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:26:53Z	0013_firstvar.py	41abf74937b7	5591481abc25	0.56762	-0.00003	discard	0.0301	3.1715	Blend [2][0] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:27:12Z	adopt:agent-3@21bd838	41abf74937b7	471b9cdc720e	0.56797	+0.00032	adopt	0		continue from agent-3's chain
