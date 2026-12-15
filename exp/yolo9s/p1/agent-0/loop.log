@@ -171,3 +171,55 @@
   "run_spent_usd": 0.15649334769096374,
   "usd_cap": 2.0
 }
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "dev",
+  "gpu": "T4",
+  "parent": "9fadd5815a952d8163fa408320ae3339610a68a06ba2d2132a37dc835acf2251",
+  "child": "0ad51946b6531076617bf96569c8ff181e161c0b816ef605dd70400e4fd4e624",
+  "name": "0005_scale",
+  "mAP": 0.5667774639768173,
+  "mAP50": 0.7421085760426037,
+  "parent_mAP": 0.5667749424461943,
+  "cached_score": false,
+  "edit_s": 0.8848474025726318,
+  "val_s": 110.00535869598389,
+  "usd": 0.026734632175636288,
+  "run_spent_usd": 0.18322797986660003,
+  "usd_cap": 2.0,
+  "status": "keep",
+  "branch_best_before": 0.56677,
+  "delta": 7.463976817279061e-06,
+  "commit": "947bd50"
+}
+{
+  "branch": "yolo9s/p1/agent-0",
+  "parent": "0ad51946b6531076617bf96569c8ff181e161c0b816ef605dd70400e4fd4e624",
+  "branch_best_dev_map": 0.56678,
+  "attempts": 5,
+  "kept": 2,
+  "run_spent_usd": 0.1832,
+  "run_usd_cap": 2.0,
+  "minutes_left": 46.2
+}
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "smoke",
+  "gpu": "T4",
+  "parent": "0ad51946b6531076617bf96569c8ff181e161c0b816ef605dd70400e4fd4e624",
+  "child": "2d6941de7d3d815cd7ff6a439148bf404a7ea2821ceef17fe8d8881b37dad105",
+  "name": "0006_common",
+  "mAP": 0.7466226480813172,
+  "mAP50": 0.9268809712558274,
+  "parent_mAP": 0.7465196503491195,
+  "cached_score": false,
+  "edit_s": 10.642850160598755,
+  "val_s": 20.975881814956665,
+  "usd": 0.00954407571544647,
+  "run_spent_usd": 0.1927720555820465,
+  "usd_cap": 2.0
+}
