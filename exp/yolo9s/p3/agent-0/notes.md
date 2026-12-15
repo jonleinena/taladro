@@ -51,3 +51,10 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0040_small.py 0.56839 -0.00004 discard P3 small calibration: logit slope delta -0.006, offset 0.005, mean residual coefficient 0.0
 0041_slope.py 0.56836 -0.00007 discard P4 slope calibration: logit slope delta 0.006, offset -0.005, mean residual coefficient 0.0
 0038–41 no further gain on slopes or P5 mean. Wake 5 reviewed agent-3 36–39 centered box SVD edits on 7fbe9f7. Adopt for P5 +.006 test.
+0042_offset.py 0.56851 +0.00000 keep P5 offset calibration: logit slope delta 0.0, offset 0.006, mean residual coefficient 0.0
+0042 exact +.000001566. 5300-image fixed AP weakly favors +.006 P4 especially high IoU, -.006 P3 high IoU and P5 further offset. Probe offsets only.
+0043_midpoint.py 0.56850 -0.00001 discard P4 midpoint calibration: logit slope delta 0.0, offset 0.006, mean residual coefficient 0.0
+0044_smallbias.py 0.56849 -0.00002 discard P3 smallbias calibration: logit slope delta 0.0, offset -0.006, mean residual coefficient 0.0
+0045_advance.py 0.56851 -0.00000 discard P5 advance calibration: logit slope delta 0.0, offset 0.004, mean residual coefficient 0.0
+0043–45 near offsets failed. Crossover on 600 images: ±.02 P5 bias only 4/6 changed entries vs 168/149 with residual correction. Positive penalty weighted quality mass +.217 vs reversal -.239; noisy. Probe P5 half increment and opposite P4 offset.
+0046_gentle.py 0.56849 -0.00002 discard P5 gentle calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.002
