@@ -2,3 +2,6 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:02:11Z	-	base	base	0.56664	0	baseline	0.0035	0.0035	parent weights, no edit
 2026-12-15T00:08:21Z	0001_classbn.py	base	6d9400682713	0.56681	+0.00017	keep	0.0317	0.1529	Blend class tower BN moments 10% toward calibration activations to reduce distribution drift.
 2026-12-15T00:10:53Z	0002_sides.py	6d9400682713	f4ca0f590892	0.56705	+0.00024	keep	0.0299	0.2254	Correct horizontal DFL bias across levels and vertical offset on P3 using matched calibration boxes.
+2026-12-15T00:13:39Z	0003_neck.py	f4ca0f590892	6598343d9a27	0.56704	-0.00001	discard	0.0283	0.3218	Blend terminal neck BN moments 6% to reduce drift entering all three prediction towers.
+2026-12-15T00:16:27Z	0004_morebn.py	f4ca0f590892	938f15bfa783	0.56697	-0.00008	discard	0.0287	0.3883	Blend class tower BN moments another 7% toward calibration activations to reduce distribution drift.
+2026-12-15T00:19:09Z	0005_detail.py	f4ca0f590892	b8b7426c3b70	0.56718	+0.00013	keep	0.0286	0.4531	Favor backbone detail over upsampled context in P3 fusion to reduce poorly localized scores.

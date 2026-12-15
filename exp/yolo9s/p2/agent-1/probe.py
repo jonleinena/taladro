@@ -5,7 +5,7 @@ from torchvision.ops import box_iou,batched_nms
 torch.set_num_threads(2)
 cv2.setNumThreads(1)
 torch.set_grad_enabled(False)
-w=LibreYOLO('/work/weights/LibreYOLO9s.pt',size='s',device='cpu')
+w=LibreYOLO(__import__('os').environ.get('CHECKPOINT','/work/weights/LibreYOLO9s.pt'),size='s',device='cpu')
 m=w.model.eval()
 print(getattr(w,'letterbox_pad',None))
 data=json.load(open('/data/coco/splits/calib.json'))
@@ -20,7 +20,7 @@ def hook(b,x):
 for n,b in m.head.named_modules():
  if isinstance(b,torch.nn.BatchNorm2d):b.register_forward_pre_hook(hook)
 rows=[]
-for k,i in enumerate(random.Random(42).sample(data['images'],600),1):
+for k,i in enumerate(random.Random(42).sample(data['images'],2400)[600:],1):
  x,r=preprocess_numpy(cv2.imread('/data/coco/train2017/'+i['file_name'])[:,:,::-1])
  out=m(torch.from_numpy(x)[None])
  p=out['predictions'][0].T
@@ -34,7 +34,7 @@ for k,i in enumerate(random.Random(42).sample(data['images'],600),1):
   j=j[q>.4]; ix=ix[q>.4]
   z=torch.cat([a.flatten(2) for a in out['raw_outputs']],2)[0,:64].T[ix]
   rows.append(torch.cat([ix[:,None],s[ix,None],p[ix,:4],g[j,:4],z],1))
- if k in [32,128,300,600]:
+ if k in [32,128,300,600,900,1200,1500,1800]:
   print(k)
   torch.save(torch.cat(rows),'boxes.pt')
   for n,b in m.head.named_modules():
