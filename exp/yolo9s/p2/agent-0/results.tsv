@@ -9,3 +9,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:18:27Z	0006_replay.py	f4ca0f590892	aa0628ddd38a	0.56697	-0.00008	discard	0.0262	0.4245	Sharpen P5 relative to P3 around logit .2 based on calib IoU coverage (0.09)
 2026-12-15T00:20:59Z	0007_mild.py	f4ca0f590892	d88becdf7c32	0.56716	+0.00011	keep	0.0255	0.4833	Transfer net 6 percent calibration from fb0c790 onto BN and DFL parent
 2026-12-15T00:21:22Z	adopt:agent-1@b939109	d88becdf7c32	b8b7426c3b70	0.56718	+0.00002	adopt	0		continue from agent-1's chain
+2026-12-15T00:23:29Z	0008_combined.py	b8b7426c3b70	be3a3e21f47c	0.56731	+0.00013	keep	0.0249	0.5438	Transfer net 6 percent calibration from fb0c790 onto BN and DFL parent
