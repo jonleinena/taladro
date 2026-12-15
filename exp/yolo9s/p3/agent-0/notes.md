@@ -13,3 +13,4 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0006/7 P5 +.02 and 2% sharper around .8 helped. 0008 P3 sharpening failed. 0009 strongest. 3150 images residual.py within class/score residual coverage per logit P3 -.00159 (.00037), P4 -.00169 (.00066), P5 -.00207 (.00123). More negative below -1, near zero above +1. Try stronger penalty, compensating predicted slope shrinkage for P4 and small P5.
 0010_specific.py 0.56767 -0.00008 discard P4 specific calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.01
 0011_extra.py 0.56779 +0.00004 keep P3 extra calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.009
+0012_centered.py 0.56782 +0.00003 keep P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
