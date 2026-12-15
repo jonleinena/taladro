@@ -52,3 +52,6 @@ Noise-sensitive channel 48 helped. Adopted agent-0 7fbe9f7 after reviewing head 
 0046_halfinner Scale low variance inputs of elan1.conv3 by 0.975 preserving mean (halfinner) [(3,.282652),(26,.570779)] heldout [0.0016533875605091453, 0.002131743123754859, 0.0021018690895289183] dev 0.56842724 discard delta -0.0000828
 0047_earlyreverse Scale low variance inputs of elan1.conv1 by 1.01 preserving mean (earlyreverse) [(53,2.130079),(46,1.498342)] heldout [0.0012022025184705853, 0.001142082386650145, 0.0007216250523924828] dev 0.56846071 discard delta -0.0000493
 0048_entryreverse Scale low variance inputs of elan2.conv1 by 1.01 preserving mean (entryreverse) [(76,-.01956)] heldout [0.00023518630769103765, 0.00025412312243133783, 0.00025092606665566564] dev 0.56850028 discard delta -0.0000097
+45–48 no gains. Wake 6 reviewed and adopted 321988b. Only test 2% compensated channel 48 on this parent.
+0049_halfnew Scale low variance inputs of elan2.conv2[1] by 0.98 preserving mean (halfnew) [(48,.001691)] heldout [0.000899527280125767, 0.0008310318225994706, 0.0006375548546202481] dev 0.56850667 discard delta -0.0000333
+Wake 6 complete. 2% channel 48 lost .000033 on 321988b and .000028 on 32e93a8. Branch best inherited 0.56854. Largest standalone gain 0004 was parent dependent. No evidence activation drift or sensitivity alone predicts transfer.

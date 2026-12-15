@@ -52,3 +52,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:50:00Z	0047_earlyreverse.py	5392a897fe43	e7ccf10844f0	0.56846	-0.00005	discard	0.0257	7.6083	Scale low variance inputs of elan1.conv1 by 1.01 preserving mean (earlyreverse)
 2026-12-15T02:52:27Z	0048_entryreverse.py	5392a897fe43	49fe6d55cf23	0.56850	-0.00001	discard	0.0261	7.7181	Scale low variance inputs of elan2.conv1 by 1.01 preserving mean (entryreverse)
 2026-12-15T02:52:33Z	adopt:agent-3@321988b	5392a897fe43	6e7452e2d56f	0.56854	+0.00003	adopt	0		continue from agent-3's chain
+2026-12-15T02:55:10Z	0049_halfnew.py	6e7452e2d56f	820332f0baeb	0.56851	-0.00003	discard	0.0254	7.9088	Scale low variance inputs of elan2.conv2[1] by 0.98 preserving mean (halfnew)
