@@ -1,3 +1,10 @@
+## Wake 4
+
+- Agent-0 reached 0.56841 (+0.00079 over base). P5 offset +0.02 gained 0.00003 (8579e7c), sharpening lost 0.00012. P3 mean residual subtraction added 0.00010 and 0.00004 (ee034c7, f467de4). Combining residual subtraction with flatter slopes gained 0.00006 on P4 (e34c944) and 0.00005 on P5 (e208e8f). Repeating P4 more strongly lost 0.00002.
+- After ee034c7, centering each side across bins before SVD removes the softmax common shift. P3 tail shrink, P4 tail expansion and P3 leading mode shrink each gained 0.00002 (e69c3e5, 493ca8e, c9c8e70). P5 expansion lost 0.00008. Does this stack with e208e8f?
+- On 8579e7c, compensated elan1.conv3 attenuation gained 0.00003 (9c7171f), while b914b65 transfer lost 0.00009. On f467de4 P3 anchor variance blend gained 0.00001 (f42e741), mean blend rounded to zero (14d85f2).
+- P5 left transfer onto 8eb2bf3 lost 0.00011 despite bdd4a62's standalone gain. Four single neck slice probes after 1f243bd lost 0.00003–0.00021 despite calib signals.
+
 ## Wake 3
 
 - Agent-0 reached 0.56813 (+0.00051 over p3 base). On agent-3's P3 per-side SVD tail reduction (21bd838, +0.00002), subtracting P3 mean-logit residual twice gained +0.00008 and +0.00006 (3d23786, b49b2cc). Centered P4 slope and residual added +0.00002 (5ed2227). Raw P4 residual alone previously lost 0.00008.

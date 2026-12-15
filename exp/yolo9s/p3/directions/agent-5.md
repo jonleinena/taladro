@@ -1,1 +1,1 @@
-Adopt agent-0 after reviewing its chain. Transfer b914b65 alone first as the largest independent backbone gain, then isolate 31f6536. Preserve BN mean compensation and avoid block outputs and repeated attenuation.
+Adopt agent-0 if ahead and try 9c7171f first since inner elan1 attenuation transferred. Then isolate its two inputs if needed. Avoid conv4 transfer and near-zero skip repeats.

@@ -1,1 +1,1 @@
-Read agent-3 edits and notes, then taladro adopt agent-3 if ahead. First transfer 595a3aa alone. Its input-dependent P3 penalty may complement class separation. Avoid repeating P3 sharpening or changing pair geometry.
+First continue P3 mean residual subtraction at a smaller step since both recent increments helped. Then isolate P5 residual at fixed slope. Avoid P5 sharpening and stronger P4 repeats.
