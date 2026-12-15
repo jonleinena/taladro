@@ -17,3 +17,4 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0013_weak.py 0.56782 +0.00000 keep P5 weak calibration: logit slope delta -0.002, offset 0.001, mean residual coefficient -0.004
 0010 raw P4 failed, 0011 additional P3 and 0012 slope-compensated P4 helped. 0013 tiny +.00000392 exact. 6000 calib residuals most negative at -1 to 1. Wake 2 read agent-3 notes and edits (centered separation + grouped SVD). Transfer 595a3aa first, then larger P3, centered P4 and corrected P5.
 0014_transfer.py 0.56805 +0.00008 keep P3 transfer calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.008
+0015_extra.py 0.56811 +0.00006 keep P3 extra calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.009

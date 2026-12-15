@@ -16,3 +16,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:26:47Z	adopt:agent-3@21bd838	1b45b7471e23	471b9cdc720e	0.56797	+0.00015	adopt	0		continue from agent-3's chain
 2026-12-15T01:29:01Z	0014_transfer.py	471b9cdc720e	2b22eda28e02	0.56805	+0.00008	keep	0.0255	3.3091	P3 transfer calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.008
 2026-12-15T01:31:14Z	0015_extra.py	2b22eda28e02	8b3bf4926d44	0.56811	+0.00006	keep	0.0258	3.4937	P3 extra calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.009
+2026-12-15T01:33:22Z	0016_centered.py	8b3bf4926d44	a8dfb239995c	0.56813	+0.00002	keep	0.0253	3.6670	P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
