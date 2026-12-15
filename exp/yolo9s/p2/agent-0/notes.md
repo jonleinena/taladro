@@ -1,0 +1,10 @@
+Base .56664. P1 high score threshold coverage .783/.868/.922 vs similar middle. At score .85 sigmoid slope .127, gap implies ~1.1 logits over ~1.53 from .2 pivot. Shrink to 40% for sampling noise, score saturation and within-bin score differences. Use asymmetric ~.16/.12.
+0001_coverage Asymmetric scale temperatures from high-score IoU coverage around logit .2
+0.56638 -0.00026 discard No gain at this strength on current parent.
+400 images 6621 predictions. Within half-logit bins residual intercept/slope P3 .001/-.027 P4 -.021/.049 P5 -.010/-.002. Strong correction overstepped. Test rounded local fit.
+0002_local Match scale-specific coverage residuals in half-logit bins
+0.56642 -0.00022 discard No gain at this strength on current parent.
+Local pooled fit failed. Class-conditioned comparison avoids differing class mix. 22 classes meet information cutoff at 14670 detections.
+0003_classfit Shrink within-class IoU coverage corrections for scales competing at similar scores
+0.56664 -0.00000 discard No gain at this strength on current parent.
+0003 actual delta -0.0000032. At 1300 images P3 vs P5 coverage .394/.326 near .45 and .620/.687 near .65, implies pivot .55. Reproduce p1 symmetric 9% as parent for further residuals.
