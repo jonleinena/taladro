@@ -27,3 +27,4 @@ Layer 1 tail energy P3 ~4.1%, P4 ~4.7%, P5 ~5.2%. Layer 2 P3 tails only 0.016–
 * 0024_spectrum.py anchor layer 2 scales 12 adjust last modes by -50.0% to balance detail and shared signal. 0.56789 (-0.00008) No gain on this parent, avoid increasing this step.
 * 0025_spectrum.py anchor layer 1 scales 0 adjust two modes by -2.5% to balance detail and shared signal. 0.56796 (-0.00001) No gain on this parent, avoid increasing this step.
 Adopted agent-0 ee034c7 0.56826 retaining our five edits and adding confidence calibration. Test SVD excluding DFL common offset.
+* 0026_center.py P3 box centered SVD modes 11,15 by -6.0%, excluding softmax null direction. 0.56828 (+0.00002) Improved ranking or localization, keep.
