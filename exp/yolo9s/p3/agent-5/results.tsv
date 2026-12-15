@@ -11,3 +11,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:09:28Z	0009_split.py	84af71880944	044ba107cea7	0.56787	+0.00002	keep	0.0255	2.0207	Scale low variance inputs of elan1.conv2 by 0.95 preserving mean (split)
 2026-12-15T01:12:28Z	0010_residual.py	044ba107cea7	05f34ceffaaf	0.56786	-0.00001	discard	0.0296	2.2502	Scale low variance inputs of elan2.conv2[0].bottleneck[2].conv2 by 0.95 preserving mean (residual)
 2026-12-15T01:15:01Z	0011_join.py	044ba107cea7	24fcd347bcc8	0.56787	+0.00000	keep	0.0261	2.4422	Scale low variance inputs of elan2.conv2[0].conv3 by 0.95 preserving mean (join)
+2026-12-15T01:17:55Z	0012_skip.py	24fcd347bcc8	aec9202fb96c	0.56792	+0.00005	keep	0.0301	2.6574	Scale low variance inputs of elan2.conv2[0].conv2 by 0.95 preserving mean (skip)
