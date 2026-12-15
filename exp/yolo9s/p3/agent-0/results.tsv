@@ -11,3 +11,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:07:10Z	0009_ambiguity.py	1a32ef3b6b96	e874a0cc1805	0.56775	+0.00009	keep	0.0270	1.8498	P3 ambiguity calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.008
 2026-12-15T01:09:34Z	0010_specific.py	e874a0cc1805	d5a577393256	0.56767	-0.00008	discard	0.0251	2.0459	P4 specific calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.01
 2026-12-15T01:11:40Z	0011_extra.py	e874a0cc1805	027296098de8	0.56779	+0.00004	keep	0.0253	2.2052	P3 extra calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.009
+2026-12-15T01:13:46Z	0012_centered.py	027296098de8	1ea170ee8966	0.56782	+0.00003	keep	0.0251	2.3685	P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
