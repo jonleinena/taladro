@@ -22,4 +22,3 @@ def edit(model, ctx):
  note=f"{f.stem} {desc} {pairs} heldout {drift} dev {a['mAP']:.8f} {a['status']} delta {a['delta']:+.7f}"
  print(note,flush=True)
  with open(d/'notes.md','a') as h:print(note,file=h)
- if a['status']=='keep':break

@@ -5,3 +5,4 @@
 0005_bypassmore Scale low variance inputs of elan1.conv4 by 0.95 preserving mean (bypassmore) [(35,.063475),(67,.282652),(90,.570779)] heldout [0.0028450661338865757, 0.002723165787756443, 0.0019135629991069436] dev 0.56781958 keep delta +0.0000096
 0006_bypasslimit Scale low variance inputs of elan1.conv4 by 0.95 preserving mean (bypasslimit) [(35,.063475),(67,.282652),(90,.570779)] heldout [0.0027008438482880592, 0.002587937982752919, 0.0018331274623051286] dev 0.56777573 discard delta -0.0000443
 0007_pooled Scale low variance inputs of down2.conv by 0.96 preserving mean (pooled) [(8,-.005701),(5,-.006401),(2,-.048498),(30,-.02413)] heldout [0.006925968918949366, 0.00993045512586832, 0.009901851415634155] dev 0.56757546 discard delta -0.0002445
+0008_inner Scale low variance inputs of elan1.conv3 by 0.95 preserving mean (inner) [(3,.282652),(26,.570779)] heldout [0.003303367178887129, 0.004262590780854225, 0.004283518064767122] dev 0.56785362 keep delta +0.0000336

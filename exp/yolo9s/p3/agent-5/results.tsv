@@ -8,3 +8,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:02:06Z	0006_bypasslimit.py	b32069dac90e	62b4651634bd	0.56778	-0.00004	discard	0.0263	1.4288	Scale low variance inputs of elan1.conv4 by 0.95 preserving mean (bypasslimit)
 2026-12-15T01:04:25Z	0007_pooled.py	b32069dac90e	9ff37e2fe1d3	0.56758	-0.00024	discard	0.0249	1.5943	Scale low variance inputs of down2.conv by 0.96 preserving mean (pooled)
 2026-12-15T01:06:49Z	0008_inner.py	b32069dac90e	84af71880944	0.56785	+0.00003	keep	0.0257	1.8150	Scale low variance inputs of elan1.conv3 by 0.95 preserving mean (inner)
+2026-12-15T01:09:28Z	0009_split.py	84af71880944	044ba107cea7	0.56787	+0.00002	keep	0.0255	2.0207	Scale low variance inputs of elan1.conv2 by 0.95 preserving mean (split)
