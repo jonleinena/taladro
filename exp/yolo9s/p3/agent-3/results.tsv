@@ -5,3 +5,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:52:46Z	0003_spectrum.py	ed74c69a5f8e	92adb121168a	0.56758	-0.00004	discard	0.0291	0.7070	class layer 2 scales 012 adjust tail modes by +5.0% to balance detail and shared signal.
 2026-12-15T00:55:20Z	0004_spectrum.py	ed74c69a5f8e	f06aa373111b	0.56734	-0.00028	discard	0.0286	0.9048	class layer 2 scales 012 adjust top modes by +1.5% to balance detail and shared signal.
 2026-12-15T00:57:52Z	0005_pairs.py	ed74c69a5f8e	7c486095f36c	0.56780	+0.00018	keep	0.0287	1.0980	Adjust class contrast +2.5% for cosine above 0.45, centered=True, targeting confusion.
+2026-12-15T01:00:12Z	0006_pairs.py	7c486095f36c	08f589516266	0.56785	+0.00005	keep	0.0262	1.2933	Adjust class contrast +1.5% for cosine above 0.45, centered=True, targeting confusion.
