@@ -23,7 +23,9 @@ def test_best_map_counts_adopt():
 def test_summarize_stuck_and_gain():
     rows = [{"dev_map": "0.5", "status": "baseline", "delta": "0", "idea": "", "edit": "-"}]
     rows.append({"dev_map": "0.51", "status": "keep", "delta": "+0.01", "idea": "a", "edit": "1"})
-    rows += [{"dev_map": "0.505", "status": "discard", "delta": "-0.005", "idea": "b", "edit": "x"}] * 6
+    rows += [
+        {"dev_map": "0.505", "status": "discard", "delta": "-0.005", "idea": "b", "edit": "x"}
+    ] * 6
     s = orchestrator.summarize(rows)
     assert s["kept"] == 1 and s["attempts"] == 7
     assert s["attempts_since_keep"] == 6 and s["stuck"]

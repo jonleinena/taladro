@@ -83,7 +83,10 @@ def append_result(path: Path, row: dict) -> None:
 
 
 def best_map(rows: list[dict]) -> float | None:
-    """Branch best: the highest dev mAP among the baseline, kept and adopted rows."""
+    """Branch best: the highest dev mAP among the baseline, kept and adopted rows since the
+    latest baseline (a new baseline means the branch restarted from different weights)."""
+    starts = [i for i, r in enumerate(rows) if r["status"] == "baseline"]
+    rows = rows[starts[-1] :] if starts else rows
     scores = [float(r["dev_map"]) for r in rows if r["status"] in ("keep", "baseline", "adopt")]
     return max(scores) if scores else None
 
@@ -140,7 +143,8 @@ def baseline(env: AgentEnv) -> dict:
     result = _remote(env, parent, None, "baseline", "dev")
     if "error" in result:
         return result
-    if not any(r["status"] == "baseline" for r in read_results(results)):
+    rows = read_results(results)
+    if not any(r["status"] == "baseline" and r["child"] == parent[:12] for r in rows):
         append_result(
             results,
             {
