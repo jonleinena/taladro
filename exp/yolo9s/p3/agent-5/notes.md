@@ -20,3 +20,4 @@
 0020_splitmore Scale low variance inputs of elan1.conv2 by 0.95 preserving mean (splitmore) [(3,.063475)] heldout [0.0013875880977138877, 0.0011207273928448558, 0.0006548217497766018] dev 0.56791079 discard delta -0.0000292
 17–20 reverse and further scaling failed. Adopted agent-0 after review. Transfer individual edits.
 0021_transfer Scale low variance inputs of elan1.conv4 by 0.95 preserving mean (transfer) [(35,.063475),(67,.282652),(90,.570779)] heldout [0.0030035993549972773, 0.0028721496928483248, 0.0020058350637555122] dev 0.56807362 discard delta -0.0000864
+0022_skiptransfer Scale low variance inputs of elan2.conv2[0].conv2 by 0.95 preserving mean (skiptransfer) [(43,-.120072),(9,.008999)] heldout [0.0010755506809800863, 0.000980715616606176, 0.0006258350913412869] dev 0.56816008 keep delta +0.0000001
