@@ -25,3 +25,8 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:47:13Z	0022_specific.py	58191225d143	7da7022cb7fe	0.56836	+0.00004	keep	0.0346	4.5007	P3 specific calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.008
 2026-12-15T01:49:44Z	0023_medium.py	7da7022cb7fe	e62d2a16072a	0.56834	-0.00002	discard	0.0286	4.6321	P4 medium calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
 2026-12-15T01:52:14Z	0024_big.py	7da7022cb7fe	12b40f3056bc	0.56841	+0.00005	keep	0.0289	4.7693	P5 big calibration: logit slope delta -0.005, offset 0.001, mean residual coefficient -0.008
+2026-12-15T01:54:23Z	0025_suppress.py	12b40f3056bc	6d27f02f3a08	0.56836	-0.00005	discard	0.0251	4.9246	P3 suppress calibration: logit slope delta -0.002, offset 0.002, mean residual coefficient -0.006
+2026-12-15T01:56:49Z	0026_large.py	12b40f3056bc	2da1718940b2	0.56836	-0.00005	discard	0.0251	5.0269	P5 large calibration: logit slope delta -0.004, offset 0.001, mean residual coefficient -0.006
+2026-12-15T01:58:56Z	0027_mid.py	12b40f3056bc	d5e86448ee4c	0.56836	-0.00005	discard	0.0251	5.1478	P4 mid calibration: logit slope delta -0.002, offset -0.001, mean residual coefficient -0.003
+2026-12-15T02:01:02Z	0028_fine.py	12b40f3056bc	4cd3fa2c2fa6	0.56837	-0.00004	discard	0.0251	5.2507	P3 fine calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
+2026-12-15T02:03:08Z	0029_pivot.py	12b40f3056bc	3be3b277cfd6	0.56842	+0.00001	keep	0.0251	5.3809	P5 pivot calibration: logit slope delta 0.0, offset 0.012, mean residual coefficient 0.0

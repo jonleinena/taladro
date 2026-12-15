@@ -4,7 +4,7 @@ from libreyolo.preprocess.yolo9 import preprocess_numpy
 from torchvision.ops import batched_nms,box_iou
 from PIL import Image
 torch.set_num_threads(1)
-m=LibreYOLO('/work/weights/58191225d14309bde718e3be8a7e0dd6ec1a0e1852ff02dcaea7ea4119c1e48c8.pt',size='s',device='cpu').model.eval()
+m=LibreYOLO('/work/weights/12b40f3056bc289145fe55c486085534d932d28310d7b5cadc0eb59afcbfa82e.pt',size='s',device='cpu').model.eval()
 d=json.load(open('/data/coco/splits/calib.json'))
 cats={x['id']:i for i,x in enumerate(d['categories'])}
 gt={x['id']:[] for x in random.Random(4119).sample(d['images'],10000)}
@@ -31,7 +31,6 @@ with torch.no_grad():
   thresholds=torch.arange(.5,.96,.05)
   used=torch.zeros(len(g),10,dtype=torch.bool)
   signal=torch.cat(features,1)
-  w=torch.cat([t[2].weight.flatten(1) for t in m.head.class_convs],1) if j==0 else w
   if j==0:
    modes=torch.stack([torch.linalg.svd(t[2].weight.flatten(1),full_matrices=False)[0][:,:4] for t in m.head.class_convs])
   comps=torch.cat([u.T@f for u,f in zip(modes,features)],1)
