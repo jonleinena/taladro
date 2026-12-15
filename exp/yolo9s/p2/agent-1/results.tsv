@@ -5,3 +5,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:13:39Z	0003_neck.py	f4ca0f590892	6598343d9a27	0.56704	-0.00001	discard	0.0283	0.3218	Blend terminal neck BN moments 6% to reduce drift entering all three prediction towers.
 2026-12-15T00:16:27Z	0004_morebn.py	f4ca0f590892	938f15bfa783	0.56697	-0.00008	discard	0.0287	0.3883	Blend class tower BN moments another 7% toward calibration activations to reduce distribution drift.
 2026-12-15T00:19:09Z	0005_detail.py	f4ca0f590892	b8b7426c3b70	0.56718	+0.00013	keep	0.0286	0.4531	Favor backbone detail over upsampled context in P3 fusion to reduce poorly localized scores.
+2026-12-15T00:24:43Z	0006_trim.py	b8b7426c3b70	9e999f8b4ac4	0.56714	-0.00004	discard	0.0282	0.5720	Trim residual left and vertical overextension of P4 and P5 matched boxes.
