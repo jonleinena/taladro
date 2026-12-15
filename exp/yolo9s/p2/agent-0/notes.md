@@ -15,3 +15,5 @@ rank.py fixed-match proxy (observed TP denominator), favors 6% pivot .8 by 270 m
 0005 .566782804 keep (+.00000786 exact). Round 2 master requests leader adoption and d59288f replay. Read agent-1 BN + DFL notes and code.
 0006 replay d59288f on b298a9a .56697349 discard (-.00007946 exact). Test milder successful 0005 net transform, since changed BN may already sharpen scores.
 0007_mild Transfer net 6 percent calibration from fb0c790 onto BN and DFL parent
+0.56716 +0.00011 keep Supports this direction locally.
+0007 mild keep e1ffa7f .567155806 (+.000103 exact). drift.py 100 images: BN shifts slope .008/.005/.008, intercept -.037/-.034/-.067. Agent-1 b939109 added detail; read notes and edit. Transfer successful mild edit.
