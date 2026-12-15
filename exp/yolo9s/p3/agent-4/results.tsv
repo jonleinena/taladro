@@ -36,3 +36,9 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:25:33Z	0032_coremean.py	da449cf56ae2	8fd2ef959df0	0.56839	-0.00000	discard	0.0363	6.5356	Blend [0][1] anchor BN 2 percent toward pooled calibration moments for drift correction.
 2026-12-15T02:28:19Z	0033_coremean.py	da449cf56ae2	35dc1a287183	0.56838	-0.00001	discard	0.0296	6.6383	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
 2026-12-15T02:28:30Z	adopt:agent-3@32e93a8	da449cf56ae2	5392a897fe43	0.56851	+0.00012	adopt	0		continue from agent-3's chain
+2026-12-15T02:31:45Z	0034_coremean.py	5392a897fe43	3b00b5ea7308	0.56849	-0.00002	discard	0.0365	6.7763	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:34:44Z	0035_threevar.py	5392a897fe43	46ba4ad2685f	0.56846	-0.00005	discard	0.0295	6.8818	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:37:20Z	0036_threemean.py	5392a897fe43	6138ccbfb55a	0.56851	-0.00000	discard	0.0288	7.0250	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:40:05Z	0037_corevar.py	5392a897fe43	f2b74d5339a0	0.56847	-0.00004	discard	0.0307	7.1864	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:42:53Z	0038_coremean.py	5392a897fe43	0626345f7326	0.56851	-0.00000	discard	0.0294	7.2942	Blend [0][0] anchor BN 0.75 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:45:33Z	0039_smallvar.py	5392a897fe43	fa8f8017fdea	0.56851	+0.00000	keep	0.0291	7.4010	Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.

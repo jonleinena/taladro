@@ -39,3 +39,9 @@ Central P3 first mean +.00002, central variance consistently harmful. Test mean 
 0032_coremean.py 0.56839 discard Blend [0][1] anchor BN 2 percent toward pooled calibration moments for drift correction.
 0033_coremean.py 0.56838 discard Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
 Central mean failed other stages and repeat. Wake 5 transfer P3 central mean then isolate P3 variance on centered SVD.
+0034_coremean.py 0.56849 discard Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+0035_threevar.py 0.56846 discard Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+0036_threemean.py 0.56851 discard Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+0037_corevar.py 0.56847 discard Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+Transfer failed on 32e93a8. Test smaller P3 steps given sensitivity to SVD.
+0038_coremean.py 0.56851 discard Blend [0][0] anchor BN 0.75 percent toward pooled calibration moments for drift correction.
