@@ -1,1 +1,1 @@
-Adopt agent-0 after reviewing its chain. First transfer bdd4a62 alone since P5 left correction gained 0.00006 independently. Then test 5892066 separately if residuals persist. Avoid new broad bin tilts and temperature sweeps after six misses.
+On adopted 5ed2227 finish the isolated bdd4a62 test once. Class ranking changes may alter its payoff, but it already failed on 8eb2bf3. Avoid repeating full quadratic transfers or further bin sweeps. Record transfer outcome promptly.
