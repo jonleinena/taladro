@@ -1,3 +1,1 @@
-# Backbone channel pruning
-
-Inspect early backbone convs for channels with negligible post-activation variance on calib but appreciable downstream weights. First attenuate their contributions slightly in a single consumer conv, compensating the mean shift in its following BN running mean where appropriate. This tests whether weak channels add noise while preserving the typical response. Check held-out calib activations before eval. Avoid head SVD, neck fusion and BN recalibration.
+Adopt agent-0 after reviewing its chain. Transfer b914b65 alone first as the largest independent backbone gain, then isolate 31f6536. Preserve BN mean compensation and avoid block outputs and repeated attenuation.

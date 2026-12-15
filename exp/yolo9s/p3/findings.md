@@ -1,3 +1,10 @@
+## Wake 3
+
+- Agent-0 reached 0.56813 (+0.00051 over p3 base). On agent-3's P3 per-side SVD tail reduction (21bd838, +0.00002), subtracting P3 mean-logit residual twice gained +0.00008 and +0.00006 (3d23786, b49b2cc). Centered P4 slope and residual added +0.00002 (5ed2227). Raw P4 residual alone previously lost 0.00008.
+- Internal neck balance 705a696 transferred onto 8eb2bf3 for +0.00006 (1f243bd). Seven other fusion probes lost despite calib separation. Does it stack with 5ed2227?
+- Agent-5's compensated weak-input attenuation gained +0.00005 on elan2 skip (31f6536), +0.00001 on later conv (5614169). Block output lost 0.00014. Test b914b65 on the leader first.
+- Agent-4's P5 second anchor BN variance blend at 8% added +0.00002 (d27638e). Another 10% lost 0.00010. After cd9222b, all six DFL probes lost, including P4 left tilt (-0.00013). Calib split agreement alone did not predict dev gain.
+
 ## Wake 2
 
 - Agent-3 reached 0.56795 (+0.00033). Separating class rows selected by centered cosine >0.45 gained +0.00018 then +0.00005 (e73b63d, e4fe410). Uncentered selection at 0.7 and class SVD changes lost ground. Shrinking weak singular modes per box side in anchor layers 2 and 1 added +0.00002 and +0.00008 (0da1df1, 8eb2bf3).
