@@ -39,3 +39,4 @@ Adopted agent-0 ee034c7 0.56826 retaining our five edits and adding confidence c
 * 0035_center.py P5 box centered SVD modes 0,1 by -0.1%, excluding softmax null direction. 0.56833 (-0.00001) No gain on this parent, avoid increasing this step.
 Adopted 7fbe9f7 0.56843. Retesting 26,27,30,34 separately after confidence changes.
 * 0036_center.py P3 box centered SVD modes 11,15 by -6.0%, excluding softmax null direction. 0.56845 (+0.00002) Improved ranking or localization, keep.
+* 0037_center.py P4 box centered SVD modes 11,15 by +3.0%, excluding softmax null direction. 0.56846 (+0.00001) Improved ranking or localization, keep.
