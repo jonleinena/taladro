@@ -16,3 +16,13 @@ Starting dev 0.56762. Readout singular ranges 13.57–0.28, 15.24–0.26, 16.08�
 * 0014_spectrum.py class layer 0 scales 012 adjust tail modes by -2.0% to balance detail and shared signal. 0.56777 (-0.00018) No gain on this parent, avoid increasing this step.
 * 0015_pairs.py Adjust class contrast +1.0% for cosine above 0.45, centered=True, targeting confusion. 0.56793 (-0.00002) No gain on this parent, avoid increasing this step.
 * 0016_spectrum.py anchor layer 1 scales 0 adjust tail modes by -1.5% to balance detail and shared signal. 0.56794 (-0.00001) No gain on this parent, avoid increasing this step.
+* 0017_spectrum.py anchor layer 2 scales 0 adjust tail modes by -12.0% to balance detail and shared signal. 0.56797 (+0.00002) Improved ranking or localization, keep.
+* 0018_spectrum.py anchor layer 1 scales 1 adjust tail modes by -1.5% to balance detail and shared signal. 0.56797 (-0.00000) No gain on this parent, avoid increasing this step.
+* 0019_spectrum.py anchor layer 1 scales 2 adjust tail modes by -1.5% to balance detail and shared signal. 0.56792 (-0.00005) No gain on this parent, avoid increasing this step.
+* 0020_spectrum.py anchor layer 2 scales 1 adjust tail modes by -3.0% to balance detail and shared signal. 0.56793 (-0.00004) No gain on this parent, avoid increasing this step.
+Layer 1 tail energy P3 ~4.1%, P4 ~4.7%, P5 ~5.2%. Layer 2 P3 tails only 0.016–0.055% per side, supporting larger shrink there. Layer 1 additional shrink exhausted.
+* 0021_spectrum.py anchor layer 2 scales 0 adjust two modes by -50.0% to balance detail and shared signal. 0.56796 (-0.00001) No gain on this parent, avoid increasing this step.
+* 0022_spectrum.py anchor layer 2 scales 0 adjust tail modes by -10.0% to balance detail and shared signal. 0.56795 (-0.00002) No gain on this parent, avoid increasing this step.
+* 0023_spectrum.py anchor layer 2 scales 2 adjust tail modes by -2.0% to balance detail and shared signal. 0.56791 (-0.00006) No gain on this parent, avoid increasing this step.
+* 0024_spectrum.py anchor layer 2 scales 12 adjust last modes by -50.0% to balance detail and shared signal. 0.56789 (-0.00008) No gain on this parent, avoid increasing this step.
+* 0025_spectrum.py anchor layer 1 scales 0 adjust two modes by -2.5% to balance detail and shared signal. 0.56796 (-0.00001) No gain on this parent, avoid increasing this step.

@@ -17,3 +17,12 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:20:23Z	0015_pairs.py	c34b32982d19	067282250e78	0.56793	-0.00002	discard	0.0253	2.8211	Adjust class contrast +1.0% for cosine above 0.45, centered=True, targeting confusion.
 2026-12-15T01:23:33Z	0016_spectrum.py	c34b32982d19	8857d98e5838	0.56794	-0.00001	discard	0.0292	2.9836	anchor layer 1 scales 0 adjust tail modes by -1.5% to balance detail and shared signal.
 2026-12-15T01:25:59Z	0017_spectrum.py	c34b32982d19	471b9cdc720e	0.56797	+0.00002	keep	0.0253	3.1086	anchor layer 2 scales 0 adjust tail modes by -12.0% to balance detail and shared signal.
+2026-12-15T01:28:07Z	0018_spectrum.py	471b9cdc720e	caec0e992a14	0.56797	-0.00000	discard	0.0252	3.2656	anchor layer 1 scales 1 adjust tail modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:30:13Z	0019_spectrum.py	471b9cdc720e	900d88f28ae6	0.56792	-0.00005	discard	0.0253	3.4265	anchor layer 1 scales 2 adjust tail modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:32:20Z	0020_spectrum.py	471b9cdc720e	4a854bd1df81	0.56793	-0.00004	discard	0.0252	3.6057	anchor layer 2 scales 1 adjust tail modes by -3.0% to balance detail and shared signal.
+2026-12-15T01:34:32Z	0021_spectrum.py	471b9cdc720e	1921bc8a9cc5	0.56796	-0.00001	discard	0.0254	3.7338	anchor layer 2 scales 0 adjust two modes by -50.0% to balance detail and shared signal.
+2026-12-15T01:37:03Z	0022_spectrum.py	471b9cdc720e	d177abeab23e	0.56795	-0.00002	discard	0.0306	3.9091	anchor layer 2 scales 0 adjust tail modes by -10.0% to balance detail and shared signal.
+2026-12-15T01:39:08Z	0023_spectrum.py	471b9cdc720e	01136b81e7fc	0.56791	-0.00006	discard	0.0249	4.0019	anchor layer 2 scales 2 adjust tail modes by -2.0% to balance detail and shared signal.
+2026-12-15T01:41:30Z	0024_spectrum.py	471b9cdc720e	aa9a2e8bcefc	0.56789	-0.00008	discard	0.0282	4.1858	anchor layer 2 scales 12 adjust last modes by -50.0% to balance detail and shared signal.
+2026-12-15T01:43:53Z	0025_spectrum.py	471b9cdc720e	5a0cad37b23a	0.56796	-0.00001	discard	0.0290	4.2831	anchor layer 1 scales 0 adjust two modes by -2.5% to balance detail and shared signal.
+2026-12-15T01:44:00Z	adopt:agent-0@ee034c7	471b9cdc720e	f8ba8fbe6e44	0.56826	+0.00029	adopt	0		continue from agent-0's chain

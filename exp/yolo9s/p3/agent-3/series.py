@@ -23,7 +23,7 @@ def spectral(kind,layer,part,step,scale='012'):
     layer=model.head.{kind}_convs[i][{layer}]
     for w in getattr(layer,"conv",layer).weight.flatten(1).chunk({groups}):
         u,s,v=torch.linalg.svd(w.double().cpu(),full_matrices=False)
-        k={dict(tail='slice(4*len(s)//5,None)',top='slice(0,1)',middle='slice(1,len(s)//2)',half='slice(len(s)//2,None)')[part]}
+        k={dict(last='slice(-1,None)',two='slice(-2,None)',tail='slice(4*len(s)//5,None)',top='slice(0,1)',middle='slice(1,len(s)//2)',half='slice(len(s)//2,None)')[part]}
         w.add_(((u[:,k]*s[k])@v[k]).to(w),alpha={step})''')
 def pair(th,step,center=False):
     trial('pairs',f'Adjust class contrast {step:+.1%} for cosine above {th}, centered={center}, targeting confusion.',f'''for tower in model.head.class_convs:
