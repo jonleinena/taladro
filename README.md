@@ -49,9 +49,33 @@ gain (see SPEC section 6).
 - All numbers come from runs recorded in `bench/costs.json` and `bench/baselines.json`. Render the
   plot with `uv run taladro plot baselines`.
 
-**Phase 1 (one agent, one hour, YOLOv9-s): running.** Agent prompt: [`prompts/program.md`](prompts/program.md);
-direction: [`exp/yolo9s/p1/directions/agent-0.md`](exp/yolo9s/p1/directions/agent-0.md). The dev hill
-climb (`uv run taladro plot run --run p1`) goes here when the run ends.
+**Phases 1-3 (YOLOv9-s, 2026-12-15): done.** Dev mAP50-95 went from 0.56664 (base) to 0.56855
+(+0.0019) by editing weight values only: no gradients, no new parameters, frozen eval config.
+
+![p3 dev hill climb](exp/yolo9s/p3/hillclimb.png)
+
+| Run | Setup | GPU spend | Dev best |
+|---|---|---|---|
+| p1 | 1 agent, 1 h | $0.41 | 0.56796 |
+| p2 | orchestrator + 3 agents, 45 min, $0.60 cap | $0.61 | 0.56762 |
+| p3 | orchestrator + up to 6 agents (7 in total), from p2's best, $8 cap | $8.03 | 0.56855 |
+
+What the agents found (details in each run's `findings.md` and on the agent branches):
+- **Class head geometry:** separating the rows of confusable classes in the final 1x1 class conv
+  (rows with centered cosine above 0.45, nudged apart along their difference).
+- **Box head:** shrinking weak singular modes of the DFL box convs per side and per scale, and
+  tilting DFL bin biases against calib box-edge residuals.
+- **Score calibration across scales:** softening P3 and sharpening P5 class logits by a few
+  percent, and penalising P3 mean logits.
+- **BN and channels:** blending class-head BN moments 10% toward calib statistics; attenuating three
+  weak backbone channels by 5% with BN mean compensation.
+- **Neck fusion:** re-weighting fusion inputs by 2-2.5%.
+
+Each gain is small (+0.0001 to +0.0003); they stack along chains that agents adopt from one
+another. The orchestrator ([`prompts/orchestrator.md`](prompts/orchestrator.md)) wrote directions,
+spawned agents into new mechanisms, stopped a stuck agent (agent-1) and gave its slot to a new one
+(agent-6), and promoted the leader to `BEST` on `master` five times in p3. Every kept commit is also scored on COCO val2017 by the `taladro-sealed`
+watcher, in a private repo: those numbers stay out of this repo because agents read it.
 
 ## Quickstart
 

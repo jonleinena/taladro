@@ -5,7 +5,7 @@ one edits a detector's weights (and its architecture) directly, without gradient
 hill-climbs a fixed metric. An improvement is a git commit, and git history is the record of
 every result.
 
-Status: Phases 0-2 done, Phase 3 running (p3). Last updated 2026-12-15.
+Status: Phases 0-2 done, Phase 3 first run (p3, YOLOv9-s) done; Modal budget exhausted. Last updated 2026-12-15.
 
 ---
 
@@ -375,6 +375,18 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
 3. **N agents** on both models. Scale only the caps in the run config.
    First: `runs/yolo9s-p3.yaml` (YOLOv9-s, up to 6 agents at once, 3 h, $8 GPU cap), starting
    from p2's final BEST (agent-0@5216c04, dev 0.56762) through the run config's `parent`.
+   **Status (2026-12-15): done.** BEST agent-4@b309a0d, dev 0.56855 (base 0.56664, +0.0019),
+   $8.03 metered GPU; 7 agents over the run, 5 BEST promotions, one stuck agent stopped and
+   replaced. Two restarts on the way: p3 first started from an older BEST, then resumed branches
+   whose baseline came from other weights (fixed: the branch best counts only rows since the latest
+   baseline). Agents were stopped once the cap was reached, about 45 min before the deadline.
+   **Cost finding:** the Modal bill for the deployed apps during Phases 1-3 and the watcher was
+   $22.73, against about $11.6 metered by `eval_dev` and the watcher plus about $3.6 of agent CPU
+   sandboxes at list rates. The rest (about $7.5) is GPU container start-up and scale-down time
+   that `usd_cap` does not meter, which grows with concurrent agents. Total Modal spend reached
+   $32.36 against the $30 budget ($1.05 billed beyond credits). The watcher (`taladro-sealed`) was
+   stopped afterwards; redeploy it with `modal deploy -m taladro.sealed_app`. Before another run:
+   meter whole-container GPU time (or set usd_cap at about half of the intended spend).
 4. **Finalize:** val2017 on the frontier, RF20 on the top few, the full RF100-VL on the best.
 
 ---

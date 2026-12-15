@@ -101,11 +101,19 @@ def hill_climb(model: str, run: str):
             best = y if best is None else max(best, y)
             steps.append(best)
         ax.step(xs, steps, where="post", color=color, label=f"{agent} ({len(kept)} kept)")
-    if base is not None:
-        ax.axhline(base, color="#888", linestyle="--", linewidth=1, label=f"base {base:.4f}")
-        all_y = [float(r["dev_map"]) for rs in rows.values() for r in rs if r["dev_map"]]
-        top = max(all_y)
-        ax.set_ylim(base - max(0.02, 3 * (top - base)), top + max(0.005, 0.5 * (top - base)))
+    model_base = json.loads((config.REPO_ROOT / "bench" / "baselines.json").read_text())["coco"][
+        model
+    ]["dev_mAP"]
+    ax.axhline(
+        model_base, color="#888", linestyle=":", linewidth=1, label=f"base model {model_base:.4f}"
+    )
+    if base is not None and abs(base - model_base) > 1e-6:
+        ax.axhline(base, color="#888", linestyle="--", linewidth=1, label=f"run start {base:.4f}")
+    all_y = [float(r["dev_map"]) for rs in rows.values() for r in rs if r["dev_map"]]
+    top = max(all_y)
+    low = min(model_base, base if base is not None else model_base)
+    span = max(top - low, 0.001)
+    ax.set_ylim(low - 0.6 * span, top + 0.25 * span)
     ax.set_xlabel("attempt")
     ax.set_ylabel("dev mAP50-95")
     ax.set_title(f"{model} / {run}: dev hill climb")
