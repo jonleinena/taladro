@@ -33,3 +33,9 @@ def pair(th,step,center=False):
     a=((u@u.T)>{th}).float().fill_diagonal_(0)
     n=a.sum(1,keepdim=True)
     w.add_((n*w-a@w)/n.clamp_min(1),alpha={step})''')
+def centered(scale,k,step):
+    trial('center',f'P{int(scale)+3} box centered SVD modes {k} by {step:+.1%}, excluding softmax null direction.',f'''for w in model.head.anchor_convs[{scale}][2].weight.flatten(1).chunk(4):
+    x=w.double().cpu()
+    u,s,v=torch.linalg.svd(x-x.mean(0),full_matrices=False)
+    k=slice({k})
+    w.add_(((u[:,k]*s[k])@v[k]).to(w),alpha={step})''')

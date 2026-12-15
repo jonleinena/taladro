@@ -26,3 +26,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:41:30Z	0024_spectrum.py	471b9cdc720e	aa9a2e8bcefc	0.56789	-0.00008	discard	0.0282	4.1858	anchor layer 2 scales 12 adjust last modes by -50.0% to balance detail and shared signal.
 2026-12-15T01:43:53Z	0025_spectrum.py	471b9cdc720e	5a0cad37b23a	0.56796	-0.00001	discard	0.0290	4.2831	anchor layer 1 scales 0 adjust two modes by -2.5% to balance detail and shared signal.
 2026-12-15T01:44:00Z	adopt:agent-0@ee034c7	471b9cdc720e	f8ba8fbe6e44	0.56826	+0.00029	adopt	0		continue from agent-0's chain
+2026-12-15T01:46:14Z	0026_center.py	f8ba8fbe6e44	45f5b618937d	0.56828	+0.00002	keep	0.0258	4.4080	P3 box centered SVD modes 11,15 by -6.0%, excluding softmax null direction.
