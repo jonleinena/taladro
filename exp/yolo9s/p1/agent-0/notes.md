@@ -10,3 +10,5 @@ Base 0.56664. Decoder concatenates sigmoid rankings across strides. Calib noncro
 0005_scale Favor finer levels for stronger midrange precision reverse
 0.56678 +0.00001 keep Supports this direction locally.
 0006_common Reduce shared row contribution to favor class specificity (0.035)
+0.56760 +0.00082 keep Supports this direction locally.
+0007_common Reduce shared row contribution to favor class specificity extend

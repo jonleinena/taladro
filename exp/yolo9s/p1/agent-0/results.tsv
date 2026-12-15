@@ -6,3 +6,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:01:23Z	0004_scale.py	9fadd5815a95	8d3ce6ed9396	0.56628	-0.00049	discard	0.0273	0.1535	Favor finer levels for stronger midrange precision (0.12)
 2026-12-15T00:03:34Z	0005_scale.py	9fadd5815a95	0ad51946b653	0.56678	+0.00001	keep	0.0267	0.1832	Favor finer levels for stronger midrange precision reverse
 2026-12-15T00:06:32Z	0006_common.py	0ad51946b653	2d6941de7d3d	0.56760	+0.00082	keep	0.0305	0.2233	Reduce shared row contribution to favor class specificity (0.035)
+2026-12-15T00:09:18Z	0007_common.py	2d6941de7d3d	16952b24b50a	0.56793	+0.00033	keep	0.0313	0.2602	Reduce shared row contribution to favor class specificity extend
