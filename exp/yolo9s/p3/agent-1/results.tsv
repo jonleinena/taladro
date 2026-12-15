@@ -1,3 +1,7 @@
 time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:44:46Z	-	ed74c69a5f8e	ed74c69a5f8e	0.56762	0	baseline	0.0004	0.2106	parent weights, no edit
 2026-12-15T00:47:53Z	0001_tails.py	ed74c69a5f8e	47de74999e82	0.56767	+0.00005	keep	0.0251	0.4084	Suppress distant P4 and P5 DFL tails to reduce excess edge distances.
+2026-12-15T00:50:11Z	0002_sharp.py	47de74999e82	9b1e2243248d	0.56766	-0.00001	discard	0.0252	0.5907	Sharpen P5 logits slightly to reduce diffuse bin mass on large boxes.
+2026-12-15T00:52:49Z	0003_vertical.py	47de74999e82	651c675ec725	0.56757	-0.00010	discard	0.0299	0.7405	Reduce P4 vertical overextension with a small inward tilt.
+2026-12-15T00:55:19Z	0004_right.py	47de74999e82	e605c481f527	0.56764	-0.00003	discard	0.0281	0.8762	Compensate residual P3 right edge shortfall.
+2026-12-15T00:58:14Z	0005_left.py	47de74999e82	0c1d3dcac065	0.56773	+0.00006	keep	0.0296	1.1309	Retract P5 left edges with persistent excess.
