@@ -5,7 +5,7 @@ one edits a detector's weights (and its architecture) directly, without gradient
 hill-climbs a fixed metric. An improvement is a git commit, and git history is the record of
 every result.
 
-Status: Phase 0 done, Phase 1 running. Last updated 2026-12-15.
+Status: Phase 0 done, Phase 1 run done, Phase 2 (orchestrator) built and in validation. Last updated 2026-12-15.
 
 ---
 
@@ -44,8 +44,8 @@ configuration values.
 | --- | --- | --- |
 | `OPENAI_API_KEY` | Codex authentication (agents and orchestrator) | `taladro-openai` |
 | `CODEX_MODEL` | model slug passed to `codex exec -m` | `taladro-openai` |
-| `GITHUB_REPO` | URL of this repo: harness and experiments together (section 3) | `taladro-git-agent`, `taladro-git-orchestrator` |
-| `GITHUB_TOKEN` | fine-grained PAT on `GITHUB_REPO`, used **only by `taladro setup`** to create deploy keys and the `master` ruleset (needs Administration + Contents write). It never enters a sandbox. | none |
+| `GITHUB_REPO` | URL of this repo: harness and experiments together (section 3) | `taladro-git-agent`, `taladro-github` |
+| `GITHUB_TOKEN` | fine-grained PAT on `GITHUB_REPO` (Administration + Contents + Pull requests write). Used by `taladro setup` (deploy keys, `master` ruleset) and by the deployed control app's `merge` (the only write path to `master`, section 3). It never enters a sandbox. | `taladro-github` (mounted only by `taladro-control`) |
 | `ROBOFLOW_API_KEY` | RF20-VL / RF100-VL download only (section 4b) | `taladro-roboflow` |
 | `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET` | Modal token the sandboxes use to call `eval_dev` | `taladro-modal` |
 
@@ -64,9 +64,12 @@ configuration values.
 - **Git credentials:** `taladro setup` generates the agent SSH deploy key (write access), registers
   it on `GITHUB_REPO` with the PAT, stores the private key as the `taladro-git-agent` Modal Secret,
   and creates the `master` ruleset (section 3). If they already exist, setup leaves them as they
-  are. The orchestrator's write path to `master` is a Phase 2 item (see section 3).
+  are. The orchestrator pushes its own branch with the same agent key and reaches `master` only
+  through `control.merge` (section 3).
 - **Secret scope:** agent sandboxes get `taladro-openai`, `taladro-git-agent` and `taladro-modal`.
-  The orchestrator gets `taladro-openai`, `taladro-git-orchestrator` and `taladro-modal`.
+  The orchestrator gets the same three. `taladro-github` (the PAT) is mounted only by the deployed
+  `taladro-control` app. Under the trust model above, a sandbox's workspace-wide Modal token could
+  in principle deploy its own function with that Secret; that is accepted with the rest.
   `taladro-roboflow` is attached only to `finalize` / `data` functions, never to agents.
 
 ---
@@ -149,7 +152,11 @@ orchestrator (section 2b), and each agent has its own branch, `<model>/<run>/age
   could push to `master`, because a deploy key on a personal repo acts with the owner's admin role.
   In "pull_request" mode the agent key's push is rejected, and deploy keys cannot open pull
   requests. A ruleset bypass for deploy keys would cover every deploy key, so the orchestrator
-  (Phase 2) needs another path to `master`, for example a merge function holding the PAT.
+  reaches `master` through the deployed control app instead (Phase 2, built 2026-12-15):
+  `control.merge(run, branch)` opens a pull request from a branch of the run and merges it with the
+  PAT, after checking that the diff touches only paths that branch owns (an agent branch: its
+  `agent-<k>/`; the orchestrator branch: `directions/`, `findings.md`, `BEST`, `orchestrator/`).
+  Harness code therefore never reaches `master` from a sandbox.
 - **Conflict-free merges:** experiment files are namespaced, so merging many agents into `master`
   never conflicts, and runs of different models live side by side:
   `exp/<model>/<run>/agent-<k>/` holds that agent's `edits/`, `results.tsv` and `weights.sha256`;
@@ -304,7 +311,9 @@ src/taladro/
   setup.py               # idempotent: images, volumes, secret checks, deploy eval app, runs repo
   images.py              # named images: agent (Codex + LibreYOLO + git), eval (GPU)
   launch.py              # Sandbox.create for the orchestrator + initial agents
-  agents.py              # spawn|stop|list, enforces run caps
+  control.py             # deployed: spawn|stop|agents (run caps) and merge (only path to master)
+  orchestrator.py        # in-sandbox: report|publish|promote
+  agent.py, boot.py      # in-sandbox: eval|status|weights|news|adopt; Codex restart loop
   eval_app.py            # deployed Modal app: eval_dev (GPU, warm, dev split preloaded), budget meter
   replay.py              # applies an edit with no-backprop guards, hashes weights
   data.py                # builds calib/dev/sealed splits on the Volume (once)
@@ -343,9 +352,14 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
    then `taladro bench rf20-baseline --models yolo9s --seeds 0 1`. The fine-tune cost was measured
    (`bench/costs.json`, `rf20_finetune`).
 1. **One agent, one hour,** on YOLOv9-s. Check commits, `results.tsv`, the rules and `plot.py` end to end.
-   Check that a push to `master` with the agent key is rejected and one with the orchestrator key goes through.
+   Check that a push to `master` with the agent key is rejected and that `control.merge` goes through.
+   **Status (2026-12-15): done.** The agent's kept commits and `results.tsv` land on its branch,
+   its push to `master` is rejected.
 2. **Orchestrator + 2 agents, short run.** Check the redirects, `findings.md`, spawn/stop, and
-   that the caps actually block once the budget is exhausted.
+   that the caps actually block once the budget is exhausted. Built: `control.py` (deployed
+   `spawn|stop|agents|merge`, caps from `runs/<run>.yaml`: `usd_cap`, `max_running`, `max_total`,
+   `hours`, `wake_minutes`), `orchestrator.py` (`taladro report|publish|promote`), agent-side
+   `taladro news|adopt`, `prompts/orchestrator.md`. Validation run: `runs/yolo9s-p2.yaml`.
 3. **N agents** on both models. Scale only the caps in the run config.
 4. **Finalize:** val2017 on the frontier, RF20 on the top few, the full RF100-VL on the best.
 

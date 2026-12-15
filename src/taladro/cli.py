@@ -130,6 +130,86 @@ def cmd_weights(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_news(_: argparse.Namespace) -> int:
+    from taladro import agent
+
+    print(agent.news(agent.AgentEnv.from_environ()))
+    return 0
+
+
+def cmd_adopt(args: argparse.Namespace) -> int:
+    from taladro import agent
+
+    print(json.dumps(agent.adopt(agent.AgentEnv.from_environ(), args.agent), indent=2))
+    return 0
+
+
+def _env_or_run(args: argparse.Namespace):
+    """In a sandbox the run comes from TALADRO_*; locally from --run (read-only commands)."""
+    from taladro import agent
+
+    if "TALADRO_RUN" in os.environ:
+        return agent.AgentEnv.from_environ()
+    if not getattr(args, "run", None):
+        raise SystemExit("outside a sandbox, pass --run")
+    import modal
+
+    caps = modal.Dict.from_name(config.RUNS_DICT).get(args.run)
+    if caps is None:
+        raise SystemExit(f"unknown run {args.run}")
+    return agent.AgentEnv(
+        run=args.run,
+        model=caps["model"],
+        agent=config.ORCHESTRATOR,
+        repo=config.REPO_ROOT,
+        deadline=caps["deadline"],
+    )
+
+
+def _print(result: dict) -> int:
+    print(json.dumps(result, indent=2, default=str))
+    return 1 if isinstance(result, dict) and "error" in result else 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    from taladro import orchestrator
+
+    return _print(orchestrator.report(_env_or_run(args)))
+
+
+def cmd_agents(args: argparse.Namespace) -> int:
+    import modal
+
+    env = _env_or_run(args)
+    if args.action == "list":
+        return _print(modal.Function.from_name(config.CONTROL_APP, "agents").remote(env.run))
+    if not args.name:
+        raise SystemExit(f"taladro agents {args.action} <agent-k>")
+    fn = modal.Function.from_name(config.CONTROL_APP, args.action)
+    return _print(fn.remote(env.run, args.name))
+
+
+def cmd_publish(args: argparse.Namespace) -> int:
+    from taladro import agent, orchestrator
+
+    return _print(orchestrator.publish(agent.AgentEnv.from_environ(), args.message))
+
+
+def cmd_promote(args: argparse.Namespace) -> int:
+    from taladro import agent, orchestrator
+
+    return _print(orchestrator.promote(agent.AgentEnv.from_environ(), args.agent))
+
+
+def _ca_bundle() -> None:
+    """python.org macOS builds ship without CA certificates; sandbox I/O then fails TLS checks."""
+    try:
+        import certifi
+    except ImportError:
+        return
+    os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="taladro")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -165,7 +245,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--model", default="yolo9s", choices=sorted(config.MODELS))
     p.add_argument("--run", help="run name, for `plot run`")
 
-    p = sub.add_parser("launch", help="start a run's agent sandboxes from runs/<run>.yaml")
+    p = sub.add_parser("launch", help="start a run (agents + orchestrator) from runs/<run>.yaml")
     p.add_argument("config")
 
     p = sub.add_parser("eval", help="(sandbox) score an edit; keep + commit, or discard")
@@ -178,9 +258,25 @@ def main(argv: list[str] | None = None) -> None:
     p = sub.add_parser("weights", help="(sandbox) local path of the parent (or --id) weights")
     p.add_argument("--id")
 
+    sub.add_parser("news", help="(agent) your direction, findings.md and BEST from master")
+    p = sub.add_parser("adopt", help="(agent) continue from another agent's better chain")
+    p.add_argument("agent")
+
+    p = sub.add_parser("report", help="every agent's climb, sandboxes, budget, BEST")
+    p.add_argument("--run", help="outside a sandbox")
+    p = sub.add_parser("agents", help="list, spawn or stop a run's agents (caps enforced)")
+    p.add_argument("action", choices=["list", "spawn", "stop"])
+    p.add_argument("name", nargs="?", help="agent-<k>")
+    p.add_argument("--run", help="outside a sandbox")
+    p = sub.add_parser("publish", help="(orchestrator) merge directions/findings/BEST to master")
+    p.add_argument("-m", "--message", required=True)
+    p = sub.add_parser("promote", help="(orchestrator) merge an agent's branch, update BEST")
+    p.add_argument("agent")
+
     args = parser.parse_args(argv)
     # Pin the Modal environment before any modal import, for this process and its children.
     os.environ["MODAL_ENVIRONMENT"] = config.MODAL_ENVIRONMENT
+    _ca_bundle()
     handlers = {
         "setup": cmd_setup,
         "data": cmd_data,
@@ -192,6 +288,12 @@ def main(argv: list[str] | None = None) -> None:
         "eval": cmd_eval,
         "status": cmd_status,
         "weights": cmd_weights,
+        "news": cmd_news,
+        "adopt": cmd_adopt,
+        "report": cmd_report,
+        "agents": cmd_agents,
+        "publish": cmd_publish,
+        "promote": cmd_promote,
     }
     handler = handlers[args.command]
     sys.exit(handler(args))

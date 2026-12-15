@@ -83,8 +83,8 @@ def append_result(path: Path, row: dict) -> None:
 
 
 def best_map(rows: list[dict]) -> float | None:
-    """Branch best: the highest dev mAP among the baseline and kept rows."""
-    scores = [float(r["dev_map"]) for r in rows if r["status"] in ("keep", "baseline")]
+    """Branch best: the highest dev mAP among the baseline, kept and adopted rows."""
+    scores = [float(r["dev_map"]) for r in rows if r["status"] in ("keep", "baseline", "adopt")]
     return max(scores) if scores else None
 
 
@@ -106,6 +106,15 @@ def current_parent(env: AgentEnv) -> str:
 def _git(env: AgentEnv, *args: str) -> str:
     out = subprocess.run(["git", *args], cwd=env.repo, check=True, capture_output=True, text=True)
     return out.stdout.strip()
+
+
+def _show(env: AgentEnv, ref: str, path: Path | str) -> str | None:
+    """A file at `ref` (e.g. origin/master), or None if it does not exist there."""
+    rel = Path(path).relative_to(env.repo) if Path(path).is_absolute() else Path(path)
+    out = subprocess.run(
+        ["git", "show", f"{ref}:{rel.as_posix()}"], cwd=env.repo, capture_output=True, text=True
+    )
+    return out.stdout if out.returncode == 0 else None
 
 
 def _evaluator():
@@ -202,6 +211,70 @@ def evaluate(env: AgentEnv, edit_path: Path, split: str = "dev") -> dict:
     else:
         edit_path.unlink()
     return result
+
+
+def news(env: AgentEnv) -> str:
+    """The orchestrator's current word on `master`: this agent's direction, findings and BEST."""
+    _git(env, "fetch", "-q", "origin", "master")
+    parts = []
+    for path in (
+        env.run_dir / "directions" / f"{env.agent}.md",
+        env.run_dir / "findings.md",
+        env.run_dir / "BEST",
+    ):
+        text = _show(env, "origin/master", path)
+        rel = path.relative_to(env.repo)
+        parts.append(f"===== {rel} (origin/master)\n{text.strip() if text else '(none yet)'}\n")
+    return "\n".join(parts)
+
+
+def adopt(env: AgentEnv, other: str) -> dict:
+    """Continue from another agent's current weights when its branch best beats ours.
+
+    Records the source in PARENT and an `adopt` row (the adopted dev mAP becomes this branch's
+    best), then commits and pushes. Later edits apply on top of the adopted weights.
+    """
+    if other == env.agent:
+        raise SystemExit("cannot adopt your own branch")
+    branch = f"{env.model}/{env.run}/{other}"
+    _git(env, "fetch", "-q", "origin", f"+refs/heads/{branch}:refs/remotes/origin/{branch}")
+    ref = f"origin/{branch}"
+    other_dir = env.run_dir / other
+    weights = _show(env, ref, other_dir / "weights.sha256")
+    rows_text = _show(env, ref, other_dir / "results.tsv")
+    if not weights or not rows_text:
+        raise SystemExit(f"{other} has no kept weights yet")
+    import io
+
+    their_best = best_map(list(csv.DictReader(io.StringIO(rows_text), delimiter="\t")))
+    results = env.dir / "results.tsv"
+    ours = best_map(read_results(results))
+    if their_best is None or (ours is not None and their_best <= ours):
+        raise SystemExit(f"{other} best {their_best} does not beat this branch's best {ours}")
+    commit = _git(env, "rev-parse", "--short", ref)
+    weights_id = weights.strip()
+    parent = current_parent(env)
+    (env.dir / "weights.sha256").write_text(weights_id + "\n")
+    (env.dir / "PARENT").write_text(f"{other} {commit} {weights_id}\n")
+    append_result(
+        results,
+        {
+            "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "edit": f"adopt:{other}@{commit}",
+            "parent": parent[:12],
+            "child": weights_id[:12],
+            "dev_map": f"{their_best:.5f}",
+            "delta": f"{their_best - ours:+.5f}" if ours is not None else "0",
+            "status": "adopt",
+            "usd": "0",
+            "run_spent_usd": "",
+            "idea": f"continue from {other}'s chain",
+        },
+    )
+    _git(env, "add", "-A", str(env.dir))
+    _git(env, "commit", "-q", "-m", f"adopt {other}@{commit} (dev {their_best:.4f})")
+    _git(env, "push", "-q", "origin", f"HEAD:refs/heads/{env.branch}")
+    return {"adopted": other, "commit": commit, "dev_map": their_best, "weights": weights_id}
 
 
 def status(env: AgentEnv) -> dict:

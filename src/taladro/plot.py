@@ -45,7 +45,7 @@ def baseline_val2017(out=PLOTS_DIR / "val2017_baseline.png"):
     return out
 
 
-def _run_rows(model: str, run: str) -> dict[str, list[dict]]:
+def _run_rows(model: str, run: str, repo=config.REPO_ROOT) -> dict[str, list[dict]]:
     """results.tsv of every agent branch of a run, read from origin through git (no checkout)."""
     import csv
     import io
@@ -53,7 +53,7 @@ def _run_rows(model: str, run: str) -> dict[str, list[dict]]:
 
     def git(*args: str) -> str:
         return subprocess.run(
-            ["git", *args], cwd=config.REPO_ROOT, check=True, capture_output=True, text=True
+            ["git", *args], cwd=repo, check=True, capture_output=True, text=True
         ).stdout
 
     git("fetch", "-q", "origin", f"+refs/heads/{model}/{run}/*:refs/remotes/origin/{model}/{run}/*")
@@ -61,6 +61,8 @@ def _run_rows(model: str, run: str) -> dict[str, list[dict]]:
     out = {}
     for ref in refs.split():
         agent = ref.rsplit("/", 1)[1]
+        if not agent.startswith("agent-"):
+            continue
         try:
             text = git("show", f"{ref}:exp/{model}/{run}/{agent}/results.tsv")
         except subprocess.CalledProcessError:
