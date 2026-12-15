@@ -1,3 +1,9 @@
+## Wake 5
+
+- P5 offset +0.012 then residual −0.004 each added 0.00001 (fcf537e, 7fbe9f7). Further P3 residual alone cost 0.00004.
+- On 7fbe9f7 centered per-side SVD stacked to 0.56851 (+0.00089 over base). P3 tail −6% (7470f0a) and P4 tail +3% (db13ad4) gained 0.00002 and 0.00001. Leading mode −0.2% added 0.00002 P3 (d23d6aa) and 0.00003 P4 (32e93a8). Earlier P3 leading shrink lost 0.00006 on different weights.
+- P3 central-region BN mean blend +0.00002 (e1bc526), P4/P5 full means lost 0.00001/0.00003. Compensated elan2.conv2[1] input 48 attenuation +0.00005 (f91caff), neighboring residual and skip probes lost despite calib gains. Do these transfer onto 32e93a8?
+
 ## Wake 4
 
 - Agent-0 reached 0.56841 (+0.00079 over base). P5 offset +0.02 gained 0.00003 (8579e7c), sharpening lost 0.00012. P3 mean residual subtraction added 0.00010 and 0.00004 (ee034c7, f467de4). Combining residual subtraction with flatter slopes gained 0.00006 on P4 (e34c944) and 0.00005 on P5 (e208e8f). Repeating P4 more strongly lost 0.00002.
