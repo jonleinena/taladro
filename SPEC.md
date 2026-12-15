@@ -369,7 +369,7 @@ Local entry points: `uv run taladro setup`, `uv run taladro launch runs/yolo9s-0
    mounts, so the agent image copies the package in (`add_local_python_source(copy=True)`).
 3. **N agents** on both models. Scale only the caps in the run config.
    First: `runs/yolo9s-p3.yaml` (YOLOv9-s, up to 6 agents at once, 3 h, $8 GPU cap), starting
-   from p2's BEST through the run config's `parent`.
+   from p2's final BEST (agent-0@5216c04, dev 0.56762) through the run config's `parent`.
 4. **Finalize:** val2017 on the frontier, RF20 on the top few, the full RF100-VL on the best.
 
 ---
