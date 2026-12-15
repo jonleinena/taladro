@@ -7,3 +7,9 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:03:34Z	0005_scale.py	9fadd5815a95	0ad51946b653	0.56678	+0.00001	keep	0.0267	0.1832	Favor finer levels for stronger midrange precision reverse
 2026-12-15T00:06:32Z	0006_common.py	0ad51946b653	2d6941de7d3d	0.56760	+0.00082	keep	0.0305	0.2233	Reduce shared row contribution to favor class specificity (0.035)
 2026-12-15T00:09:18Z	0007_common.py	2d6941de7d3d	16952b24b50a	0.56793	+0.00033	keep	0.0313	0.2602	Reduce shared row contribution to favor class specificity extend
+2026-12-15T00:11:57Z	0008_contrast.py	16952b24b50a	62d51fdc4335	0.56793	-0.00000	discard	0.0308	0.2957	Separate highly aligned class rows by cosine weighted differences (0.12)
+2026-12-15T00:14:32Z	0009_contrast.py	16952b24b50a	517dab8085b1	0.56767	-0.00026	discard	0.0315	0.3307	Separate highly aligned class rows by cosine weighted differences reverse
+2026-12-15T00:17:09Z	0010_norm.py	16952b24b50a	ef753c5476d1	0.56766	-0.00027	discard	0.0301	0.3654	Shrink class row norm variation across levels around logit zero (0.45)
+2026-12-15T00:19:47Z	0011_norm.py	16952b24b50a	62db556edd3e	0.56788	-0.00005	discard	0.0303	0.4004	Shrink class row norm variation across levels around logit zero reverse
+2026-12-15T00:22:27Z	0012_common_more.py	16952b24b50a	43647853af0b	0.56755	-0.00038	discard	0.0306	0.4357	Further attenuate shared class row by 0.05
+2026-12-15T00:25:00Z	0013_common_refine.py	16952b24b50a	475239a10fef	0.56796	+0.00003	keep	0.0299	0.4698	Try smaller shared attenuation 0.0167

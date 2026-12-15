@@ -12,3 +12,16 @@ Base 0.56664. Decoder concatenates sigmoid rankings across strides. Calib noncro
 0006_common Reduce shared row contribution to favor class specificity (0.035)
 0.56760 +0.00082 keep Supports this direction locally.
 0007_common Reduce shared row contribution to favor class specificity extend
+0.56793 +0.00033 keep Supports this direction locally.
+0008_contrast Separate highly aligned class rows by cosine weighted differences (0.12)
+0003-5 stronger slope failed, opposite constant shift (P5 +.12) barely helped. 0006-7 reducing the row mean by 3.5% then 2.275% gave +.00115 combined. This suggests shared class evidence is overweighted. Test further reduction and level-specific effects after the pair and norm experiments.
+0.56793 -0.00000 discard No gain at this strength on current parent.
+0009_contrast Separate highly aligned class rows by cosine weighted differences reverse
+0.56767 -0.00026 discard No gain at this strength on current parent.
+0010_norm Shrink class row norm variation across levels around logit zero (0.45)
+0.56766 -0.00027 discard No gain at this strength on current parent.
+0011_norm Shrink class row norm variation across levels around logit zero reverse
+0.56788 -0.00005 discard No gain at this strength on current parent.
+0012_common_more Further attenuate shared class row by 0.05
+0.56755 -0.00038 discard No gain at this strength on current parent.
+0013_common_refine Try smaller shared attenuation 0.0167
