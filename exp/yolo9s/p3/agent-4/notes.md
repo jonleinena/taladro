@@ -17,3 +17,6 @@ Variance transfer failed, 10% more overshot. Retest P5 on agent-3 after grouped 
 0014_transfer.py 0.56794 discard Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
 0015_transvar.py 0.56794 discard Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
 0016_fourvar.py 0.56797 discard Blend [1][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+0017_threevar.py 0.56798 keep Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+P5 failed transfer. P3 second variance 4% kept after P3 SVD. Probe small upstream shifts.
+0018_firstvar.py 0.56797 discard Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.

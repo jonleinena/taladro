@@ -18,3 +18,5 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:33:14Z	0015_transvar.py	471b9cdc720e	8fe91cf6578c	0.56794	-0.00003	discard	0.0294	3.6417	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
 2026-12-15T01:35:58Z	0016_fourvar.py	471b9cdc720e	89ef7a5f0eee	0.56797	-0.00000	discard	0.0291	3.8282	Blend [1][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
 2026-12-15T01:38:34Z	0017_threevar.py	471b9cdc720e	b8ffa9cb6346	0.56798	+0.00001	keep	0.0289	3.9770	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:41:21Z	0018_firstvar.py	b8ffa9cb6346	14c55dd9bf85	0.56797	-0.00001	discard	0.0291	4.1324	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:44:01Z	0019_firstmean.py	b8ffa9cb6346	a3fa6218c11d	0.56799	+0.00001	keep	0.0298	4.3129	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
