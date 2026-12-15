@@ -28,3 +28,6 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:44:00Z	adopt:agent-0@ee034c7	471b9cdc720e	f8ba8fbe6e44	0.56826	+0.00029	adopt	0		continue from agent-0's chain
 2026-12-15T01:46:14Z	0026_center.py	f8ba8fbe6e44	45f5b618937d	0.56828	+0.00002	keep	0.0258	4.4080	P3 box centered SVD modes 11,15 by -6.0%, excluding softmax null direction.
 2026-12-15T01:48:24Z	0027_center.py	45f5b618937d	ff0d0178bc4d	0.56830	+0.00002	keep	0.0257	4.5421	P4 box centered SVD modes 11,15 by +3.0%, excluding softmax null direction.
+2026-12-15T01:51:04Z	0028_center.py	ff0d0178bc4d	555abe869ef2	0.56822	-0.00008	discard	0.0333	4.7063	P5 box centered SVD modes 11,15 by +2.0%, excluding softmax null direction.
+2026-12-15T01:53:36Z	0029_center.py	ff0d0178bc4d	ecf067493d8b	0.56830	-0.00000	discard	0.0287	4.8677	P3 box centered SVD modes 0,1 by +0.2%, excluding softmax null direction.
+2026-12-15T01:56:04Z	0030_center.py	ff0d0178bc4d	b7a8a3aebf00	0.56832	+0.00002	keep	0.0304	4.9987	P3 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction.
