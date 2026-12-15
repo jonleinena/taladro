@@ -3,3 +3,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:05:45Z	0001_fold.py	base	970c309e1f75	0.56664	-0.00000	discard	0.0253	0.0413	Fold redundant P5 CSP input 103 into 114 using the calib least squares ratio.
 2026-12-15T00:10:56Z	0002_detail.py	base	b93cb71b4051	0.56693	+0.00029	keep	0.0246	0.2501	Favor backbone detail over upsampled context in P3 fusion to reduce poorly localized scores.
 2026-12-15T00:19:26Z	adopt:agent-1@b939109	b93cb71b4051	b8b7426c3b70	0.56718	+0.00025	adopt	0		continue from agent-1's chain
+2026-12-15T00:21:57Z	0003_bottomup.py	b8b7426c3b70	38ca93d02987	0.56739	+0.00021	keep	0.0284	0.5145	Increase P3 detail in bottom-up P4 fusion to selectively suppress low-IoU detections.
