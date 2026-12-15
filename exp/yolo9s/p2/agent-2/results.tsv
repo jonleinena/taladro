@@ -1,0 +1,4 @@
+time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
+2026-12-15T00:02:25Z	-	base	base	0.56664	0	baseline	0.0007	0.0068	parent weights, no edit
+2026-12-15T00:05:45Z	0001_fold.py	base	970c309e1f75	0.56664	-0.00000	discard	0.0253	0.0413	Fold redundant P5 CSP input 103 into 114 using the calib least squares ratio.
+2026-12-15T00:10:56Z	0002_detail.py	base	b93cb71b4051	0.56693	+0.00029	keep	0.0246	0.2501	Favor backbone detail over upsampled context in P3 fusion to reduce poorly localized scores.
