@@ -43,3 +43,12 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:27:05Z	0039_innercontrast.py	d04428b78657	d41b5830b1d9	0.56837	-0.00006	discard	0.0258	6.5752	Shrink spatial contrast in elan1.conv3 by 0.98 preserving mean (innercontrast)
 2026-12-15T02:29:29Z	0040_latecontrast.py	d04428b78657	d71b13028341	0.56840	-0.00003	discard	0.0255	6.7328	Shrink spatial contrast in elan2.conv3[0].bottleneck[2].conv2 by 0.975 preserving mean (latecontrast)
 2026-12-15T02:29:36Z	adopt:agent-3@32e93a8	d04428b78657	5392a897fe43	0.56851	+0.00008	adopt	0		continue from agent-3's chain
+2026-12-15T02:32:06Z	0041_noisefull.py	5392a897fe43	9bb71ae06528	0.56845	-0.00006	discard	0.0252	6.8280	Scale low variance inputs of elan2.conv2[1] by 0.96 preserving mean (noisefull)
+2026-12-15T02:36:02Z	0042_noisehalf.py	5392a897fe43	fea819fd04e9	0.56848	-0.00003	discard	0.0295	6.9568	Scale low variance inputs of elan2.conv2[1] by 0.98 preserving mean (noisehalf)
+2026-12-15T02:38:52Z	0043_earlynoise.py	5392a897fe43	0edb21c9acb3	0.56849	-0.00002	discard	0.0298	7.0911	Scale low variance inputs of elan1.conv1 by 0.985 preserving mean (earlynoise)
+2026-12-15T02:41:46Z	0044_entrynoise.py	5392a897fe43	233727597948	0.56845	-0.00006	discard	0.0305	7.2549	Scale low variance inputs of elan2.conv1 by 0.98 preserving mean (entrynoise)
+2026-12-15T02:44:41Z	0045_reverseconv.py	5392a897fe43	caea63551f0c	0.56849	-0.00002	discard	0.0300	7.3622	Scale low variance inputs of elan2.conv2[1] by 1.02 preserving mean (reverseconv)
+2026-12-15T02:47:32Z	0046_halfinner.py	5392a897fe43	f24c6294d586	0.56843	-0.00008	discard	0.0301	7.4808	Scale low variance inputs of elan1.conv3 by 0.975 preserving mean (halfinner)
+2026-12-15T02:50:00Z	0047_earlyreverse.py	5392a897fe43	e7ccf10844f0	0.56846	-0.00005	discard	0.0257	7.6083	Scale low variance inputs of elan1.conv1 by 1.01 preserving mean (earlyreverse)
+2026-12-15T02:52:27Z	0048_entryreverse.py	5392a897fe43	49fe6d55cf23	0.56850	-0.00001	discard	0.0261	7.7181	Scale low variance inputs of elan2.conv1 by 1.01 preserving mean (entryreverse)
+2026-12-15T02:52:33Z	adopt:agent-3@321988b	5392a897fe43	6e7452e2d56f	0.56854	+0.00003	adopt	0		continue from agent-3's chain

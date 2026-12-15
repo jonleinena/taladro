@@ -3,6 +3,7 @@ d=pathlib.Path(__file__).parent
 for line in sys.argv[1:]:
  s=json.loads(sp.check_output(['taladro','status']))
  if s['minutes_left']<3:break
+ if s['run_spent_usd']+.05>s['run_usd_cap']:break
  slug,layer,amt,pairs=line.split()
  f=d/'edits'/('%04d_'%(s['attempts']+1)+slug+'.py')
  desc=f'Scale low variance inputs of {layer} by {1-float(amt):g} preserving mean ({slug})'
