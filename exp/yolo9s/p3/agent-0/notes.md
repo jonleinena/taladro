@@ -24,3 +24,5 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0018_boost.py 0.56816 +0.00003 keep P5 boost calibration: logit slope delta 0.0, offset 0.02, mean residual coefficient 0.0
 0019_sharpen.py 0.56804 -0.00012 discard P5 sharpen calibration: logit slope delta 0.02, offset -0.016, mean residual coefficient 0.0
 0020_focus.py 0.56826 +0.00010 keep P3 focus calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.007
+0021_balanced.py 0.56832 +0.00006 keep P4 balanced calibration: logit slope delta -0.004, offset -0.002, mean residual coefficient -0.006
+0018–21 P5 offset helped, sharpening failed strongly. Still increasing P3/P4 penalty helps. Extend by comparable increments, test slope-controlled P5 penalty as residual negative near decision boundary.
