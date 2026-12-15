@@ -4,3 +4,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:51:59Z	0002_weakset.py	ed74c69a5f8e	7d402f9568c3	0.56763	+0.00001	keep	0.0264	0.6490	Scale low variance inputs of conv1 by 0.9 preserving mean (weakset)
 2026-12-15T00:54:35Z	0003_stronger.py	7d402f9568c3	eb0c26c4f118	0.56745	-0.00018	discard	0.0267	0.8452	Scale low variance inputs of conv1 by 0.85 preserving mean (stronger)
 2026-12-15T00:56:59Z	0004_bypass.py	7d402f9568c3	16db2d11822b	0.56781	+0.00018	keep	0.0259	1.0408	Scale low variance inputs of elan1.conv4 by 0.95 preserving mean (bypass)
+2026-12-15T00:59:31Z	0005_bypassmore.py	16db2d11822b	b32069dac90e	0.56782	+0.00001	keep	0.0254	1.2377	Scale low variance inputs of elan1.conv4 by 0.95 preserving mean (bypassmore)
