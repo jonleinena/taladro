@@ -30,3 +30,12 @@ First mean 3% kept. Second mean and extra variance failed. Test transfer onto ag
 0025_fivemean.py 0.56834 discard Blend [2][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
 Both P3 edits kept f467de4. Other first means failed. Core probes use central half to reduce padding bias.
 0026_corevar.py 0.56836 discard Blend [0][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+0027_coremean.py 0.56839 keep Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+0028_corevar.py 0.56837 discard Blend [1][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+0029_corevar.py 0.56836 discard Blend [2][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+Central P3 first mean +.00002, central variance consistently harmful. Test mean across scales and repeat.
+0030_coremean.py 0.56837 discard Blend [1][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+0031_coremean.py 0.56833 discard Blend [2][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+0032_coremean.py 0.56839 discard Blend [0][1] anchor BN 2 percent toward pooled calibration moments for drift correction.
+0033_coremean.py 0.56838 discard Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
+Central mean failed other stages and repeat. Wake 5 transfer P3 central mean then isolate P3 variance on centered SVD.
