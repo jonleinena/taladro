@@ -7,3 +7,4 @@ Starting dev 0.56762. Readout singular ranges 13.57–0.28, 15.24–0.26, 16.08�
 * 0005_pairs.py Adjust class contrast +2.5% for cosine above 0.45, centered=True, targeting confusion. 0.56780 (+0.00018) Improved ranking or localization, keep.
 * 0006_pairs.py Adjust class contrast +1.5% for cosine above 0.45, centered=True, targeting confusion. 0.56785 (+0.00005) Improved ranking or localization, keep.
 * 0007_spectrum.py class layer 2 scales 012 adjust top modes by -1.0% to balance detail and shared signal. 0.56784 (-0.00001) No gain on this parent, avoid increasing this step.
+* 0008_spectrum.py anchor layer 2 scales 012 adjust tail modes by -4.0% to balance detail and shared signal. 0.56787 (+0.00002) Improved ranking or localization, keep.
