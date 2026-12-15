@@ -601,3 +601,23 @@
   "delta": -7.676951124058196e-05
 }
 0015_fusion14 dev 0.56770, delta -0.00008, discard. No improvement.
+0016_fusion2 neck.elan_up1.conv2.0.conv3.conv split 48/96 probe n=384 low -1.8615 good -0.1553 IoU -0.0046; first +0.020, second -0.020
+{
+  "run": "p3",
+  "agent": "agent-2",
+  "model": "yolo9s",
+  "split": "smoke",
+  "gpu": "T4",
+  "parent": "c34b32982d1922b79b642afc616a1db989b453a1c8650fd7d149ae4f122dd9e1",
+  "child": "f307bb4ef5cefb3e7cab140cf8bfa7fa01952cf409b582b390766ca98319457e",
+  "name": "0016_fusion2",
+  "mAP": 0.7409323626079148,
+  "mAP50": 0.9186306616009586,
+  "parent_mAP": 0.7408124994417704,
+  "cached_score": false,
+  "edit_s": 1.3432884216308594,
+  "val_s": 8.88957691192627,
+  "usd": 0.003319229515190124,
+  "run_spent_usd": 2.8243935681511676,
+  "usd_cap": 8.0
+}

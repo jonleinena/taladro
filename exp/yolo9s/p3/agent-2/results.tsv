@@ -16,3 +16,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:17:40Z	0014_fusion13.py	979b5b7feb95	9a01ed63f27f	0.56769	-0.00009	discard	0.0256	2.6273	Shift neck.elan_down2.conv4.conv first input group by +0.015 against second to improve calib score separation.
 2026-12-15T01:19:47Z	0015_fusion14.py	979b5b7feb95	1166c128b4b0	0.56770	-0.00008	discard	0.0255	2.7658	Shift neck.elan_down2.conv2.0.conv3.conv first input group by -0.015 against second to improve calib score separation.
 2026-12-15T01:20:00Z	adopt:agent-3@8eb2bf3	979b5b7feb95	c34b32982d19	0.56795	+0.00017	adopt	0		continue from agent-3's chain
+2026-12-15T01:22:23Z	0016_fusion2.py	c34b32982d19	f307bb4ef5ce	0.56801	+0.00006	keep	0.0259	2.9184	Shift neck.elan_up1.conv2.0.conv3.conv first input group by +0.020 against second to improve calib score separation.
