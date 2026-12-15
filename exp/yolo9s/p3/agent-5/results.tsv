@@ -1,0 +1,4 @@
+time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
+2026-12-15T00:45:20Z	-	ed74c69a5f8e	ed74c69a5f8e	0.56762	0	baseline	0.0004	0.2636	parent weights, no edit
+2026-12-15T00:49:15Z	0001_stem.py	ed74c69a5f8e	3eaf0a549d6e	0.56762	-0.00000	discard	0.0283	0.4535	Attenuate the two lowest variance stem features 5% with mean compensation.
+2026-12-15T00:51:59Z	0002_weakset.py	ed74c69a5f8e	7d402f9568c3	0.56763	+0.00001	keep	0.0264	0.6490	Scale low variance inputs of conv1 by 0.9 preserving mean (weakset)
