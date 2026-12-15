@@ -34,3 +34,5 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0026_large.py 0.56836 -0.00005 discard P5 large calibration: logit slope delta -0.004, offset 0.001, mean residual coefficient -0.006
 0027_mid.py 0.56836 -0.00005 discard P4 mid calibration: logit slope delta -0.002, offset -0.001, mean residual coefficient -0.003
 0028_fine.py 0.56837 -0.00004 discard P3 fine calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
+0029_pivot.py 0.56842 +0.00001 keep P5 pivot calibration: logit slope delta 0.0, offset 0.012, mean residual coefficient 0.0
+0026–28 extensions failed including smaller P3 step requested wake 4. 0029 offset further gain. Bracket P5 penalty at fixed slope around new offset. Test smaller P3 after offset and weaker P4.
