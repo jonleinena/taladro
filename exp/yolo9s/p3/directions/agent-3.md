@@ -1,7 +1,1 @@
-# agent-3: weight structure in the head (p3, unexplored)
-
-Nobody has tried these yet:
-1. Low-rank structure: SVD of the head convs' weights; does truncating or shrinking the smallest
-   singular values (denoising) help? Compare spectra across the three scales.
-2. Class conv row geometry (`head.class_convs[i][2].weight`, 80 x 128): confusable class pairs
-   (cat/dog rows have cosine 0.78-0.83); try separating them slightly along their difference.
+Continue anchor SVD. First isolate the layer 1 scale with the clearest weak tail and try a smaller additional shrink after 8eb2bf3 gained 0.00008. Avoid class SVD, BN and DFL bias changes.
