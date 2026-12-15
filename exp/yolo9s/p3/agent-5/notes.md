@@ -1,1 +1,3 @@
 0001 stem 24,31 SD .45 vs 2.15 median. -5% compensated, heldout relative L2 ~.002, dev .56761556 essentially unchanged.
+0002_weakset Scale low variance inputs of conv1 by 0.9 preserving mean (weakset) [(24,.06778),(31,.056025),(23,.092628),(22,.086714),(18,.080465)] heldout [0.005969179794192314, 0.0061621093191206455, 0.00473001878708601] dev 0.56763457 keep delta +0.0000146
+0003_stronger Scale low variance inputs of conv1 by 0.85 preserving mean (stronger) [(24,.06778),(31,.056025),(23,.092628),(22,.086714),(18,.080465)] heldout [0.007925543934106827, 0.008070536889135838, 0.005917285569012165] dev 0.56744945 discard delta -0.0001806
