@@ -18,3 +18,6 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0010 raw P4 failed, 0011 additional P3 and 0012 slope-compensated P4 helped. 0013 tiny +.00000392 exact. 6000 calib residuals most negative at -1 to 1. Wake 2 read agent-3 notes and edits (centered separation + grouped SVD). Transfer 595a3aa first, then larger P3, centered P4 and corrected P5.
 0014_transfer.py 0.56805 +0.00008 keep P3 transfer calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.008
 0015_extra.py 0.56811 +0.00006 keep P3 extra calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.009
+0016_centered.py 0.56813 +0.00002 keep P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
+0017_large.py 0.56812 -0.00001 discard P5 large calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.010204000000000001
+0014–16 transfer successful on agent-3@471b9cdc (+.00016). P5 reversal failed. Retest successful P5 offset and slope separately, extend P3 and P4 in smaller steps based on persistent residual.
