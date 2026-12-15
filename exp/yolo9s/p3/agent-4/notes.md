@@ -24,3 +24,4 @@ P5 failed transfer. P3 second variance 4% kept after P3 SVD. Probe small upstrea
 0020_secondmean.py 0.56798 discard Blend [0][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
 0021_morevar.py 0.56798 discard Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
 First mean 3% kept. Second mean and extra variance failed. Test transfer onto agent-0 class calibration.
+0022_threevar.py 0.56837 keep Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
