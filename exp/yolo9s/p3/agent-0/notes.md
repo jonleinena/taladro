@@ -62,3 +62,6 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0046 P5 penalty failed. 0047 P4 -.006 gained .000003019 exact. At 1400 swaps probe favors P3 up/P4 down, strongly correlated switches. Try further half P4 and isolated P3 positive bias.
 0048_reduce.py 0.56851 -0.00001 discard P4 reduce calibration: logit slope delta 0.0, offset -0.003, mean residual coefficient 0.0
 0049_finebias.py 0.56848 -0.00004 discard P3 finebias calibration: logit slope delta 0.0, offset 0.005, mean residual coefficient 0.0
+0048/49 failed. Wake 6 read 321988b notes and edits, adopted 0.56854. Last successful P3 step 0022 -.008. Retest half.
+0050_half.py 0.56852 -0.00002 discard P3 half calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
+0050 half step lost .00002. Retain 321988b. CPU replay.py on this parent reverses 0014/15/16/18/20/21/22/24/29/30 (only these survive in final parent), preserving box edits and class-pair transformations. Rerun NMS and per-threshold matching. Approximation: floor .01, prefilter original current probability >.009, no crowd handling or maxDets per category, 101 point interpolation on calib.

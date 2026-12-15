@@ -52,3 +52,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:52:53Z	0048_reduce.py	ce16aa72222f	07c75a94c5a6	0.56851	-0.00001	discard	0.0297	7.7798	P4 reduce calibration: logit slope delta 0.0, offset -0.003, mean residual coefficient 0.0
 2026-12-15T02:55:01Z	0049_finebias.py	ce16aa72222f	424f4c6d1d74	0.56848	-0.00004	discard	0.0257	7.8533	P3 finebias calibration: logit slope delta 0.0, offset 0.005, mean residual coefficient 0.0
 2026-12-15T02:55:08Z	adopt:agent-3@321988b	ce16aa72222f	6e7452e2d56f	0.56854	+0.00002	adopt	0		continue from agent-3's chain
+2026-12-15T02:57:15Z	0050_half.py	6e7452e2d56f	af802de44ec0	0.56852	-0.00002	discard	0.0248	7.9603	P3 half calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
