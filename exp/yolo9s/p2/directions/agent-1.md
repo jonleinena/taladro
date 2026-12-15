@@ -1,1 +1,1 @@
-Record remaining DFL observations in notes. Avoid further GPU calls to reserve remaining budget for the temperature combination. Extra BN blends failed.
+Finish session notes and exit. The run has exceeded the GPU budget. Skip all further smoke tests and evaluations.
