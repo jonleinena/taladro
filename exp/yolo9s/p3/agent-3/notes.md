@@ -41,3 +41,15 @@ Adopted 7fbe9f7 0.56843. Retesting 26,27,30,34 separately after confidence chang
 * 0036_center.py P3 box centered SVD modes 11,15 by -6.0%, excluding softmax null direction. 0.56845 (+0.00002) Improved ranking or localization, keep.
 * 0037_center.py P4 box centered SVD modes 11,15 by +3.0%, excluding softmax null direction. 0.56846 (+0.00001) Improved ranking or localization, keep.
 * 0038_center.py P3 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction. 0.56848 (+0.00002) Improved ranking or localization, keep.
+* 0039_center.py P4 box centered SVD modes 0,1 by -0.2%, excluding softmax null direction. 0.56851 (+0.00003) Improved ranking or localization, keep.
+* 0040_center.py P3 box centered SVD modes 1,2 by -0.2%, excluding softmax null direction. 0.56848 (-0.00003) No gain on this parent, avoid increasing this step.
+* 0041_center.py P4 box centered SVD modes 1,2 by -0.2%, excluding softmax null direction. 0.56849 (-0.00002) No gain on this parent, avoid increasing this step.
+* 0042_center.py P4 box centered SVD modes 0,1 by -0.1%, excluding softmax null direction. 0.56849 (-0.00002) No gain on this parent, avoid increasing this step.
+* 0043_center.py P3 box centered SVD modes 2,4 by -0.1%, excluding softmax null direction. 0.56850 (-0.00001) No gain on this parent, avoid increasing this step.
+* 0044_center.py P3 box centered SVD modes 11,15 by -3.0%, excluding softmax null direction. 0.56848 (-0.00003) No gain on this parent, avoid increasing this step.
+* 0045_center.py P4 box centered SVD modes 2,3 by +0.2%, excluding softmax null direction. 0.56849 (-0.00002) No gain on this parent, avoid increasing this step.
+* 0046_center.py P4 box centered SVD modes 7,8 by +0.4%, excluding softmax null direction. 0.56843 (-0.00008) No gain on this parent, avoid increasing this step.
+* 0047_center.py P4 box centered SVD modes 11,13 by -1.0%, excluding softmax null direction. 0.56854 (+0.00003) Improved ranking or localization, keep.
+Calib probe on 32e93a8: match confidence >.25 predictions to best IoU >.55 ignoring class, score signed edge motion vs clipped target. At 3000 images both splits favor P4 modes 2/7 up (failed), 11/12 down (kept). P3 mode 6 down consistent. Proxy is not AP.
+* 0048_center.py P4 box centered SVD modes 11,13 by -0.5%, excluding softmax null direction. 0.56853 (-0.00001) No gain on this parent, avoid increasing this step.
+* 0049_center.py P3 box centered SVD modes 6,7 by -0.4%, excluding softmax null direction. 0.56851 (-0.00003) No gain on this parent, avoid increasing this step.
