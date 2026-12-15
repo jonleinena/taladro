@@ -19,7 +19,9 @@ def test_decide_is_strict():
 
 
 def test_idea_of_docstring():
-    assert agent.idea_of('"""Shift cls bias.\n\nMore."""\ndef edit(m, c): pass\n') == "Shift cls bias."
+    assert (
+        agent.idea_of('"""Shift cls bias.\n\nMore."""\ndef edit(m, c): pass\n') == "Shift cls bias."
+    )
     assert agent.idea_of("def edit(m, c): pass\n") == ""
 
 

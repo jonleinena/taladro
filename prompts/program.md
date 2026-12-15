@@ -31,6 +31,11 @@ miscalibrated, and change the numbers so it computes the right thing.
 ## Tools (you are in a CPU sandbox, 2 cores)
 
 - `taladro status`: branch best, attempts, run spend vs cap, minutes left.
+- `taladro news`: your current direction, the team's `findings.md` and `BEST`, from `master`.
+  An orchestrator rewrites these while you work; follow your direction file.
+- `taladro adopt agent-<k>`: continue from another agent's weights when its branch best beats
+  yours (records `PARENT`, commits and pushes). Your next edits apply on top of its chain. Read
+  its edits and notes first (`git fetch origin; git show origin/<model>/<run>/agent-<k>:...`).
 - `taladro weights`: local path of your current parent checkpoint. Load it on CPU to read it:
   `from libreyolo import LibreYOLO; w = LibreYOLO(path, size="s", device="cpu"); m = w.model`.
 - Calib data (the only data you may look at): images under `/data/coco/train2017` listed in
@@ -69,13 +74,15 @@ def edit(model, ctx):
 
 ## The loop
 
-1. Read `notes.md` in your agent directory (yours, from earlier sessions) and your direction file.
+1. Read `notes.md` in your agent directory (yours, from earlier sessions) and `taladro news`.
 2. Form a hypothesis from the weights or from calib statistics. Prefer analysis on CPU over
    guessing with evals: every dev eval costs money from a shared, small budget.
 3. Write the edit, `--smoke` it, then `taladro eval` it.
 4. Update `notes.md` with what you tried, the number and what you learned (it is committed with your
    next kept edit, and at the end of the session). Negative results are worth recording.
-5. Repeat until `taladro status` shows fewer than 3 minutes left.
+5. Every 4 or 5 attempts, run `taladro news` again: your direction may have changed, and
+   findings from other agents may save you evals.
+6. Repeat until `taladro status` shows fewer than 3 minutes left.
 
 ## Rules
 

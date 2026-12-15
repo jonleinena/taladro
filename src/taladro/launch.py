@@ -1,8 +1,13 @@
-"""`taladro launch runs/<run>.yaml`: register the run's caps and start one sandbox per agent.
+"""`taladro launch runs/<run>.yaml`: register the run's caps, build its image, start its sandboxes.
 
-Phase 1 has no orchestrator: you are it. The run config lists the agents and their directions file;
-the directions must already be on `master` under `exp/<model>/<run>/directions/` (agents clone
-`master`). Caps live in the `taladro-runs` Dict, read by `eval_dev` on every call.
+The run config sets the caps the control app enforces (SPEC section 2b): `usd_cap` (GPU-USD for
+eval_dev), `max_running` and `max_total` agents, `hours`. `agents` is how many start at launch
+(agent-0 .. agent-<n-1>); with `orchestrator: true` the orchestrator starts too and spawns or stops
+agents within the caps, waking every `wake_minutes`. Directions for the initial agents must already
+be on `master` under `exp/<model>/<run>/directions/` (agents read them from `master`).
+
+The agent image is built once here and pinned by id in the run's caps, so every sandbox of a run,
+including those the orchestrator spawns later, runs the same harness.
 """
 
 from __future__ import annotations
@@ -16,8 +21,7 @@ import yaml
 from taladro import config
 from taladro.images import agent_image
 
-AGENT_CPU = 2.0
-AGENT_MEMORY_MIB = 8192
+DEFAULTS = {"orchestrator": False, "wake_minutes": 60}
 
 
 def load_run(path: Path) -> dict:
@@ -27,6 +31,11 @@ def load_run(path: Path) -> dict:
             raise SystemExit(f"{path}: missing `{key}`")
     if run["model"] not in config.MODELS:
         raise SystemExit(f"{path}: unknown model {run['model']}")
+    run = {**DEFAULTS, **run}
+    run.setdefault("max_running", int(run["agents"]))
+    run.setdefault("max_total", int(run["max_running"]))
+    if int(run["agents"]) > int(run["max_running"]):
+        raise SystemExit(f"{path}: agents > max_running")
     directions = config.REPO_ROOT / "exp" / run["model"] / run["run"] / "directions"
     for k in range(int(run["agents"])):
         if not (directions / f"agent-{k}.md").exists():
@@ -34,48 +43,29 @@ def load_run(path: Path) -> dict:
     return run
 
 
-def launch(path: Path) -> list[str]:
+def launch(path: Path) -> list[dict]:
     run = load_run(path)
-    deadline = time.time() + float(run["hours"]) * 3600
+    app = modal.App.lookup(config.AGENTS_APP, create_if_missing=True)
+    image = agent_image()
+    with modal.enable_output():
+        image.build(app)
     runs = modal.Dict.from_name(config.RUNS_DICT, create_if_missing=True)
     runs[run["run"]] = {
         "model": run["model"],
         "usd_cap": float(run["usd_cap"]),
-        "agents": int(run["agents"]),
-        "deadline": deadline,
+        "max_running": int(run["max_running"]),
+        "max_total": int(run["max_total"]),
+        "wake_minutes": float(run["wake_minutes"]),
+        "deadline": time.time() + float(run["hours"]) * 3600,
+        "image_id": image.object_id,
     }
-    app = modal.App.lookup(config.AGENTS_APP, create_if_missing=True)
-    image = agent_image()
-    coco = modal.Volume.from_name(config.COCO_VOLUME).read_only()
-    secrets = [
-        modal.Secret.from_name(config.SECRET_OPENAI),
-        modal.Secret.from_name(config.SECRET_GIT_AGENT),
-        modal.Secret.from_name(config.SECRET_MODAL),
-    ]
-    ids = []
-    with modal.enable_output():
-        for k in range(int(run["agents"])):
-            sb = modal.Sandbox.create(
-                "python",
-                "-m",
-                "taladro.boot",
-                app=app,
-                name=f"{run['run']}-agent-{k}",
-                image=image,
-                secrets=secrets,
-                env={
-                    "TALADRO_RUN": run["run"],
-                    "TALADRO_MODEL": run["model"],
-                    "TALADRO_AGENT": f"agent-{k}",
-                    "TALADRO_DEADLINE": str(deadline),
-                    "TALADRO_REPO": "/work/repo",
-                },
-                volumes={config.COCO_MOUNT: coco},
-                timeout=int(float(run["hours"]) * 3600) + 900,
-                cpu=AGENT_CPU,
-                memory=AGENT_MEMORY_MIB,
-                workdir="/work",
-            )
-            print(f"agent-{k}: sandbox {sb.object_id}")
-            ids.append(sb.object_id)
-    return ids
+    spawn = modal.Function.from_name(config.CONTROL_APP, "spawn")
+    names = [f"agent-{k}" for k in range(int(run["agents"]))]
+    if run["orchestrator"]:
+        names.append(config.ORCHESTRATOR)
+    started = []
+    for name in names:
+        result = spawn.remote(run["run"], name)
+        print(f"{name}: {result}")
+        started.append(result)
+    return started
