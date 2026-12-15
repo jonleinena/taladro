@@ -17,3 +17,6 @@ rank.py fixed-match proxy (observed TP denominator), favors 6% pivot .8 by 270 m
 0007_mild Transfer net 6 percent calibration from fb0c790 onto BN and DFL parent
 0.56716 +0.00011 keep Supports this direction locally.
 0007 mild keep e1ffa7f .567155806 (+.000103 exact). drift.py 100 images: BN shifts slope .008/.005/.008, intercept -.037/-.034/-.067. Agent-1 b939109 added detail; read notes and edit. Transfer successful mild edit.
+0008 combined cfa1805 keep .567310676 (+.000128505 exact over b939109). Combined class BN, DFL sides, detail and mild temperature. P3 logit .94z+.048; P5 1.06z-.048. P4 unchanged.
+New hypothesis: at fixed level, class, quarter-logit and after residualizing logit, higher mean logit implies ambiguity. First 150 images 2923 boxes coefficient -.00576 coverage/logit, image-cluster SE .00273. Dampen by .02 (~half predicted adjustment), center around near-zero-score logit mean per level.
+0009_specific Penalize broad class activation at fixed score using mean class logit residual
