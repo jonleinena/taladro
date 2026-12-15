@@ -14,3 +14,6 @@ Only P5 second helped. Check dose and isolate moments there.
 0012_fivevar.py 0.56755 discard Blend [2][1] anchor BN 10 percent toward pooled calibration moments for drift correction.
 0013_firstvar.py 0.56762 discard Blend [2][0] anchor BN 8 percent toward pooled calibration moments for drift correction.
 Variance transfer failed, 10% more overshot. Retest P5 on agent-3 after grouped SVD edits.
+0014_transfer.py 0.56794 discard Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+0015_transvar.py 0.56794 discard Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+0016_fourvar.py 0.56797 discard Blend [1][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
