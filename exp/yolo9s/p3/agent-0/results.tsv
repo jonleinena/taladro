@@ -31,3 +31,15 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:01:02Z	0028_fine.py	12b40f3056bc	4cd3fa2c2fa6	0.56837	-0.00004	discard	0.0251	5.2507	P3 fine calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
 2026-12-15T02:03:08Z	0029_pivot.py	12b40f3056bc	3be3b277cfd6	0.56842	+0.00001	keep	0.0251	5.3809	P5 pivot calibration: logit slope delta 0.0, offset 0.012, mean residual coefficient 0.0
 2026-12-15T02:05:28Z	0030_fixed.py	3be3b277cfd6	d04428b78657	0.56843	+0.00001	keep	0.0254	5.5042	P5 fixed calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
+2026-12-15T02:07:38Z	0031_relax.py	d04428b78657	3f27546b4ff6	0.56839	-0.00004	discard	0.0256	5.6001	P5 relax calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.005
+2026-12-15T02:09:41Z	0032_tiny.py	d04428b78657	a58bb7294e50	0.56841	-0.00002	discard	0.0248	5.7065	P3 tiny calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.002
+2026-12-15T02:11:47Z	0033_retreat.py	d04428b78657	4797698a2132	0.56834	-0.00009	discard	0.0252	5.7935	P4 retreat calibration: logit slope delta 0.002, offset 0.001, mean residual coefficient 0.003
+2026-12-15T02:14:24Z	0034_component.py	d04428b78657	32856b6b187e	0.56838	-0.00005	discard	0.0251	5.9262	P3 common score correction from class mode 2, coefficient -.0015 centered at 8.7
+2026-12-15T02:16:28Z	0035_component.py	d04428b78657	df30b414a190	0.56809	-0.00034	discard	0.0249	6.0584	P4 common score correction from class mode 2, coefficient -.002 centered at 1.3
+2026-12-15T02:18:34Z	0036_component.py	d04428b78657	e84a53cfd8ad	0.56835	-0.00008	discard	0.0250	6.1451	P4 common score correction from class mode 4, coefficient .001 centered at 8.5
+2026-12-15T02:20:42Z	0037_component.py	d04428b78657	5c09cec80445	0.56839	-0.00004	discard	0.0251	6.2786	P5 common score correction from class mode 2, coefficient -.001 centered at 4.6
+2026-12-15T02:22:59Z	0038_isolate.py	d04428b78657	7f6ccb07b71e	0.56838	-0.00005	discard	0.0254	6.4127	P5 isolate calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
+2026-12-15T02:25:07Z	0039_flatten.py	d04428b78657	ab00a7619c27	0.56842	-0.00001	discard	0.0255	6.4931	P5 flatten calibration: logit slope delta -0.006, offset 0.005, mean residual coefficient 0.0
+2026-12-15T02:27:16Z	0040_small.py	d04428b78657	414fb714fc02	0.56839	-0.00004	discard	0.0264	6.6016	P3 small calibration: logit slope delta -0.006, offset 0.005, mean residual coefficient 0.0
+2026-12-15T02:29:26Z	0041_slope.py	d04428b78657	9aaa674cd799	0.56836	-0.00007	discard	0.0259	6.7074	P4 slope calibration: logit slope delta 0.006, offset -0.005, mean residual coefficient 0.0
+2026-12-15T02:29:36Z	adopt:agent-3@32e93a8	d04428b78657	5392a897fe43	0.56851	+0.00008	adopt	0		continue from agent-3's chain

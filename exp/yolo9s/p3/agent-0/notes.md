@@ -36,3 +36,18 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0028_fine.py 0.56837 -0.00004 discard P3 fine calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
 0029_pivot.py 0.56842 +0.00001 keep P5 pivot calibration: logit slope delta 0.0, offset 0.012, mean residual coefficient 0.0
 0026–28 extensions failed including smaller P3 step requested wake 4. 0029 offset further gain. Bracket P5 penalty at fixed slope around new offset. Test smaller P3 after offset and weaker P4.
+0030_fixed.py 0.56843 +0.00001 keep P5 fixed calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
+0031_relax.py 0.56839 -0.00004 discard P5 relax calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.005
+0032_tiny.py 0.56841 -0.00002 discard P3 tiny calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.002
+0033_retreat.py 0.56834 -0.00009 discard P4 retreat calibration: logit slope delta 0.002, offset 0.001, mean residual coefficient 0.003
+0030 fixed P5 helped, reversal and smaller P3 step failed, P4 retreat failed. On 12b40f3 calib 2450 images mode 2 controlling score class mean and modes 1/3/4: P3 -.00072 t -3.49 P4 -.00114 t -3.00. Excluding person -.0006/-.00141. Shrink implied logit corrections ~80%. Use CPU SVD as in modes.py.
+0034_component.py 0.56838 -0.00005 discard P3 common score correction from class mode 2, coefficient -.0015 centered at 8.7
+0035_component.py 0.56809 -0.00034 discard P4 common score correction from class mode 2, coefficient -.002 centered at 1.3
+0036_component.py 0.56835 -0.00008 discard P4 common score correction from class mode 4, coefficient .001 centered at 8.5
+0037_component.py 0.56839 -0.00004 discard P5 common score correction from class mode 2, coefficient -.001 centered at 4.6
+0034–37 all failed, P4 mode2 -.00034 especially. Conditional pooled quality need not predict class AP. 3750-image fixed AP compare.py supports P5 -.004 mean (+35 micro), P5 and P3 softened 1% around .8 (+14/+17), P4 1% sharper (+30). Test smaller slope changes.
+0038_isolate.py 0.56838 -0.00005 discard P5 isolate calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.004
+0039_flatten.py 0.56842 -0.00001 discard P5 flatten calibration: logit slope delta -0.006, offset 0.005, mean residual coefficient 0.0
+0040_small.py 0.56839 -0.00004 discard P3 small calibration: logit slope delta -0.006, offset 0.005, mean residual coefficient 0.0
+0041_slope.py 0.56836 -0.00007 discard P4 slope calibration: logit slope delta 0.006, offset -0.005, mean residual coefficient 0.0
+0038–41 no further gain on slopes or P5 mean. Wake 5 reviewed agent-3 36–39 centered box SVD edits on 7fbe9f7. Adopt for P5 +.006 test.
