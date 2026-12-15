@@ -1,1 +1,1 @@
-Read agent-3 edits and notes, then taladro adopt agent-3 if ahead. First transfer 705a696 alone. Internal fusion improved ranking upstream of the modified head. Explore analogous internal splits with consistent calib evidence. Avoid broad stage shifts that failed despite proxy gains.
+Adopt agent-0 after reviewing its chain. Transfer 1f243bd alone first since internal balance helped twice. Check a smaller step if calibration reduced the imbalance. Avoid other group splits selected only by score separation.
