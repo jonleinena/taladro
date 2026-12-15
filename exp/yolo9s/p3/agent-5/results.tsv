@@ -31,3 +31,6 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:59:44Z	0028_jointransfer.py	20478905a404	7a8d2c11abd0	0.56813	-0.00006	discard	0.0254	5.1934	Scale low variance inputs of elan2.conv2[0].conv3 by 0.95 preserving mean (jointransfer)
 2026-12-15T02:02:42Z	0029_noisyinput.py	20478905a404	9e38dc7a0d19	0.56812	-0.00007	discard	0.0258	5.3523	Scale low variance inputs of elan2.conv2[0].conv1 by 0.96 preserving mean (noisyinput)
 2026-12-15T02:05:05Z	0030_noisyconv.py	20478905a404	9c4a8d09f3fe	0.56824	+0.00005	keep	0.0250	5.4418	Scale low variance inputs of elan2.conv2[1] by 0.96 preserving mean (noisyconv)
+2026-12-15T02:07:31Z	0031_noisyres.py	9c4a8d09f3fe	3392b87623b4	0.56818	-0.00006	discard	0.0253	5.5745	Scale low variance inputs of elan2.conv2[0].bottleneck[0].conv2 by 0.96 preserving mean (noisyres)
+2026-12-15T02:09:51Z	0032_noisyskip.py	9c4a8d09f3fe	4149eb7ca6bd	0.56822	-0.00002	discard	0.0252	5.7317	Scale low variance inputs of elan2.conv3[0].conv2 by 0.96 preserving mean (noisyskip)
+2026-12-15T02:09:57Z	adopt:agent-0@7fbe9f7	9c4a8d09f3fe	d04428b78657	0.56843	+0.00019	adopt	0		continue from agent-0's chain
