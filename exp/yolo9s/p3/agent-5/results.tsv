@@ -16,3 +16,8 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:24:45Z	0014_laterjoin.py	7e375c422c86	fbf03c9053ec	0.56792	-0.00001	discard	0.0260	3.0511	Scale low variance inputs of elan2.conv3[0].conv3 by 0.95 preserving mean (laterjoin)
 2026-12-15T01:27:26Z	0015_blockout.py	7e375c422c86	2b3a02154242	0.56779	-0.00014	discard	0.0293	3.2341	Scale low variance inputs of elan2.conv4 by 0.95 preserving mean (blockout)
 2026-12-15T01:29:47Z	0016_lateconv.py	7e375c422c86	c33b1b6bdd52	0.56794	+0.00001	keep	0.0252	3.3980	Scale low variance inputs of elan2.conv3[1] by 0.97 preserving mean (lateconv)
+2026-12-15T01:32:16Z	0017_restore.py	c33b1b6bdd52	03f0de77829f	0.56790	-0.00004	discard	0.0250	3.5805	Scale low variance inputs of elan2.conv4 by 1.03 preserving mean (restore)
+2026-12-15T01:34:37Z	0018_poolboost.py	c33b1b6bdd52	adad08b30b38	0.56791	-0.00003	discard	0.0250	3.7588	Scale low variance inputs of down2.conv by 1.01 preserving mean (poolboost)
+2026-12-15T01:36:59Z	0019_skipmore.py	c33b1b6bdd52	ac2f92df28f3	0.56793	-0.00001	discard	0.0250	3.8786	Scale low variance inputs of elan2.conv2[0].conv2 by 0.92 preserving mean (skipmore)
+2026-12-15T01:39:19Z	0020_splitmore.py	c33b1b6bdd52	492374aa053e	0.56791	-0.00003	discard	0.0248	4.0639	Scale low variance inputs of elan1.conv2 by 0.95 preserving mean (splitmore)
+2026-12-15T01:39:28Z	adopt:agent-0@8579e7c	c33b1b6bdd52	b12449434fa3	0.56816	+0.00022	adopt	0		continue from agent-0's chain
