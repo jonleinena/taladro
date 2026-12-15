@@ -22,3 +22,5 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:29:36Z	0019_single17.py	f307bb4ef5ce	d5c269d30dbb	0.56784	-0.00017	discard	0.0263	3.3728	Shift neck.elan_up2.conv2.0.conv3.conv inputs 32:64 by -0.010 to improve calib score separation.
 2026-12-15T01:31:43Z	0020_single19.py	f307bb4ef5ce	dbc642fae865	0.56791	-0.00010	discard	0.0255	3.5509	Shift neck.elan_up2.conv3.0.conv3.conv inputs 32:64 by -0.015 to improve calib score separation.
 2026-12-15T01:48:32Z	adopt:agent-0@f467de4	f307bb4ef5ce	7da7022cb7fe	0.56836	+0.00035	adopt	0		continue from agent-0's chain
+2026-12-15T01:50:49Z	0021_fusion2.py	7da7022cb7fe	06822a44fced	0.56834	-0.00002	discard	0.0258	4.6730	Shift neck.elan_up1.conv2.0.conv3.conv first input group by +0.020 against second to improve calib score separation.
+2026-12-15T01:53:05Z	0022_fusion2.py	7da7022cb7fe	f64763a3bb17	0.56830	-0.00006	discard	0.0263	4.8390	Shift neck.elan_up1.conv2.0.conv3.conv first input group by +0.010 against second to improve calib score separation.

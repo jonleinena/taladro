@@ -42,3 +42,10 @@ Adopted agent-3 8eb2bf3 .56795. Test 705a696 alone. Single probes seed 1703 on 7
 0019_single17 dev 0.56784, delta -0.00017, discard. No improvement.
 0020_single19 neck.elan_up2.conv3.0.conv3.conv slice 32:64 probe n=192 low 0.6761 good 0.1865 IoU -0.1331; change -0.015
 0020_single19 dev 0.56791, delta -0.00010, discard. No improvement.
+0021_fusion2 neck.elan_up1.conv2.0.conv3.conv split 48/96 probe n=384 low -1.8615 good -0.1553 IoU -0.0046; first +0.020, second -0.020
+0021_fusion2 dev 0.56834, delta -0.00002, discard. No improvement.
+Adopted agent-0 f467de4 .56836. 0021 full transfer narrowly missed, test reduced step after P3/P4 calibration.
+0022_fusion2 neck.elan_up1.conv2.0.conv3.conv split 48/96 probe n=384 low -1.8615 good -0.1553 IoU -0.0046; first +0.010, second -0.010
+0022_fusion2 dev 0.56830, delta -0.00006, discard. No improvement.
+check.py on 1f243bd seed 2789 6x200 calib images. Mean COCO AP deltas single groups 26/28/29/36/38 = -.000107/-.000083/-.000050/-.000046/-.000171. Skip all.
+steps.py f467de4 seed 3791 6x400 calib images: mean AP delta +.000077/.000113/.000118/.000146 at .5/1/1.5/2%, respectively. Positive in 4/4/4/5 groups, yet both tested sizes lost dev. Test BN compensation to isolate branch balance from output drift.

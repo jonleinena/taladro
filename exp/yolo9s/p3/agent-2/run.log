@@ -817,3 +817,89 @@
   "delta": -0.00010110600276458381
 }
 0020_single19 dev 0.56791, delta -0.00010, discard. No improvement.
+0021_fusion2 neck.elan_up1.conv2.0.conv3.conv split 48/96 probe n=384 low -1.8615 good -0.1553 IoU -0.0046; first +0.020, second -0.020
+{
+  "run": "p3",
+  "agent": "agent-2",
+  "model": "yolo9s",
+  "split": "smoke",
+  "gpu": "T4",
+  "parent": "7da7022cb7fe51be062015a608afef51acaea75bfc8844dbe716073f14fe070a",
+  "child": "06822a44fced6bd14b5363f67ff6c30c3186b5da369bb36162d063716ce65039",
+  "name": "0021_fusion2",
+  "mAP": 0.7485589718536271,
+  "mAP50": 0.9185420080469585,
+  "parent_mAP": 0.7406179854848801,
+  "cached_score": false,
+  "edit_s": 4.459446668624878,
+  "val_s": 9.151144027709961,
+  "usd": 0.003973341270179748,
+  "run_spent_usd": 4.5487919535961945,
+  "usd_cap": 8.0
+}
+{
+  "run": "p3",
+  "agent": "agent-2",
+  "model": "yolo9s",
+  "split": "dev",
+  "gpu": "T4",
+  "parent": "7da7022cb7fe51be062015a608afef51acaea75bfc8844dbe716073f14fe070a",
+  "child": "06822a44fced6bd14b5363f67ff6c30c3186b5da369bb36162d063716ce65039",
+  "name": "0021_fusion2",
+  "mAP": 0.568336445888203,
+  "mAP50": 0.7448046355500695,
+  "parent_mAP": 0.5683602893315237,
+  "cached_score": false,
+  "edit_s": 0.8573999404907227,
+  "val_s": 105.96842646598816,
+  "usd": 0.025828902690162657,
+  "run_spent_usd": 4.6729915139617555,
+  "usd_cap": 8.0,
+  "status": "discard",
+  "branch_best_before": 0.56836,
+  "delta": -2.355411179699729e-05
+}
+0021_fusion2 dev 0.56834, delta -0.00002, discard. No improvement.
+0022_fusion2 neck.elan_up1.conv2.0.conv3.conv split 48/96 probe n=384 low -1.8615 good -0.1553 IoU -0.0046; first +0.010, second -0.010
+{
+  "run": "p3",
+  "agent": "agent-2",
+  "model": "yolo9s",
+  "split": "smoke",
+  "gpu": "T4",
+  "parent": "7da7022cb7fe51be062015a608afef51acaea75bfc8844dbe716073f14fe070a",
+  "child": "f64763a3bb17af692fccd845d366c88c8fbf91a86db2e119e84ade37958dbc1a",
+  "name": "0022_fusion2",
+  "mAP": 0.74842857568213,
+  "mAP50": 0.918503210402819,
+  "parent_mAP": 0.7406179854848801,
+  "cached_score": false,
+  "edit_s": 0.8459088802337646,
+  "val_s": 9.138921976089478,
+  "usd": 0.00348627763759613,
+  "run_spent_usd": 4.709822113022043,
+  "usd_cap": 8.0
+}
+{
+  "run": "p3",
+  "agent": "agent-2",
+  "model": "yolo9s",
+  "split": "dev",
+  "gpu": "T4",
+  "parent": "7da7022cb7fe51be062015a608afef51acaea75bfc8844dbe716073f14fe070a",
+  "child": "f64763a3bb17af692fccd845d366c88c8fbf91a86db2e119e84ade37958dbc1a",
+  "name": "0022_fusion2",
+  "mAP": 0.5682964780553637,
+  "mAP50": 0.7447346314064374,
+  "parent_mAP": 0.5683602893315237,
+  "cached_score": false,
+  "edit_s": 0.8085036277770996,
+  "val_s": 108.04212975502014,
+  "usd": 0.02625401466400146,
+  "run_spent_usd": 4.838972730885128,
+  "usd_cap": 8.0,
+  "status": "discard",
+  "branch_best_before": 0.56836,
+  "delta": -6.352194463632443e-05
+}
+0022_fusion2 dev 0.56830, delta -0.00006, discard. No improvement.
