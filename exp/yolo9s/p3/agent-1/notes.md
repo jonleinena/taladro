@@ -4,3 +4,10 @@
 0004 Compensate residual P3 right edge shortfall. (.018*b*torch.tensor([0,0,1,0],device=z.device)[:,None,None] if bias and i==0 else 0) 0.56764 -0.00003 discard
 Seed 381, 1800 images, median excess LTRB in .001 cells P3 [5,5,-1,-8], P4 [13,6,0,3], P5 [14,9,2,11]. Early P4 vertical residual shrank with sample size. Both 4% temperature directions hurt mean IoU, test smaller steps.
 0005 Retract P5 left edges with persistent excess. (-.021*b*torch.tensor([1,0,0,0],device=z.device)[:,None,None] if bias and i==2 else 0) 0.56773 +0.00006 keep
+0006 Soften fine scale logits to correct small box undercoverage. z*(-.012 if i==0 else 0) 0.56773 +0.00000 keep
+0007 Sharpen P4 peaks slightly given asymmetric calibration temperature losses. z*(.014 if i==1 else 0) 0.56765 -0.00008 discard
+0008 Extend P3 bottom distances showing median shortfall. (.014*b*torch.tensor([0,0,0,1],device=z.device)[:,None,None] if bias and i==0 else 0) 0.56763 -0.00010 discard
+0009 Reduce long distances above bin four on P4 and P5 given consistent split gains. (-.018*(b-4).relu() if bias and i else 0) 0.56759 -0.00014 discard
+0010 Favor P3 middle distances with positive calibration gains on both halves. (.022*(b-1).relu().clamp(max=2) if bias and i==0 else 0) 0.56763 -0.00010 discard
+0011 Concentrate P5 distances around bin two to reduce extreme errors. (-.012*(b-2).abs() if bias and i==2 else 0) 0.56766 -0.00007 discard
+0012 Correct P4 left excess analogous to successful P5 tilt. (-.015*b*torch.tensor([1,0,0,0],device=z.device)[:,None,None] if bias and i==1 else 0) 0.56760 -0.00013 discard
