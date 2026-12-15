@@ -1,3 +1,9 @@
+## Wake 6
+
+- P4 centered box SVD slice [11,13) shrunk 1% gained 0.00003 (122f1a1). Another 0.5% lost 0.00001. Slice [3,4) shrunk 0.2% added a sub-rounding gain (321988b, 0.56854). Calib edge alignment also favored expanding modes 2 and 7 but dev fell.
+- On 32e93a8 P3 second anchor BN variance then mean blends of 1% reached 0.56852 (5f4bbee, 5edc64f). First-layer core mean failed to transfer. P5 bias +0.006 barely improved (00b20df). Do the BN gains stack on 321988b?
+- Channel 48 attenuation from f91caff lost 0.00005 on 7fbe9f7. Spatial contrast shrink lost 0.00002–0.00006 despite positive calib proxies.
+
 ## Wake 5
 
 - P5 offset +0.012 then residual −0.004 each added 0.00001 (fcf537e, 7fbe9f7). Further P3 residual alone cost 0.00004.
