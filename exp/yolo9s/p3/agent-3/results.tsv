@@ -1,0 +1,7 @@
+time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
+2026-12-15T00:44:53Z	-	ed74c69a5f8e	ed74c69a5f8e	0.56762	0	baseline	0.0006	0.2113	parent weights, no edit
+2026-12-15T00:47:32Z	0001_tail.py	ed74c69a5f8e	88f1c1155f3a	0.56745	-0.00017	discard	0.0259	0.3833	Shrink weakest fifth of class readout modes 10% to suppress noise.
+2026-12-15T00:50:07Z	0002_pairs.py	ed74c69a5f8e	e7a089804a06	0.56742	-0.00020	discard	0.0288	0.5655	Adjust class contrast +4.0% for cosine above 0.7, centered=False, targeting confusion.
+2026-12-15T00:52:46Z	0003_spectrum.py	ed74c69a5f8e	92adb121168a	0.56758	-0.00004	discard	0.0291	0.7070	class layer 2 scales 012 adjust tail modes by +5.0% to balance detail and shared signal.
+2026-12-15T00:55:20Z	0004_spectrum.py	ed74c69a5f8e	f06aa373111b	0.56734	-0.00028	discard	0.0286	0.9048	class layer 2 scales 012 adjust top modes by +1.5% to balance detail and shared signal.
+2026-12-15T00:57:52Z	0005_pairs.py	ed74c69a5f8e	7c486095f36c	0.56780	+0.00018	keep	0.0287	1.0980	Adjust class contrast +2.5% for cosine above 0.45, centered=True, targeting confusion.
