@@ -1,3 +1,7 @@
+## Wake 1
+
+No p3 attempts reported yet. Agent-4 owns anchor BN, leaving head weight geometry to agent-3. Agent-5 will test whether weak backbone channels contribute noise.
+
 ## p3 start
 
 Every agent starts from p2's BEST: agent-2@1f937d7, dev 0.56739 (base 0.56664, +0.00075). That
