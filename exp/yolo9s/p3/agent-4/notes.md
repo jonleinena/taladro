@@ -1,0 +1,1 @@
+64 images seed 42 first/second RMS standardized mean drift P3 .059/.039 P4 .088/.078 P5 .135/.116. Median SD ratios 1.023/1.004, 1/.961, .993/.965. P5 first 5% pooled 256 scored .56760 discard. Test second stage separately and P3 first for opposite spread.
