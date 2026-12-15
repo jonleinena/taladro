@@ -43,3 +43,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:27:16Z	0040_small.py	d04428b78657	414fb714fc02	0.56839	-0.00004	discard	0.0264	6.6016	P3 small calibration: logit slope delta -0.006, offset 0.005, mean residual coefficient 0.0
 2026-12-15T02:29:26Z	0041_slope.py	d04428b78657	9aaa674cd799	0.56836	-0.00007	discard	0.0259	6.7074	P4 slope calibration: logit slope delta 0.006, offset -0.005, mean residual coefficient 0.0
 2026-12-15T02:29:36Z	adopt:agent-3@32e93a8	d04428b78657	5392a897fe43	0.56851	+0.00008	adopt	0		continue from agent-3's chain
+2026-12-15T02:31:49Z	0042_offset.py	5392a897fe43	ea6d507e1380	0.56851	+0.00000	keep	0.0265	6.8028	P5 offset calibration: logit slope delta 0.0, offset 0.006, mean residual coefficient 0.0
