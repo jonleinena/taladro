@@ -13,3 +13,12 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:13:07Z	0011_center.py	62d8529e42e1	570b5d693fa0	0.56766	-0.00007	discard	0.0255	2.3043	Concentrate P5 distances around bin two to reduce extreme errors.
 2026-12-15T01:15:40Z	0012_leftmid.py	62d8529e42e1	c318af14b4af	0.56760	-0.00013	discard	0.0295	2.4999	Correct P4 left excess analogous to successful P5 tilt.
 2026-12-15T01:16:00Z	adopt:agent-3@8eb2bf3	62d8529e42e1	c34b32982d19	0.56795	+0.00022	adopt	0		continue from agent-3's chain
+2026-12-15T01:18:35Z	0013_transfer.py	c34b32982d19	158afa9c4592	0.56777	-0.00018	discard	0.0279	2.7300	Transfer quadratic P4 and P5 correction to agent-3 geometry.
+2026-12-15T01:21:27Z	0014_leftlarge.py	c34b32982d19	201ef60b33b4	0.56784	-0.00011	discard	0.0280	2.8636	Transfer P5 left edge retraction to reduced tail modes.
+2026-12-15T01:23:41Z	0015_fine.py	c34b32982d19	729009fe4c9e	0.56794	-0.00001	discard	0.0252	3.0088	Test fine scale softness after geometry transfer.
+2026-12-15T01:26:24Z	0016_toplarge.py	c34b32982d19	7693c7be43ce	0.56789	-0.00006	discard	0.0293	3.1414	Test isolated P5 top excess with conservative slope.
+2026-12-15T01:29:05Z	0017_smooth.py	c34b32982d19	f5dc01b058da	0.56789	-0.00006	discard	0.0281	3.3372	Damp high frequency variation in P5 interior bin rows without shifting endpoints.
+2026-12-15T01:31:40Z	0018_peak.py	c34b32982d19	80b314ded124	0.56791	-0.00004	discard	0.0283	3.5253	Increase P3 adjacent bin contrast to counteract loss of narrow modes.
+2026-12-15T01:34:14Z	0019_tailonly.py	c34b32982d19	65091d551c11	0.56794	-0.00001	discard	0.0293	3.7084	Suppress only rarely used P5 bins beyond twelve to limit far outliers.
+2026-12-15T01:36:30Z	0020_midshift.py	c34b32982d19	ac3c219cafe0	0.56781	-0.00014	discard	0.0254	3.8536	Use neighboring logits for a small inward P5 distance shift.
+2026-12-15T01:36:46Z	adopt:agent-0@5ed2227	c34b32982d19	a8dfb239995c	0.56813	+0.00018	adopt	0		continue from agent-0's chain

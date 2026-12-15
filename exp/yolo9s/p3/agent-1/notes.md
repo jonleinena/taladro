@@ -11,3 +11,11 @@ Seed 381, 1800 images, median excess LTRB in .001 cells P3 [5,5,-1,-8], P4 [13,6
 0010 Favor P3 middle distances with positive calibration gains on both halves. (.022*(b-1).relu().clamp(max=2) if bias and i==0 else 0) 0.56763 -0.00010 discard
 0011 Concentrate P5 distances around bin two to reduce extreme errors. (-.012*(b-2).abs() if bias and i==2 else 0) 0.56766 -0.00007 discard
 0012 Correct P4 left excess analogous to successful P5 tilt. (-.015*b*torch.tensor([1,0,0,0],device=z.device)[:,None,None] if bias and i==1 else 0) 0.56760 -0.00013 discard
+0013 Transfer quadratic P4 and P5 correction to agent-3 geometry. (-.003*(b-2).square() if bias and i else 0) 0.56777 -0.00018 discard
+0014 Transfer P5 left edge retraction to reduced tail modes. (-.021*b*torch.tensor([1,0,0,0],device=z.device)[:,None,None] if bias and i==2 else 0) 0.56784 -0.00011 discard
+0015 Test fine scale softness after geometry transfer. z*(-.012 if i==0 else 0) 0.56794 -0.00001 discard
+0016 Test isolated P5 top excess with conservative slope. (-.012*b*torch.tensor([0,1,0,0],device=z.device)[:,None,None] if bias and i==2 else 0) 0.56789 -0.00006 discard
+0017 Damp high frequency variation in P5 interior bin rows without shifting endpoints. (.002*(z.roll(1,1)+z.roll(-1,1)-2*z)*((b>0)&(b<15)) if i==2 else 0) 0.56789 -0.00006 discard
+0018 Increase P3 adjacent bin contrast to counteract loss of narrow modes. (-.0015*(z.roll(1,1)+z.roll(-1,1)-2*z)*((b>0)&(b<15)) if i==0 else 0) 0.56791 -0.00004 discard
+0019 Suppress only rarely used P5 bins beyond twelve to limit far outliers. (-.12*(b>=12) if bias and i==2 else 0) 0.56794 -0.00001 discard
+0020 Use neighboring logits for a small inward P5 distance shift. (.001*(z.roll(-1,1)-z.roll(1,1))*((b>0)&(b<15)) if i==2 else 0) 0.56781 -0.00014 discard
