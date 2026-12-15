@@ -99,8 +99,12 @@ def idea_of(source: str) -> str:
 
 
 def current_parent(env: AgentEnv) -> str:
+    """This branch's weights: its last kept child, else the run's starting point (TALADRO_PARENT,
+    from `parent` in the run config), else the base checkpoint."""
     path = env.dir / "weights.sha256"
-    return path.read_text().strip() if path.exists() else "base"
+    if path.exists():
+        return path.read_text().strip()
+    return os.environ.get("TALADRO_PARENT") or "base"
 
 
 def _git(env: AgentEnv, *args: str) -> str:
