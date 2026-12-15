@@ -1,0 +1,13 @@
+time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
+2026-12-15T00:02:18Z	-	base	base	0.56664	0	baseline	0.0026	0.0061	parent weights, no edit
+2026-12-15T00:06:28Z	0001_coverage.py	base	ca434c7f85b4	0.56638	-0.00026	discard	0.0364	0.1158	Asymmetric scale temperatures from high-score IoU coverage around logit .2
+2026-12-15T00:09:21Z	0002_local.py	base	5de598621d83	0.56642	-0.00022	discard	0.0316	0.1907	Match scale-specific coverage residuals in half-logit bins
+2026-12-15T00:12:04Z	0003_classfit.py	base	a51713287be2	0.56664	-0.00000	discard	0.0284	0.2867	Shrink within-class IoU coverage corrections for scales competing at similar scores
+2026-12-15T00:12:33Z	0004_temperature.py	base	9fadd5815a95	0.56677	+0.00013	keep	0.0009	0.2885	Sharpen P5 relative to P3 around logit .2 based on calib IoU coverage (0.09)
+2026-12-15T00:15:32Z	0005_rank.py	9fadd5815a95	8c9052c3d651	0.56678	+0.00001	keep	0.0296	0.3596	Move to 6 percent around .8 from fixed-match class AP proxy
+2026-12-15T00:15:59Z	adopt:agent-1@b298a9a	8c9052c3d651	f4ca0f590892	0.56705	+0.00027	adopt	0		continue from agent-1's chain
+2026-12-15T00:18:27Z	0006_replay.py	f4ca0f590892	aa0628ddd38a	0.56697	-0.00008	discard	0.0262	0.4245	Sharpen P5 relative to P3 around logit .2 based on calib IoU coverage (0.09)
+2026-12-15T00:20:59Z	0007_mild.py	f4ca0f590892	d88becdf7c32	0.56716	+0.00011	keep	0.0255	0.4833	Transfer net 6 percent calibration from fb0c790 onto BN and DFL parent
+2026-12-15T00:21:22Z	adopt:agent-1@b939109	d88becdf7c32	b8b7426c3b70	0.56718	+0.00002	adopt	0		continue from agent-1's chain
+2026-12-15T00:23:29Z	0008_combined.py	b8b7426c3b70	be3a3e21f47c	0.56731	+0.00013	keep	0.0249	0.5438	Transfer net 6 percent calibration from fb0c790 onto BN and DFL parent
+2026-12-15T00:29:37Z	0009_specific.py	be3a3e21f47c	ed74c69a5f8e	0.56762	+0.00031	keep	0.0293	0.6113	Penalize broad class activation at fixed score using mean class logit residual
