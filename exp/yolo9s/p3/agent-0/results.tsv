@@ -19,3 +19,5 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:33:22Z	0016_centered.py	8b3bf4926d44	a8dfb239995c	0.56813	+0.00002	keep	0.0253	3.6670	P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
 2026-12-15T01:35:32Z	0017_large.py	a8dfb239995c	84bb93a4aa95	0.56812	-0.00001	discard	0.0255	3.7957	P5 large calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.010204000000000001
 2026-12-15T01:37:45Z	0018_boost.py	a8dfb239995c	b12449434fa3	0.56816	+0.00003	keep	0.0256	3.9450	P5 boost calibration: logit slope delta 0.0, offset 0.02, mean residual coefficient 0.0
+2026-12-15T01:39:53Z	0019_sharpen.py	b12449434fa3	b59bc6b9097d	0.56804	-0.00012	discard	0.0254	4.0961	P5 sharpen calibration: logit slope delta 0.02, offset -0.016, mean residual coefficient 0.0
+2026-12-15T01:42:01Z	0020_focus.py	b12449434fa3	f8ba8fbe6e44	0.56826	+0.00010	keep	0.0256	4.2469	P3 focus calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.007

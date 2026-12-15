@@ -21,3 +21,5 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0016_centered.py 0.56813 +0.00002 keep P4 centered calibration: logit slope delta -0.005, offset -0.002, mean residual coefficient -0.008
 0017_large.py 0.56812 -0.00001 discard P5 large calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.010204000000000001
 0014–16 transfer successful on agent-3@471b9cdc (+.00016). P5 reversal failed. Retest successful P5 offset and slope separately, extend P3 and P4 in smaller steps based on persistent residual.
+0018_boost.py 0.56816 +0.00003 keep P5 boost calibration: logit slope delta 0.0, offset 0.02, mean residual coefficient 0.0
+0019_sharpen.py 0.56804 -0.00012 discard P5 sharpen calibration: logit slope delta 0.02, offset -0.016, mean residual coefficient 0.0
