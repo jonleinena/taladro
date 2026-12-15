@@ -49,3 +49,6 @@ Transfer failed on 32e93a8. Test smaller P3 steps given sensitivity to SVD.
 0040_smallmean.py 0.56852 keep Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.
 0041_firstvar.py 0.56849 discard Blend [0][0] anchor BN 1 percent toward pooled calibration moments for drift correction.
 1% P3 second var and mean both kept. Wake 6 combines them on 321988b.
+0042_combined.py 0.56855 keep Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.
+0043_halfmean.py 0.56854 discard Blend [0][1] anchor BN 0.5 percent toward pooled calibration moments for drift correction.
+Combined 1% succeeded .5685492356. Extra mean hurt. 0044 blocked by budget before smoke.
