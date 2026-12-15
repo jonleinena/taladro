@@ -58,3 +58,7 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0045_advance.py 0.56851 -0.00000 discard P5 advance calibration: logit slope delta 0.0, offset 0.004, mean residual coefficient 0.0
 0043–45 near offsets failed. Crossover on 600 images: ±.02 P5 bias only 4/6 changed entries vs 168/149 with residual correction. Positive penalty weighted quality mass +.217 vs reversal -.239; noisy. Probe P5 half increment and opposite P4 offset.
 0046_gentle.py 0.56849 -0.00002 discard P5 gentle calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.002
+0047_middlebias.py 0.56852 +0.00001 keep P4 middlebias calibration: logit slope delta 0.0, offset -0.006, mean residual coefficient 0.0
+0046 P5 penalty failed. 0047 P4 -.006 gained .000003019 exact. At 1400 swaps probe favors P3 up/P4 down, strongly correlated switches. Try further half P4 and isolated P3 positive bias.
+0048_reduce.py 0.56851 -0.00001 discard P4 reduce calibration: logit slope delta 0.0, offset -0.003, mean residual coefficient 0.0
+0049_finebias.py 0.56848 -0.00004 discard P3 finebias calibration: logit slope delta 0.0, offset 0.005, mean residual coefficient 0.0

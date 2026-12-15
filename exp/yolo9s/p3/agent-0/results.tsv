@@ -49,3 +49,6 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:39:57Z	0045_advance.py	ea6d507e1380	0b051d01c832	0.56851	-0.00000	discard	0.0247	7.1557	P5 advance calibration: logit slope delta 0.0, offset 0.004, mean residual coefficient 0.0
 2026-12-15T02:47:36Z	0046_gentle.py	ea6d507e1380	a477ea803b3c	0.56849	-0.00002	discard	0.0263	7.5071	P5 gentle calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient -0.002
 2026-12-15T02:50:09Z	0047_middlebias.py	ea6d507e1380	ce16aa72222f	0.56852	+0.00001	keep	0.0297	7.6380	P4 middlebias calibration: logit slope delta 0.0, offset -0.006, mean residual coefficient 0.0
+2026-12-15T02:52:53Z	0048_reduce.py	ce16aa72222f	07c75a94c5a6	0.56851	-0.00001	discard	0.0297	7.7798	P4 reduce calibration: logit slope delta 0.0, offset -0.003, mean residual coefficient 0.0
+2026-12-15T02:55:01Z	0049_finebias.py	ce16aa72222f	424f4c6d1d74	0.56848	-0.00004	discard	0.0257	7.8533	P3 finebias calibration: logit slope delta 0.0, offset 0.005, mean residual coefficient 0.0
+2026-12-15T02:55:08Z	adopt:agent-3@321988b	ce16aa72222f	6e7452e2d56f	0.56854	+0.00002	adopt	0		continue from agent-3's chain
