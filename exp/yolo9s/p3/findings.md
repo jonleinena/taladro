@@ -1,3 +1,9 @@
+## Wake 7
+
+- 4c5dbf8 blended P3 second anchor BN running mean and variance 1% toward pooled calib moments on 321988b. Dev rose 0.00001 to 0.56855. Another 0.5% mean blend lost that gain.
+- On 5ed2227, DFL transfers bdd4a62 and 5892066 lost 0.00010 and 0.00015. On f467de4, neck balance 1f243bd at 2% and 1% lost 0.00002 and 0.00006 despite positive calib averages. Half-strength f91caff lost 0.00003 on 321988b.
+- P4 class bias −0.006 (84049cb) gained 0.00001 on 32e93a8. Class-specific P5 calibration remains untested. Budget exhausted.
+
 ## Wake 6
 
 - P4 centered box SVD slice [11,13) shrunk 1% gained 0.00003 (122f1a1). Another 0.5% lost 0.00001. Slice [3,4) shrunk 0.2% added a sub-rounding gain (321988b, 0.56854). Calib edge alignment also favored expanding modes 2 and 7 but dev fell.
