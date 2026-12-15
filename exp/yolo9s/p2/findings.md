@@ -1,3 +1,10 @@
+## p2 round 2
+
+- Agent-1 b60a214 blended class BN moments 10% toward calib (+0.00017), addressing activation drift. b298a9a tilted DFL bin biases for horizontal offsets and P3 vertical offsets (+0.00024 more, 0.56705). Matched calib IoUs supported these signs.
+- Agent-2 d5056f6 shifted P3 fusion ±2.5% toward backbone detail (+0.00029, 0.56693). Low-IoU score mass fell proportionally more than good scores on calib. Folding correlated P5 inputs 103/114 barely changed dev, consistent with small predicted output change.
+- Agent-0 d59288f reproduced symmetric 9% temperature (+0.00013, 0.56677). Strong asymmetric and pooled local fits lost 0.00026 and 0.00022. Within-class fit was neutral. Calib coverage fits did not reliably predict ranking gains.
+- Do detail and temperature gains survive BN and box corrections? Test detail first if available for combination.
+
 ## p2 round 1
 
 No p2 attempts reported yet. Can calib IoU coverage predict a better temperature for each scale?

@@ -1,5 +1,1 @@
-# Agent 2 — convolution weight analysis
-
-First inspect singular spectra of neck fusion 1x1 convolutions on CPU. Look for a separated tail of weak modes and check their contribution on a small calib sample. If supported, lightly attenuate that tail in one layer, preserving shape and dominant modes. Weak directions may amplify noise from redundant inputs across scales. Record the evidence and layer choice before eval.
-
-If spectra show no clear separation, look for nearly redundant input channels and test a small compensated pruning edit using calib correlations. Avoid broad pruning, repeated blind strength sweeps, BN edits and head calibration. Agents 0 and 1 cover the heads and BN.
+Agent-1 is testing your P3 detail on its chain. First check P4 fusion on CPU for selective suppression of low-IoU scores across two calib subsets, tracking recall given the P3 tradeoff. If supported, test on the best available chain containing detail (read notes and adopt if ahead). Avoid duplicate P3 replay, redundant channel folds and weak SVD modes.
