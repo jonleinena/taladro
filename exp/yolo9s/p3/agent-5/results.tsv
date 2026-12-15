@@ -34,3 +34,12 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:07:31Z	0031_noisyres.py	9c4a8d09f3fe	3392b87623b4	0.56818	-0.00006	discard	0.0253	5.5745	Scale low variance inputs of elan2.conv2[0].bottleneck[0].conv2 by 0.96 preserving mean (noisyres)
 2026-12-15T02:09:51Z	0032_noisyskip.py	9c4a8d09f3fe	4149eb7ca6bd	0.56822	-0.00002	discard	0.0252	5.7317	Scale low variance inputs of elan2.conv3[0].conv2 by 0.96 preserving mean (noisyskip)
 2026-12-15T02:09:57Z	adopt:agent-0@7fbe9f7	9c4a8d09f3fe	d04428b78657	0.56843	+0.00019	adopt	0		continue from agent-0's chain
+2026-12-15T02:12:30Z	0033_innernew.py	d04428b78657	e7ae284e78e5	0.56837	-0.00006	discard	0.0253	5.8554	Scale low variance inputs of elan1.conv3 by 0.95 preserving mean (innernew)
+2026-12-15T02:14:54Z	0034_firstonly.py	d04428b78657	f697d665a11e	0.56836	-0.00007	discard	0.0253	5.9549	Scale low variance inputs of elan1.conv3 by 0.95 preserving mean (firstonly)
+2026-12-15T02:17:18Z	0035_secondonly.py	d04428b78657	4b4b0a5d9e4e	0.56835	-0.00008	discard	0.0257	6.0875	Scale low variance inputs of elan1.conv3 by 0.95 preserving mean (secondonly)
+2026-12-15T02:19:41Z	0036_noisetransfer.py	d04428b78657	359c9e509dc9	0.56838	-0.00005	discard	0.0255	6.2201	Scale low variance inputs of elan2.conv2[1] by 0.96 preserving mean (noisetransfer)
+2026-12-15T02:22:14Z	0037_contrast.py	d04428b78657	99a53136ac49	0.56840	-0.00003	discard	0.0253	6.3434	Shrink spatial contrast in elan2.conv2[1] by 0.975 preserving mean (contrast)
+2026-12-15T02:24:41Z	0038_rescontrast.py	d04428b78657	ae5c8d63e8ef	0.56841	-0.00002	discard	0.0262	6.4677	Shrink spatial contrast in elan2.conv2[0].bottleneck[0].conv2 by 0.975 preserving mean (rescontrast)
+2026-12-15T02:27:05Z	0039_innercontrast.py	d04428b78657	d41b5830b1d9	0.56837	-0.00006	discard	0.0258	6.5752	Shrink spatial contrast in elan1.conv3 by 0.98 preserving mean (innercontrast)
+2026-12-15T02:29:29Z	0040_latecontrast.py	d04428b78657	d71b13028341	0.56840	-0.00003	discard	0.0255	6.7328	Shrink spatial contrast in elan2.conv3[0].bottleneck[2].conv2 by 0.975 preserving mean (latecontrast)
+2026-12-15T02:29:36Z	adopt:agent-3@32e93a8	d04428b78657	5392a897fe43	0.56851	+0.00008	adopt	0		continue from agent-3's chain
