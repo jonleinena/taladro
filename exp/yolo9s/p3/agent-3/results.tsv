@@ -9,3 +9,11 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:02:20Z	0007_spectrum.py	08f589516266	2732224c6735	0.56784	-0.00001	discard	0.0253	1.4541	class layer 2 scales 012 adjust top modes by -1.0% to balance detail and shared signal.
 2026-12-15T01:04:29Z	0008_spectrum.py	08f589516266	a961d7d8691f	0.56787	+0.00002	keep	0.0264	1.6207	anchor layer 2 scales 012 adjust tail modes by -4.0% to balance detail and shared signal.
 2026-12-15T01:06:42Z	0009_spectrum.py	a961d7d8691f	c34b32982d19	0.56795	+0.00008	keep	0.0260	1.7893	anchor layer 1 scales 012 adjust tail modes by -5.0% to balance detail and shared signal.
+2026-12-15T01:09:19Z	0010_spectrum.py	c34b32982d19	f27f31aa7e1e	0.56795	-0.00000	discard	0.0320	1.9952	class layer 1 scales 012 adjust tail modes by -4.0% to balance detail and shared signal.
+2026-12-15T01:11:38Z	0011_spectrum.py	c34b32982d19	869340b18e61	0.56789	-0.00006	discard	0.0254	2.1798	anchor layer 0 scales 012 adjust tail modes by -2.5% to balance detail and shared signal.
+2026-12-15T01:13:44Z	0012_spectrum.py	c34b32982d19	f60a942c2cc4	0.56776	-0.00019	discard	0.0253	2.3434	anchor layer 1 scales 012 adjust tail modes by -5.0% to balance detail and shared signal.
+2026-12-15T01:15:48Z	0013_spectrum.py	c34b32982d19	8992e14dedac	0.56771	-0.00024	discard	0.0249	2.5295	anchor layer 2 scales 012 adjust half modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:18:08Z	0014_spectrum.py	c34b32982d19	fd511c5d3292	0.56777	-0.00018	discard	0.0264	2.6975	class layer 0 scales 012 adjust tail modes by -2.0% to balance detail and shared signal.
+2026-12-15T01:20:23Z	0015_pairs.py	c34b32982d19	067282250e78	0.56793	-0.00002	discard	0.0253	2.8211	Adjust class contrast +1.0% for cosine above 0.45, centered=True, targeting confusion.
+2026-12-15T01:23:33Z	0016_spectrum.py	c34b32982d19	8857d98e5838	0.56794	-0.00001	discard	0.0292	2.9836	anchor layer 1 scales 0 adjust tail modes by -1.5% to balance detail and shared signal.
+2026-12-15T01:25:59Z	0017_spectrum.py	c34b32982d19	471b9cdc720e	0.56797	+0.00002	keep	0.0253	3.1086	anchor layer 2 scales 0 adjust tail modes by -12.0% to balance detail and shared signal.
