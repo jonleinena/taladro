@@ -57,5 +57,7 @@ def agent_image() -> modal.Image:
                 "MODAL_ENVIRONMENT": config.MODAL_ENVIRONMENT,
             }
         )
-        .add_local_python_source("taladro")
+        # copy=True bakes the package into the image: a run pins its image by id
+        # (Image.from_id), which does not carry local mounts
+        .add_local_python_source("taladro", copy=True)
     )
