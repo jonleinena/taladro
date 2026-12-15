@@ -6,3 +6,4 @@ Parent ed74c69a = 5216c04. P2 notes and edit show specificity adjustment in plac
 0004_soften.py 0.56751 -0.00013 discard P4 soften calibration: logit slope delta -0.025, offset 0.02, mean residual coefficient 0.0
 0005_restore.py 0.56762 -0.00002 discard P5 restore calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.010101
 0002–5: early proxy failed on P3/P4. P5 intermediate penalty beats both extremes. 1800 images favor P5 +.04 offset (+141 micro proxy), slope +4% (+93), P3 sharpen (+108), additional P3 ambiguity penalty (+51). Try smaller steps.
+0006_boost.py 0.56765 +0.00001 keep P5 boost calibration: logit slope delta 0.0, offset 0.02, mean residual coefficient 0.0

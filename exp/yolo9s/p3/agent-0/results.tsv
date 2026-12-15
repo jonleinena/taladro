@@ -6,3 +6,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:55:31Z	0004_soften.py	e5909d8ff991	4d7ea368baa4	0.56751	-0.00013	discard	0.0296	0.9635	P4 soften calibration: logit slope delta -0.025, offset 0.02, mean residual coefficient 0.0
 2026-12-15T00:57:34Z	0005_restore.py	e5909d8ff991	0b8fcde4bc1f	0.56762	-0.00002	discard	0.0248	1.0656	P5 restore calibration: logit slope delta 0.0, offset 0.0, mean residual coefficient 0.010101
 2026-12-15T01:00:08Z	0006_boost.py	e5909d8ff991	83a5a37903f0	0.56765	+0.00001	keep	0.0294	1.2671	P5 boost calibration: logit slope delta 0.0, offset 0.02, mean residual coefficient 0.0
+2026-12-15T01:02:43Z	0007_sharpen.py	83a5a37903f0	1a32ef3b6b96	0.56766	+0.00001	keep	0.0291	1.4990	P5 sharpen calibration: logit slope delta 0.02, offset -0.016, mean residual coefficient 0.0
