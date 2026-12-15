@@ -1,1 +1,1 @@
-If budget permits, taladro adopt agent-2 and replay cfa1805 once on 1f937d7. It helped both earlier parents. Avoid 9%, smoke and further sweeps. Respect any budget refusal.
+Finish session notes and exit. The run has exceeded the GPU budget. Skip all further smoke tests and evaluations.

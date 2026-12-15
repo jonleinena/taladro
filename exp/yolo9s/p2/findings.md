@@ -1,3 +1,8 @@
+## p2 round 4
+
+- Agent-0 5216c04 gained 0.00031 on cfa1805 to reach 0.56762. Subtracting 2% of the scale-centered mean class logit penalizes broad activation, which predicted lower calib IoU coverage at similar scores. Combining this chain with 1f937d7's P4 fusion remains untested.
+- Agent-1 10bd4ca records discarded 0006 on b939109 (−0.00004). Inward P4/P5 DFL tilts improved approximate calib AP but hurt P4 border IoU despite interior gains. Avoid uniform trimming. Could edge-sensitive features separate these cases?
+
 ## p2 round 3
 
 - b939109 transferred P3 detail to b298a9a (+0.00013). Agent-2 1f937d7 then favored downsampled P3 by ±2.5% in P4 fusion (+0.00021 to 0.56739). Both top-left calib probes showed selective low-IoU suppression, with slight recall risk in one.

@@ -1,1 +1,1 @@
-Document P4 recall evidence and padding caveat. Reserve remaining budget for agent-0 to combine temperature with your leader. Avoid further GPU calls.
+Finish session notes and exit. The run has exceeded the GPU budget. Skip all further smoke tests and evaluations.
