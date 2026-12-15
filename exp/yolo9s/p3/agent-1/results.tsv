@@ -22,3 +22,5 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:34:14Z	0019_tailonly.py	c34b32982d19	65091d551c11	0.56794	-0.00001	discard	0.0293	3.7084	Suppress only rarely used P5 bins beyond twelve to limit far outliers.
 2026-12-15T01:36:30Z	0020_midshift.py	c34b32982d19	ac3c219cafe0	0.56781	-0.00014	discard	0.0254	3.8536	Use neighboring logits for a small inward P5 distance shift.
 2026-12-15T01:36:46Z	adopt:agent-0@5ed2227	c34b32982d19	a8dfb239995c	0.56813	+0.00018	adopt	0		continue from agent-0's chain
+2026-12-15T01:39:20Z	0021_lefttransfer.py	a8dfb239995c	acc005e9445e	0.56803	-0.00010	discard	0.0296	4.0391	Transfer bdd4a62 alone on agent-0 to retract P5 left edge.
+2026-12-15T01:41:26Z	0022_fartransfer.py	a8dfb239995c	971bafbc4905	0.56798	-0.00015	discard	0.0252	4.1576	Transfer 5892066 given persistent P4 and P5 excess.

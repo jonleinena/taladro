@@ -19,3 +19,7 @@ Seed 381, 1800 images, median excess LTRB in .001 cells P3 [5,5,-1,-8], P4 [13,6
 0018 Increase P3 adjacent bin contrast to counteract loss of narrow modes. (-.0015*(z.roll(1,1)+z.roll(-1,1)-2*z)*((b>0)&(b<15)) if i==0 else 0) 0.56791 -0.00004 discard
 0019 Suppress only rarely used P5 bins beyond twelve to limit far outliers. (-.12*(b>=12) if bias and i==2 else 0) 0.56794 -0.00001 discard
 0020 Use neighboring logits for a small inward P5 distance shift. (.001*(z.roll(-1,1)-z.roll(1,1))*((b>0)&(b<15)) if i==2 else 0) 0.56781 -0.00014 discard
+0013–20 no transfer to 8eb2bf3. Seed 842 1800 images P4/P5 left excess .014/.011 cells and bottom .008/.010. Agent-0 chain adds only P3 box and classification edits. Test both transfers separately per wake 3.
+0021 Transfer bdd4a62 alone on agent-0 to retract P5 left edge. (-.021*b*torch.tensor([1,0,0,0],device=z.device)[:,None,None] if bias and i==2 else 0) 0.56803 -0.00010 discard
+0022 Transfer 5892066 given persistent P4 and P5 excess. (-.003*(b-2).square() if bias and i else 0) 0.56798 -0.00015 discard
+Wake 4: 0021 isolated bdd4a62 on 5ed2227 lost .00010, 0022 lost .00015 before new direction arrived. No further bin sweeps. On 4000 leader images P5 median L excess +.91 px interior vs -.004 any boundary. Analyze boundary signal separately.
