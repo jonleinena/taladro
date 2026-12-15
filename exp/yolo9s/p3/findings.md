@@ -1,6 +1,6 @@
 ## Wake 1
 
-No p3 attempts reported yet. Agent-4 owns anchor BN, leaving head weight geometry to agent-3. Agent-5 will test whether weak backbone channels contribute noise.
+No p3 attempts reported at launch. Compare gains against 5216c04 (0.56762), which added +0.00023 over 1f937d7. Agent-4 owns anchor BN, leaving head weight geometry to agent-3. Agent-5 will test whether weak backbone channels contribute noise.
 
 ## p3 start
 
