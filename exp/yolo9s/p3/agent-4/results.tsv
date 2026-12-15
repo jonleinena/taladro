@@ -2,3 +2,10 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:45:19Z	-	ed74c69a5f8e	ed74c69a5f8e	0.56762	0	baseline	0.0007	0.2632	parent weights, no edit
 2026-12-15T00:49:35Z	0001_pfive.py	ed74c69a5f8e	c4786046f86b	0.56760	-0.00002	discard	0.0296	0.4830	Blend [2][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
 2026-12-15T00:52:42Z	0002_pfiveb.py	ed74c69a5f8e	4ba90a353f51	0.56763	+0.00001	keep	0.0299	0.7405	Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T00:55:24Z	0003_pfourb.py	4ba90a353f51	66b73270215f	0.56762	-0.00001	discard	0.0291	0.9339	Blend [1][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T00:58:32Z	0004_pthreeb.py	4ba90a353f51	8661ca2a8772	0.56763	-0.00000	discard	0.0333	1.1937	Blend [0][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:01:42Z	0005_pthreea.py	4ba90a353f51	f76d207b01e5	0.56760	-0.00003	discard	0.0329	1.4026	Blend [0][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:05:00Z	0006_pfoura.py	4ba90a353f51	fec1db7dba8f	0.56762	-0.00001	discard	0.0330	1.6866	Blend [1][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:08:03Z	0007_more.py	4ba90a353f51	d5f9a027d535	0.56759	-0.00004	discard	0.0323	1.9191	Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:11:06Z	0008_mean.py	4ba90a353f51	a3623085e8ee	0.56760	-0.00003	discard	0.0324	2.1510	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:14:10Z	0009_var.py	4ba90a353f51	41abf74937b7	0.56765	+0.00002	keep	0.0321	2.4071	Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.

@@ -1,1 +1,9 @@
 64 images seed 42 first/second RMS standardized mean drift P3 .059/.039 P4 .088/.078 P5 .135/.116. Median SD ratios 1.023/1.004, 1/.961, .993/.965. P5 first 5% pooled 256 scored .56760 discard. Test second stage separately and P3 first for opposite spread.
+0002_pfiveb.py 0.56763 keep Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+0003_pfourb.py 0.56762 discard Blend [1][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+0004_pthreeb.py 0.56763 discard Blend [0][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+0005_pthreea.py 0.56760 discard Blend [0][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
+Only P5 second helped. Check dose and isolate moments there.
+0006_pfoura.py 0.56762 discard Blend [1][0] anchor BN 5 percent toward pooled calibration moments for drift correction.
+0007_more.py 0.56759 discard Blend [2][1] anchor BN 5 percent toward pooled calibration moments for drift correction.
+0008_mean.py 0.56760 discard Blend [2][1] anchor BN 8 percent toward pooled calibration moments for drift correction.
