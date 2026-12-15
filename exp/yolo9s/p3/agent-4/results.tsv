@@ -20,3 +20,6 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T01:38:34Z	0017_threevar.py	471b9cdc720e	b8ffa9cb6346	0.56798	+0.00001	keep	0.0289	3.9770	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
 2026-12-15T01:41:21Z	0018_firstvar.py	b8ffa9cb6346	14c55dd9bf85	0.56797	-0.00001	discard	0.0291	4.1324	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
 2026-12-15T01:44:01Z	0019_firstmean.py	b8ffa9cb6346	a3fa6218c11d	0.56799	+0.00001	keep	0.0298	4.3129	Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:46:45Z	0020_secondmean.py	a3fa6218c11d	a054dd2fecc3	0.56798	-0.00001	discard	0.0294	4.4410	Blend [0][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:49:24Z	0021_morevar.py	a3fa6218c11d	b6b83c62e78a	0.56798	-0.00001	discard	0.0293	4.6034	Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+2026-12-15T01:49:36Z	adopt:agent-0@f467de4	a3fa6218c11d	7da7022cb7fe	0.56836	+0.00037	adopt	0		continue from agent-0's chain

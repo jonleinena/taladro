@@ -20,3 +20,7 @@ Variance transfer failed, 10% more overshot. Retest P5 on agent-3 after grouped 
 0017_threevar.py 0.56798 keep Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
 P5 failed transfer. P3 second variance 4% kept after P3 SVD. Probe small upstream shifts.
 0018_firstvar.py 0.56797 discard Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+0019_firstmean.py 0.56799 keep Blend [0][0] anchor BN 3 percent toward pooled calibration moments for drift correction.
+0020_secondmean.py 0.56798 discard Blend [0][1] anchor BN 3 percent toward pooled calibration moments for drift correction.
+0021_morevar.py 0.56798 discard Blend [0][1] anchor BN 4 percent toward pooled calibration moments for drift correction.
+First mean 3% kept. Second mean and extra variance failed. Test transfer onto agent-0 class calibration.
