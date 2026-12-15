@@ -13,3 +13,11 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T00:19:47Z	0011_norm.py	16952b24b50a	62db556edd3e	0.56788	-0.00005	discard	0.0303	0.4004	Shrink class row norm variation across levels around logit zero reverse
 2026-12-15T00:22:27Z	0012_common_more.py	16952b24b50a	43647853af0b	0.56755	-0.00038	discard	0.0306	0.4357	Further attenuate shared class row by 0.05
 2026-12-15T00:25:00Z	0013_common_refine.py	16952b24b50a	475239a10fef	0.56796	+0.00003	keep	0.0299	0.4698	Try smaller shared attenuation 0.0167
+2026-12-15T00:27:15Z	0014_common_scale.py	475239a10fef	7cfb46974d72	0.56716	-0.00080	discard	0.0260	0.5003	Attenuate shared component more on coarse levels with larger BN spread (0.018)
+2026-12-15T00:29:24Z	0015_common_scale.py	475239a10fef	180782cf2e28	0.56788	-0.00008	discard	0.0262	0.5296	Attenuate shared component more on coarse levels with larger BN spread reverse
+2026-12-15T00:32:43Z	0016_bn_moments.py	475239a10fef	d475e5d654d1	0.56738	-0.00058	discard	0.0372	0.5747	Blend head.class_convs BN moments toward 160 calib images by 0.18
+2026-12-15T00:36:28Z	0017_bn_reverse.py	475239a10fef	9c33a7b6626e	0.56778	-0.00018	discard	0.0319	0.6188	Counteract excess activation spread by reversing Blend head.class_convs BN moments toward 160 calib images by 0.18
+2026-12-15T00:39:42Z	0018_bn_mean.py	475239a10fef	bde06bd0a0b5	0.56771	-0.00025	discard	0.0317	0.6634	Blend head.class_convs BN mean toward 160 calib images by 0.18
+2026-12-15T00:42:43Z	0019_bn_variance.py	475239a10fef	462380016753	0.56767	-0.00029	discard	0.0311	0.7052	Blend head.class_convs BN variance toward 160 calib images by 0.18
+2026-12-15T00:45:30Z	0020_bn_moments.py	475239a10fef	9e1e6b3879f6	0.56743	-0.00053	discard	0.0318	0.7440	Blend neck BN moments toward 160 calib images by 0.04
+2026-12-15T00:48:16Z	0021_bn_reverse.py	475239a10fef	324c8c65eb66	0.56665	-0.00131	discard	0.0306	0.7818	Counteract excess activation spread by reversing Blend neck BN moments toward 160 calib images by 0.04

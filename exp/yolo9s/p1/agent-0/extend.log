@@ -68,3 +68,138 @@
   "run_spent_usd": 0.4399588457088851,
   "usd_cap": 2.0
 }
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "dev",
+  "gpu": "T4",
+  "parent": "16952b24b50a8a0c1e018793aaf025d1da196b922e889ff17a9f570fb8ff35e8",
+  "child": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "name": "0013_common_refine",
+  "mAP": 0.5679580866444705,
+  "mAP50": 0.7438759845572382,
+  "parent_mAP": 0.567926655863799,
+  "cached_score": false,
+  "edit_s": 1.0385034084320068,
+  "val_s": 121.79315114021301,
+  "usd": 0.029881610792846677,
+  "run_spent_usd": 0.4698404565017318,
+  "usd_cap": 2.0,
+  "status": "keep",
+  "branch_best_before": 0.56793,
+  "delta": 2.808664447040421e-05,
+  "commit": "9570096"
+}
+{
+  "branch": "yolo9s/p1/agent-0",
+  "parent": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "branch_best_dev_map": 0.56796,
+  "attempts": 13,
+  "kept": 5,
+  "run_spent_usd": 0.4698,
+  "run_usd_cap": 2.0,
+  "minutes_left": 24.8
+}
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "smoke",
+  "gpu": "T4",
+  "parent": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "child": "7cfb46974d72aaf242de1b22f7cdda2570c49095c3fd28c2ba760e32ab98a4b2",
+  "name": "0014_common_scale",
+  "mAP": 0.7427049796452929,
+  "mAP50": 0.926784469826063,
+  "parent_mAP": 0.7428035184072636,
+  "cached_score": false,
+  "edit_s": 1.4617671966552734,
+  "val_s": 9.340757846832275,
+  "usd": 0.004495887639312744,
+  "run_spent_usd": 0.47433634414104453,
+  "usd_cap": 2.0
+}
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "dev",
+  "gpu": "T4",
+  "parent": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "child": "7cfb46974d72aaf242de1b22f7cdda2570c49095c3fd28c2ba760e32ab98a4b2",
+  "name": "0014_common_scale",
+  "mAP": 0.5671635577604018,
+  "mAP50": 0.7421808659084684,
+  "parent_mAP": 0.5679580866444705,
+  "cached_score": false,
+  "edit_s": 0.8064734935760498,
+  "val_s": 106.84078526496887,
+  "usd": 0.02596673880466461,
+  "run_spent_usd": 0.5003030829457091,
+  "usd_cap": 2.0,
+  "status": "discard",
+  "branch_best_before": 0.56796,
+  "delta": -0.0007964422395981829
+}
+{
+  "branch": "yolo9s/p1/agent-0",
+  "parent": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "branch_best_dev_map": 0.56796,
+  "attempts": 14,
+  "kept": 5,
+  "run_spent_usd": 0.5003,
+  "run_usd_cap": 2.0,
+  "minutes_left": 22.5
+}
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "smoke",
+  "gpu": "T4",
+  "parent": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "child": "180782cf2e281ab89e1131784aa5ee681c6669b46ec6ed119f6c41dda3b41932",
+  "name": "0015_common_scale",
+  "mAP": 0.7465940913372237,
+  "mAP50": 0.9270207654550275,
+  "parent_mAP": 0.7428035184072636,
+  "cached_score": false,
+  "edit_s": 0.798137903213501,
+  "val_s": 9.011367321014404,
+  "usd": 0.00306258513885498,
+  "run_spent_usd": 0.5033656680845641,
+  "usd_cap": 2.0
+}
+{
+  "run": "p1",
+  "agent": "agent-0",
+  "model": "yolo9s",
+  "split": "dev",
+  "gpu": "T4",
+  "parent": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "child": "180782cf2e281ab89e1131784aa5ee681c6669b46ec6ed119f6c41dda3b41932",
+  "name": "0015_common_scale",
+  "mAP": 0.5678796182567023,
+  "mAP50": 0.7443854224215593,
+  "parent_mAP": 0.5679580866444705,
+  "cached_score": false,
+  "edit_s": 0.8047153949737549,
+  "val_s": 108.02313375473022,
+  "usd": 0.02624522389057159,
+  "run_spent_usd": 0.5296108919751357,
+  "usd_cap": 2.0,
+  "status": "discard",
+  "branch_best_before": 0.56796,
+  "delta": -8.038174329771941e-05
+}
+{
+  "branch": "yolo9s/p1/agent-0",
+  "parent": "475239a10fef9dd952a7882518be6d8ffd2ac7212f1db3000ae10e7c388e133b",
+  "branch_best_dev_map": 0.56796,
+  "attempts": 15,
+  "kept": 5,
+  "run_spent_usd": 0.5296,
+  "run_usd_cap": 2.0,
+  "minutes_left": 20.4
+}

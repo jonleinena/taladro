@@ -25,3 +25,23 @@ Base 0.56664. Decoder concatenates sigmoid rankings across strides. Calib noncro
 0012_common_more Further attenuate shared class row by 0.05
 0.56755 -0.00038 discard No gain at this strength on current parent.
 0013_common_refine Try smaller shared attenuation 0.0167
+0.56796 +0.00003 keep Supports this direction locally.
+0014_common_scale Attenuate shared component more on coarse levels with larger BN spread (0.018)
+0.56716 -0.00080 discard No gain at this strength on current parent.
+0015_common_scale Attenuate shared component more on coarse levels with larger BN spread reverse
+0.56788 -0.00008 discard No gain at this strength on current parent.
+0016_bn_moments Blend head.class_convs BN moments toward 160 calib images by 0.18
+0.56738 -0.00058 discard No gain at this strength on current parent.
+0017_bn_reverse Counteract excess activation spread by reversing Blend head.class_convs BN moments toward 160 calib images by 0.18
+0.56778 -0.00018 discard No gain at this strength on current parent.
+0018_bn_mean Blend head.class_convs BN mean toward 160 calib images by 0.18
+0.56771 -0.00025 discard No gain at this strength on current parent.
+0019_bn_variance Blend head.class_convs BN variance toward 160 calib images by 0.18
+0.56767 -0.00029 discard No gain at this strength on current parent.
+0020_bn_moments Blend neck BN moments toward 160 calib images by 0.04
+0.56743 -0.00053 discard No gain at this strength on current parent.
+0021_bn_reverse Counteract excess activation spread by reversing Blend neck BN moments toward 160 calib images by 0.04
+0.56665 -0.00131 discard No gain at this strength on current parent.
+
+Run summary
+21 dev attempts, 5 kept. Base .56664 to .56796 (+.00132). Replay 0002, 0005, 0006, 0007, 0013 in order. Most gain (+.00118 rounded) came from subtracting about 7.3% cumulatively of each tower's mean classifier row after scale calibration. Class contrast and norm edits failed in both directions. Head moment changes failed individually and together. Neck shifts in either direction were harmful despite measurable differences in activation statistics. These are dev-only comparisons on successive parents.
