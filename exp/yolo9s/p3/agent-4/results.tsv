@@ -42,3 +42,4 @@ time	edit	parent	child	dev_map	delta	status	usd	run_spent_usd	idea
 2026-12-15T02:40:05Z	0037_corevar.py	5392a897fe43	f2b74d5339a0	0.56847	-0.00004	discard	0.0307	7.1864	Blend [0][0] anchor BN 2 percent toward pooled calibration moments for drift correction.
 2026-12-15T02:42:53Z	0038_coremean.py	5392a897fe43	0626345f7326	0.56851	-0.00000	discard	0.0294	7.2942	Blend [0][0] anchor BN 0.75 percent toward pooled calibration moments for drift correction.
 2026-12-15T02:45:33Z	0039_smallvar.py	5392a897fe43	fa8f8017fdea	0.56851	+0.00000	keep	0.0291	7.4010	Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.
+2026-12-15T02:48:13Z	0040_smallmean.py	fa8f8017fdea	6541cb79c04e	0.56852	+0.00001	keep	0.0290	7.5449	Blend [0][1] anchor BN 1 percent toward pooled calibration moments for drift correction.
